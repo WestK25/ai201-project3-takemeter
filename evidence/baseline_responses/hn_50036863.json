@@ -1,0 +1,52 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:14:27Z",
+  "id": "hn_50036863",
+  "predicted_label": "reaction",
+  "response": {
+    "id": "chatcmpl-c2071dfe-4e4b-48ba-be70-02d2dfbcbf57",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reaction\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to label. The comment asks questions, expresses concerns, but doesn't provide reasoning, just asks. That's reaction? It's more of a question, maybe reasoned_opinion? It states a concern about outsized impact, but no supporting reason. Likely reaction.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818070,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_f73454f048",
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 330,
+      "total_tokens": 402,
+      "completion_time": 0.153981471,
+      "prompt_time": 0.015650227,
+      "queue_time": 0.119291033,
+      "total_time": 0.169631698,
+      "completion_tokens_details": {
+        "reasoning_tokens": 55
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4ravxsjepgvckyksj6b5t9x",
+      "seed": 1146126312
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

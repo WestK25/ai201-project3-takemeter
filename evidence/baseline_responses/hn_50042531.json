@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:14:27Z",
+  "id": "hn_50042531",
+  "predicted_label": "reaction",
+  "response": {
+    "id": "chatcmpl-25f5110a-5fcf-4ca9-a92f-1c5607ed3949",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reaction\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to classify. The comment states a claim about US responsible for 50% traffic, lists top companies, provides link. No reasoning, just statement. That's reaction? It's a claim without support reasoning. Might be reasoned_opinion? It gives a fact but no argument. Likely reaction.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818069,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_df9620fe21",
+    "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 295,
+      "total_tokens": 374,
+      "completion_time": 0.187490134,
+      "prompt_time": 1.343986175,
+      "queue_time": 0.083895631,
+      "total_time": 1.5314763089999999,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 62
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4ravw1fejf8gb97nqsp628z",
+      "seed": 1197188038
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

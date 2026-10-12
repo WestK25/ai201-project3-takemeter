@@ -1,0 +1,52 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:15:17Z",
+  "id": "hn_50051458",
+  "predicted_label": "analysis",
+  "response": {
+    "id": "chatcmpl-df508b29-655b-4fbf-87a9-d9ef02313490",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"analysis\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to label. The comment explains what holography is, gives explanation, references video. It's providing explanation, not just opinion. It's analysis? It develops claim with reasons. Likely analysis.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818137,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_5a93aea882",
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 424,
+      "total_tokens": 480,
+      "completion_time": 0.115415195,
+      "prompt_time": 0.025248917,
+      "queue_time": 0.221405897,
+      "total_time": 0.140664112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 42
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4raxz8wefcr2b01efpcvs2j",
+      "seed": 1968719416
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

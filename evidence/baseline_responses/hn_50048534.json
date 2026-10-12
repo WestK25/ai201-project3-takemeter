@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:15:17Z",
+  "id": "hn_50048534",
+  "predicted_label": "reasoned_opinion",
+  "response": {
+    "id": "chatcmpl-1769d300-2f19-4b66-bb08-ab35adab445c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reasoned_opinion\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to classify. The comment says: \"You can’t operate a service like this legally, you have to do tactics like the archive.is guy. They won’t just let you scrape and rehost their site.\" This is a judgment with a reason (\"they won't let you scrape and rehost\") but not deep analysis. So reasoned_opinion.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818146,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_f640395b96",
+    "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 294,
+      "total_tokens": 387,
+      "completion_time": 0.265949296,
+      "prompt_time": 0.021534224,
+      "queue_time": 0.354270488,
+      "total_time": 0.28748352,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 73
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4ray8aqebq9a151ftnevdf4",
+      "seed": 1519487895
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

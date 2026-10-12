@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:14:27Z",
+  "id": "hn_50049451",
+  "predicted_label": "reaction",
+  "response": {
+    "id": "chatcmpl-f07aa506-d182-44d0-a792-d4d0a0d5c150",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reaction\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to label. The comment questions percentages, asks questions, but doesn't provide reasoning, just expresses confusion. That's a reaction.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818073,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_27194a498a",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 375,
+      "total_tokens": 419,
+      "completion_time": 0.207635415,
+      "prompt_time": 0.123937962,
+      "queue_time": 0.229966273,
+      "total_time": 0.331573377,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 27
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4raw165eggrkep87765zdhh",
+      "seed": 5075945
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

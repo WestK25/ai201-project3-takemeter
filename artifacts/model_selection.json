@@ -1,0 +1,19 @@
+{
+  "excluded_failed_runs": [
+    "resource_aware"
+  ],
+  "selected_run": "fixed_padding",
+  "criterion": "highest validation macro-F1; sorted run-name tie-break",
+  "runs": [
+    {
+      "run_name": "fixed_padding",
+      "learning_rate": 2e-05,
+      "epochs_completed": 9,
+      "best_epoch": 6,
+      "best_validation_macro_f1": 0.6404894327030033
+    }
+  ],
+  "test_metrics_seen": false,
+  "locked_at_utc": "2026-10-12T15:21:46Z",
+  "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac"
+}

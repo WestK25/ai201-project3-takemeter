@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:15:17Z",
+  "id": "hn_50040274",
+  "predicted_label": "reaction",
+  "response": {
+    "id": "chatcmpl-f1c90544-e7ff-4dc1-9852-e8738c971743",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reaction\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to classify. The comment: \"Of course, there’s also Car Park Capital, a game for what the city ...\". It's just a suggestion/link, no reasoning. That's reaction.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818156,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_a655021f7d",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 547,
+      "total_tokens": 604,
+      "completion_time": 0.123418605,
+      "prompt_time": 0.001841483,
+      "queue_time": 0.230672748,
+      "total_time": 0.125260088,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 40
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4rayhpzewhvh19a8a6prwrw",
+      "seed": 1802589070
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

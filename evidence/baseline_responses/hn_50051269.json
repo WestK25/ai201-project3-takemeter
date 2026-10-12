@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:15:17Z",
+  "id": "hn_50051269",
+  "predicted_label": "reasoned_opinion",
+  "response": {
+    "id": "chatcmpl-684e4a52-9245-4f04-96ca-fdc24e09789f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reasoned_opinion\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to label. The comment expresses opinion about passkeys, gives reasons: \"implementation sucks, design by committee, too many options, almost impossible to implement correctly.\" That's a reasoned opinion, not deep analysis. So label reasoned_opinion.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818132,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_f640395b96",
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 327,
+      "total_tokens": 399,
+      "completion_time": 0.150523073,
+      "prompt_time": 0.684104284,
+      "queue_time": 0.143301745,
+      "total_time": 0.834627357,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 52
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4raxt5re548jde9j0m9g1z2",
+      "seed": 304087826
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

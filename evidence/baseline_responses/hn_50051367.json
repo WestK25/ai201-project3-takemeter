@@ -1,0 +1,52 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:14:27Z",
+  "id": "hn_50051367",
+  "predicted_label": "reasoned_opinion",
+  "response": {
+    "id": "chatcmpl-d8d729e0-53bc-4905-8905-07daab3ca1a1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reasoned_opinion\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to classify. The comment states a preference and gives reasons: builds own routers, would choose GL.Inet if needed. That's a reasoned opinion, not deep analysis. So label reasoned_opinion.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818073,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_02b0d31eca",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 322,
+      "total_tokens": 385,
+      "completion_time": 0.131452771,
+      "prompt_time": 0.127793506,
+      "queue_time": 0.314250392,
+      "total_time": 0.259246277,
+      "completion_tokens_details": {
+        "reasoning_tokens": 43
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4raw0nrezcbq1zzjxc893de",
+      "seed": 317030930
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

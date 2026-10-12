@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:14:27Z",
+  "id": "hn_50032849",
+  "predicted_label": "analysis",
+  "response": {
+    "id": "chatcmpl-002780ba-64bc-4393-a933-6d3ad88218c6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"analysis\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to label. The comment gives arguments, examples, proposals. It's more than just opinion, includes reasons and mechanisms. So label = analysis.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818072,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_64b2f1c926",
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 527,
+      "total_tokens": 575,
+      "completion_time": 0.099942226,
+      "prompt_time": 0.535022582,
+      "queue_time": 0.149770695,
+      "total_time": 0.634964808,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 31
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4ravzb9e1htrhqy75e64hhx",
+      "seed": 576336711
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:14:27Z",
+  "id": "hn_50047779",
+  "predicted_label": "reaction",
+  "response": {
+    "id": "chatcmpl-1b9b95c9-72ae-4741-b899-9fd67f139574",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"label\": \"reaction\"\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "The comment just praises and asks a question, no reasoning. That's reaction.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818075,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_69334c0be3",
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 292,
+      "total_tokens": 329,
+      "completion_time": 0.077602331,
+      "prompt_time": 0.020636635,
+      "queue_time": 0.243858924,
+      "total_time": 0.098238966,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4raw2rve15bwh4wwrj9zypw",
+      "seed": 486240956
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}

@@ -1,0 +1,55 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "zero_shot": true,
+  "prompt_sha256": "428cb67f30a0f47fb9fd60c638e06cf0ea7c2f6d68b7edab12bafa34ff330424",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "temperature": 0,
+  "gold_labels_sent": false,
+  "started_at_utc": "2026-10-12T15:15:17Z",
+  "id": "hn_50041320",
+  "predicted_label": "reaction",
+  "response": {
+    "id": "chatcmpl-5802383b-ddbb-487f-afe6-edbd104774ff",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"label\":\"reaction\"}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": "We need to label. The comment: \"That actually sounds awesome! Refurbishing old laptops with Android would be a nice choice alongside with Desktop Linux.\" It's a reaction: expresses approval and suggestion, no reasoning. So label reaction.",
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791818165,
+    "model": "openai/gpt-oss-120b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_4727af4560",
+    "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 354,
+      "total_tokens": 419,
+      "completion_time": 0.898469901,
+      "prompt_time": 0.005508496,
+      "queue_time": 0.243354875,
+      "total_time": 0.903978397,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 48
+      }
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4raytk6ejdbexajz6cxtgvt",
+      "seed": 1538486106
+    },
+    "service_tier": "on_demand"
+  },
+  "parse_failures": []
+}
