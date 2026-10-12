@@ -1,0 +1,52 @@
+{
+  "n": 45,
+  "bins": [
+    {
+      "lower": 0,
+      "upper": 0.4,
+      "count": 0,
+      "mean_confidence": null,
+      "accuracy": null,
+      "gap": null
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.55,
+      "count": 13,
+      "mean_confidence": 0.49697476166945237,
+      "accuracy": 0.46153846153846156,
+      "gap": -0.035436300130990805
+    },
+    {
+      "lower": 0.55,
+      "upper": 0.7,
+      "count": 17,
+      "mean_confidence": 0.6269245287951302,
+      "accuracy": 0.7058823529411765,
+      "gap": 0.07895782414604635
+    },
+    {
+      "lower": 0.7,
+      "upper": 0.85,
+      "count": 12,
+      "mean_confidence": 0.7912558714548746,
+      "accuracy": 0.75,
+      "gap": -0.04125587145487464
+    },
+    {
+      "lower": 0.85,
+      "upper": 1.0,
+      "count": 3,
+      "mean_confidence": 0.873115340868632,
+      "accuracy": 0.6666666666666666,
+      "gap": -0.20644867420196533
+    }
+  ],
+  "ece": 0.06483047538333467,
+  "mean_confidence": 0.6496178971396552,
+  "accuracy": 0.6444444444444445,
+  "lower_half_accuracy": 0.5,
+  "upper_half_accuracy": 0.782608695652174,
+  "interpretation": "Descriptive calibration on the locked test set; no recalibration was fitted.",
+  "predictions_sha256": "5ae89b2d082936156caa37ed2e4d307e4255617efbdd69883a792a737212be8b"
+}

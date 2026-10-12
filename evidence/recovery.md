@@ -24,3 +24,7 @@ There were no completed splits, fine-tuned checkpoints, baseline results, evalua
 - The cached DistilBERT safetensors file opened with 105 tensors and completed a real forward pass; the base-model download was reused.
 
 - The first MPS training attempt completed three validation epochs, then ran out of accelerator memory in epoch four. I preserved its history and checkpoint and marked it failed. I repeated the same optimization with fixed input shapes and cache cleanup. PyTorch distinguishes live tensor memory from driver/framework allocations: https://docs.pytorch.org/docs/stable/generated/torch.mps.driver_allocated_memory . No test results informed this repair.
+
+## Completed recovery checks
+
+The fixed-padding MPS run finished nine epochs and selected epoch six by validation macro-F1. The baseline completed all 45 locked test comments. Final evaluation, confusion matrix, calibration, and four detailed real-error interpretations were generated. The actual Gradio HTTP smoke test passed on four saved-model examples and rejected empty input; the server closed cleanly. I corrected the smoke test to allow the UI's four-decimal display rounding without changing model predictions. The full test suite passed 52 tests with no failures or skips. Codex opened and inspected both plot images. No dataset rows, locked labels, or test splits were changed during recovery.

@@ -1,0 +1,55 @@
+{
+  "n": 45,
+  "accuracy": 0.6444444444444445,
+  "macro_precision": 0.6330128205128206,
+  "macro_recall": 0.6444444444444445,
+  "macro_f1": 0.6374807987711214,
+  "per_class": {
+    "analysis": {
+      "precision": 0.75,
+      "recall": 0.8,
+      "f1-score": 0.7741935483870968,
+      "support": 15.0
+    },
+    "reasoned_opinion": {
+      "precision": 0.46153846153846156,
+      "recall": 0.4,
+      "f1-score": 0.42857142857142855,
+      "support": 15.0
+    },
+    "reaction": {
+      "precision": 0.6875,
+      "recall": 0.7333333333333333,
+      "f1-score": 0.7096774193548387,
+      "support": 15.0
+    }
+  },
+  "labels": [
+    "analysis",
+    "reasoned_opinion",
+    "reaction"
+  ],
+  "confusion_matrix": [
+    [
+      12,
+      3,
+      0
+    ],
+    [
+      4,
+      6,
+      5
+    ],
+    [
+      0,
+      4,
+      11
+    ]
+  ],
+  "model": "distilbert-base-uncased fine-tuned for TakeMeter",
+  "device": "mps",
+  "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac",
+  "test_sha256": "7f50040240bf8406b536b8f489ba933c89466cb57e3c081dd9a6b7fc21d43829",
+  "truncated_examples": 2,
+  "evaluated_at_utc": "2026-10-12T15:21:53Z"
+}

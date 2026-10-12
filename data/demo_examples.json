@@ -1,0 +1,70 @@
+[
+  {
+    "id": "hn_50042531",
+    "text": "The US is still responsible for almost 50% of traffic of which the top are Amazon, Google, Microsoft, Cloudlare. https://radar.cloudflare.com/bots",
+    "gold_label": "analysis",
+    "predicted_label": "analysis",
+    "confidence": 0.5270024538040161,
+    "probabilities": {
+      "analysis": 0.5270024538040161,
+      "reasoned_opinion": 0.34286239743232727,
+      "reaction": 0.1301351934671402
+    },
+    "truncated": false,
+    "correct": true,
+    "reference_note": "The comment provides a specific statistical claim (50% traffic) and identifies the specific entities responsible (Amazon, Google, etc.), supported by a direct link to the source data.",
+    "source_url": "https://news.ycombinator.com/item?id=50042531",
+    "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac"
+  },
+  {
+    "id": "hn_50046210",
+    "text": "I like that the game used real sites of building proposals. The \"historic laundromat\" is one I immediately spotted.",
+    "gold_label": "reasoned_opinion",
+    "predicted_label": "reasoned_opinion",
+    "confidence": 0.49039268493652344,
+    "probabilities": {
+      "analysis": 0.0513601191341877,
+      "reasoned_opinion": 0.49039268493652344,
+      "reaction": 0.4582471549510956
+    },
+    "truncated": false,
+    "correct": true,
+    "reference_note": "The author states a positive judgment about the game's use of real sites and supports it with a specific personal example of recognizing a particular location.",
+    "source_url": "https://news.ycombinator.com/item?id=50046210",
+    "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac"
+  },
+  {
+    "id": "hn_50009901",
+    "text": "You are a decent person. Bravo.",
+    "gold_label": "reaction",
+    "predicted_label": "reaction",
+    "confidence": 0.8148509860038757,
+    "probabilities": {
+      "analysis": 0.038195863366127014,
+      "reasoned_opinion": 0.14695315062999725,
+      "reaction": 0.8148509860038757
+    },
+    "truncated": false,
+    "correct": true,
+    "reference_note": "A brief compliment without a supporting reason.",
+    "source_url": "https://news.ycombinator.com/item?id=50009901",
+    "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac"
+  },
+  {
+    "id": "hn_50052200",
+    "text": "Along those same lines, I still don't really understand why so many people call it 110v and 220v when the US hasn't been those voltages for around 100 years and it's been 120v and 240v for about 60 years (it was gradually stepped up the voltage starting in the 1930s).",
+    "gold_label": "analysis",
+    "predicted_label": "reasoned_opinion",
+    "confidence": 0.5950890183448792,
+    "probabilities": {
+      "analysis": 0.28725698590278625,
+      "reasoned_opinion": 0.5950890183448792,
+      "reaction": 0.11765405535697937
+    },
+    "truncated": false,
+    "correct": false,
+    "reference_note": "Specific voltage values and a historical sequence support the criticism of outdated terminology.",
+    "source_url": "https://news.ycombinator.com/item?id=50052200",
+    "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac"
+  }
+]

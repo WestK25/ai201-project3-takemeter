@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:7860",
+  "http_status": 200,
+  "examples": [
+    {
+      "id": "hn_50042531",
+      "predicted_label": "analysis",
+      "confidence": 0.527,
+      "probabilities": {
+        "label": "analysis",
+        "confidences": [
+          {
+            "label": "analysis",
+            "confidence": 0.5270024538040161
+          },
+          {
+            "label": "reasoned_opinion",
+            "confidence": 0.34286239743232727
+          },
+          {
+            "label": "reaction",
+            "confidence": 0.1301351934671402
+          }
+        ]
+      },
+      "note": "The full comment fits within the model’s input limit.",
+      "status": "PASS"
+    },
+    {
+      "id": "hn_50046210",
+      "predicted_label": "reasoned_opinion",
+      "confidence": 0.4904,
+      "probabilities": {
+        "label": "reasoned_opinion",
+        "confidences": [
+          {
+            "label": "reasoned_opinion",
+            "confidence": 0.49039268493652344
+          },
+          {
+            "label": "reaction",
+            "confidence": 0.4582471549510956
+          },
+          {
+            "label": "analysis",
+            "confidence": 0.0513601191341877
+          }
+        ]
+      },
+      "note": "The full comment fits within the model’s input limit.",
+      "status": "PASS"
+    },
+    {
+      "id": "hn_50009901",
+      "predicted_label": "reaction",
+      "confidence": 0.8149,
+      "probabilities": {
+        "label": "reaction",
+        "confidences": [
+          {
+            "label": "reaction",
+            "confidence": 0.8148509860038757
+          },
+          {
+            "label": "reasoned_opinion",
+            "confidence": 0.14695315062999725
+          },
+          {
+            "label": "analysis",
+            "confidence": 0.038195863366127014
+          }
+        ]
+      },
+      "note": "The full comment fits within the model’s input limit.",
+      "status": "PASS"
+    },
+    {
+      "id": "hn_50052200",
+      "predicted_label": "reasoned_opinion",
+      "confidence": 0.5951,
+      "probabilities": {
+        "label": "reasoned_opinion",
+        "confidences": [
+          {
+            "label": "reasoned_opinion",
+            "confidence": 0.5950890183448792
+          },
+          {
+            "label": "analysis",
+            "confidence": 0.28725698590278625
+          },
+          {
+            "label": "reaction",
+            "confidence": 0.11765405535697937
+          }
+        ]
+      },
+      "note": "The full comment fits within the model’s input limit.",
+      "status": "PASS"
+    }
+  ],
+  "empty_input_rejected": true,
+  "process_stopped_cleanly": true,
+  "deployment": "Local Gradio server; stopped after smoke test as requested",
+  "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac",
+  "checked_at_utc": "2026-10-12T15:29:26Z"
+}

@@ -1,0 +1,16 @@
+{
+  "repository": "WestK25/ai201-project3-takemeter",
+  "tag": "v1.0.0",
+  "asset": "takemeter-model.zip",
+  "archive_sha256": "999668dfacda0a808a10be92b020caec6e924f92a839ac7bfa14fd8865aa7e65",
+  "weights_sha256": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac",
+  "files": {
+    "config.json": "c2a743ae986a429fe6192c14fc699117f2879f02cf766452832c756326afaa0c",
+    "model.safetensors": "d41585449ea3bba6f1521e693d418a376485a616ca982bc1a5f18b9e1014edac",
+    "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "tokenizer.json": "8b79639ec74b46604e730f505186eaafb1006d2fd00f2c4930d168bb7f894680",
+    "tokenizer_config.json": "a3c9410f27554c6e26af779fd147e536c6c5f9e5cb0e6b8f38ddaa25e1b0f6af",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "visibility": "private; GitHub authentication with repository access is required"
+}
