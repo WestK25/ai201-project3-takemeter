@@ -63,3 +63,7 @@ I will measure confidence calibration on the locked test predictions after model
 I will examine all actual mistakes and quantify label-confusion, length, and difficulty patterns. These are descriptive findings from a small test set, not proven causal explanations. I will build a Gradio interface around the saved model, exercise it through the real local HTTP API, record correct and incorrect demo outputs, and stop the server after testing.
 
 I will prepare a stratified 36-comment inter-annotator sample with blank second-person labels and an agreement/kappa script. I will keep the reference labels hidden from the independent labeling sheet and leave this bonus pending until another person actually completes it.
+
+### Memory recovery before model selection
+
+The first MPS run finished three epochs, then exhausted Metal memory during epoch four. I preserved its configuration, history, and checkpoint as a failed run. I will repeat the same predeclared optimization with fixed 256-token padding and clear unused MPS cache after each epoch, limiting changing tensor shapes. This is a resource correction, not a choice based on test results. Failed runs will be excluded from final selection.

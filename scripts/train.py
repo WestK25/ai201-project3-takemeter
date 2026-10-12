@@ -30,13 +30,13 @@ def main():
     tokenizer=AutoTokenizer.from_pretrained(BASE)
     model=AutoModelForSequenceClassification.from_pretrained(BASE,num_labels=len(LABELS),id2label=dict(enumerate(LABELS)),label2id=LABEL2ID,use_safetensors=True).to(device)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant':False})
-    config={'run_name':args.run_name,'base_model':BASE,'base_revision':model.config._commit_hash,'device':device,'platform':platform.platform(),'torch_version':torch.__version__,'seed':42,'learning_rate':args.learning_rate,'epochs_requested':args.epochs,'batch_size':args.batch_size,'gradient_accumulation_steps':args.accumulation_steps,'effective_batch_size':args.batch_size*args.accumulation_steps,'gradient_checkpointing':True,'weight_decay':.01,'max_length':256,'warmup_ratio':.1,'patience':args.patience,'selection_metric':'validation_macro_f1','test_used_for_selection':False,'train_sha256':manifest['splits']['train']['sha256'],'validation_sha256':manifest['splits']['validation']['sha256'],'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'truncated_train_examples':sum(len(x)>256 for x in tokenizer(train.text.tolist(),truncation=False)['input_ids']),'truncated_validation_examples':sum(len(x)>256 for x in tokenizer(val.text.tolist(),truncation=False)['input_ids'])}
+    config={'run_name':args.run_name,'base_model':BASE,'base_revision':model.config._commit_hash,'device':device,'platform':platform.platform(),'torch_version':torch.__version__,'seed':42,'learning_rate':args.learning_rate,'epochs_requested':args.epochs,'batch_size':args.batch_size,'gradient_accumulation_steps':args.accumulation_steps,'effective_batch_size':args.batch_size*args.accumulation_steps,'gradient_checkpointing':True,'weight_decay':.01,'max_length':256,'warmup_ratio':.1,'patience':args.patience,'selection_metric':'validation_macro_f1','test_used_for_selection':False,'padding':'max_length','status':'running','train_sha256':manifest['splits']['train']['sha256'],'validation_sha256':manifest['splits']['validation']['sha256'],'started_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'truncated_train_examples':sum(len(x)>256 for x in tokenizer(train.text.tolist(),truncation=False)['input_ids']),'truncated_validation_examples':sum(len(x)>256 for x in tokenizer(val.text.tolist(),truncation=False)['input_ids'])}
     save_json(out/'config.json',config)
-    collator=DataCollatorWithPadding(tokenizer=tokenizer)
+    collator=DataCollatorWithPadding(tokenizer=tokenizer,padding="max_length",max_length=256)
     generator=torch.Generator().manual_seed(42)
     train_loader=DataLoader(TextDataset(train,tokenizer),batch_size=args.batch_size,shuffle=True,collate_fn=collator,generator=generator)
     val_loader=DataLoader(TextDataset(val,tokenizer),batch_size=args.batch_size,collate_fn=collator)
-    optimizer=torch.optim.AdamW(model.parameters(),lr=args.learning_rate,weight_decay=.01)
+    optimizer=torch.optim.AdamW(model.parameters(),lr=args.learning_rate,weight_decay=.01,foreach=False)
     total=math.ceil(len(train_loader)/args.accumulation_steps)*args.epochs
     scheduler=get_linear_schedule_with_warmup(optimizer,num_warmup_steps=int(total*.1),num_training_steps=total)
     history=[];best=-1;stale=0;start=time.monotonic();model_path=ROOT/'models'/args.run_name
@@ -65,8 +65,10 @@ def main():
             best=score['macro_f1'];stale=0;config['best_epoch']=epoch;config['best_validation_macro_f1']=best
             model.save_pretrained(model_path,safe_serialization=True);tokenizer.save_pretrained(model_path)
         else: stale+=1
+        save_json(out/'config.json',config)
+        if device=='mps': torch.mps.empty_cache()
         if stale>=args.patience:break
-    config.update(epochs_completed=len(history),elapsed_seconds=time.monotonic()-start,model_path=str(model_path.relative_to(ROOT)),finished_at_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+    config.update(status='complete',epochs_completed=len(history),elapsed_seconds=time.monotonic()-start,model_path=str(model_path.relative_to(ROOT)),finished_at_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
     save_json(out/'config.json',config)
     print('Training finished; checkpoint selected using validation only.',flush=True)
 if __name__=='__main__':main()

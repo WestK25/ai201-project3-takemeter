@@ -6,7 +6,7 @@ import json,re,time
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 from dotenv import load_dotenv
-from groq import Groq
+from groq import Groq, RateLimitError
 from takemeter.common import ROOT,LABELS,metrics,save_json,sha256,verify_splits
 
 def parse_label(raw):
@@ -41,7 +41,15 @@ def main():
         failures=[]
         for attempt in range(3):
             kwargs={'reasoning_effort':'low'} if model.startswith('openai/') else {}
-            resp=client.chat.completions.create(model=model,messages=[{'role':'system','content':prompt},{'role':'user','content':row.text}],temperature=0,max_completion_tokens=2048,**kwargs)
+            for request_attempt in range(8):
+                try:
+                    resp=client.chat.completions.create(model=model,messages=[{'role':'system','content':prompt},{'role':'user','content':row.text}],temperature=0,max_completion_tokens=2048,**kwargs)
+                    break
+                except RateLimitError:
+                    if request_attempt == 7: raise
+                    print('Groq rate limit: pausing before retry.', flush=True)
+                    time.sleep(15)
+            time.sleep(4)
             try: label=parse_label(resp.choices[0].message.content or '')
             except ValueError:
                 failures.append(resp.model_dump());continue
@@ -50,7 +58,7 @@ def main():
             return label
         save_json(path.with_suffix('.failed.json'),{'id':row.id,'responses':failures})
         raise RuntimeError(f'Could not parse baseline for {row.id}')
-    with ThreadPoolExecutor(max_workers=2) as pool: predictions=list(pool.map(predict,list(test.itertuples(index=False))))
+    with ThreadPoolExecutor(max_workers=1) as pool: predictions=list(pool.map(predict,list(test.itertuples(index=False))))
     out=test[['id','text','label']].rename(columns={'label':'gold_label'})
     out['predicted_label']=predictions;out['correct']=out.gold_label==out.predicted_label;out['model']=model
     out.to_csv(ROOT/'artifacts/baseline_predictions.csv',index=False)
