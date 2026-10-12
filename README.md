@@ -1,5 +1,310 @@
 # TakeMeter
 
-I am building a Hacker News reasoning-depth classifier for Applications of AI Project 3. I directed Codex to implement and test it with honest evidence. Results will be added after real runs.
+## Project Overview
+
+I built TakeMeter to classify the depth of support in Hacker News comments as `analysis`, `reasoned_opinion`, or `reaction`. I directed an AI-assisted workflow for collection, annotation, local DistilBERT fine-tuning, a zero-shot Groq comparison, and a working Gradio interface. My final test accuracy is **64.44%** and macro-F1 is **0.6375**. The comparison is mixed; I do not claim that fine-tuning improved every metric.
+
+I approved the community and starting taxonomy in my project brief. Codex performed the implementation, annotation audits, calculations, and automated interface tests. My later personal reviews are still recorded as pending in [HUMAN_REVIEW.md](HUMAN_REVIEW.md); I have not claimed that I reviewed every row or personally ran every command.
+
+## Community Choice
+
+I chose Hacker News because it is public, text-heavy, technically varied, and relevant to my AI/Computer Engineering interests. It includes detailed explanations, personal experiences, and unsupported reactions. I used the [official Firebase API](https://github.com/HackerNews/API), with source item IDs, story IDs, URLs, and cached raw responses. This is a small collected snapshot, not a representative survey of the whole community.
+
+## Label Taxonomy
+
+**`analysis`:** A post/comment that develops a claim through multiple connected reasons, a concrete mechanism or tradeoff, or specific externally checkable evidence, so a reader can follow how the support leads to the conclusion.
+
+**`reasoned_opinion`:** A post/comment that states a judgment or position and gives at least one meaningful supporting reason, example, or personal experience, but does not develop the support deeply enough to count as full analysis.
+
+**`reaction`:** A post/comment whose main function is approval, disapproval, prediction, emotional response, joke, snark, or unsupported judgment, with little or no substantive reasoning offered.
+
+These examples are synthetic illustrations, kept outside the real dataset:
+
+| Label | Synthetic planning example 1 | Synthetic planning example 2 |
+| --- | --- | --- |
+| analysis | Caching reduces repeated database reads, but several writers make invalidation harder. A short TTL limits staleness at the cost of more misses. | Moving a compiler pass earlier removes branches before register allocation, reducing live ranges and spills. |
+| reasoned_opinion | I prefer this editor because its shortcuts are easier for me to remember. | I would avoid that host; my small site went down twice last week. |
+| reaction | This launch is a complete disaster. | Finally, something useful! |
+
+## Hardest Label Boundary
+
+The hardest boundary for me was one meaningful reason versus developed analysis. I use an explicit mechanism, connected reasoning, tradeoff, or evidence tied to a conclusion for analysis. One brief supporting reason or experience is reasoned_opinion. An unsupported judgment, joke, or emotional response is reaction. I classify the author's contribution, not reasoning they quote. Length, technical vocabulary, a link alone, and factual correctness do not determine the label. Pure information-seeking questions and fragments without a fitting discourse function were excluded.
+
+## Dataset
+
+I collected 953 usable candidate comments from 32 stories through top, best, Ask HN, and Show HN feeds. The final CSV contains **300 real comments**, with **100 analysis, 100 reasoned_opinion, and 100 reaction** examples: 33.33% each. It includes **50 hard cases**. I removed dead/deleted comments, cleaned HTML/entities/whitespace, and checked duplicate IDs and normalized text. The collector found no exact duplicates to remove in this run; the final dataset has none.
+
+I used Qwen through Groq for 170 initial annotations and Codex for another 206 after an API limit interrupted annotation. Codex inspected 36 real pilot comments before the full pass and reviewed 86 comments in total, recording 26 label corrections. Of the 300 selected rows, 144 began with Qwen labels and 156 with Codex labels; all 300 are disclosed as AI-assisted. Codex retained 79 reviewed examples and filled each class to 100 with seed-42 sampling. I did not relabel comments merely to fill a quota. [Annotation audit](evidence/annotation_audit.md), [provenance](evidence/annotation_provenance.json), and [full labeled CSV](data/labeled_posts.csv) preserve this process.
+
+My labels are AI-assisted reference labels, not independently established human ground truth. The balanced sample is artificial, and deliberately retaining reviewed cases affects its composition. Personal review is pending. I preserve uncertainty and do not treat the automated audit as human involvement.
+
+The locked stratified seed-42 split is **210 train / 45 validation / 45 test**, with 70/15/15 examples per class. IDs and SHA-256 hashes are in [the manifest](artifacts/split_manifest.json). There is no row overlap, but 24 stories appear in both train and test, so this evaluates held-out comments rather than unseen-story generalization.
+
+## Difficult Annotation Cases
+
+I used AI assistance to identify and explain these real boundary cases. My own review remains pending.
+
+### hn_50052496: `reaction`
+
+OP isn't just making a straw man argument, they're making the entire straw family. > Those defending the poor performance of vibe coded apps have parroted the famous lines AI guys used in the past - “It is only days old” and “this is the worst it gets”. They make the mistake of equating human app development time with generative AI development time (hundreds of times faster). A vibe coded app is, in human hours, not only a few days old but closer to two or three years old. If a brush engine or transform tool works badly after the human equivalent of three years of development that is a demonstration of bad planning or an AI model not doing a good job. I legitimately cannot parse the logic behind this argument.
+
+My AI-assisted annotation decision: The long reasoning belongs to the quoted opponent; the author adds ridicule and says the logic is unparseable. [Source](https://news.ycombinator.com/item?id=50052496).
+### hn_50052518: `reasoned_opinion`
+
+Can I introduce you to iframes? Clunky but they do exactly what you are asking for.
+
+My AI-assisted annotation decision: The recommendation includes a brief functional reason and a clunkiness caveat, without a mechanism. [Source](https://news.ycombinator.com/item?id=50052518).
+### hn_50049573: `analysis`
+
+It’s a question of entropy. If your device is unusual in detectable ways, then the fingerprint has high entropy. But on my iPhone I suspect most of the things being fingerprinted are the same. How many other people get “smug koala”?
+
+My AI-assisted annotation decision: A mechanism links detectability, entropy and shared iPhone properties to fingerprint uniqueness. [Source](https://news.ycombinator.com/item?id=50049573).
+
+## Fine-Tuning Pipeline
+
+I fine-tuned **distilbert-base-uncased** locally on an Apple Silicon Mac with **8 GB unified memory**, Python 3.12, PyTorch 2.8.0, and **Apple MPS**. I used learning rate **2e-05**, AdamW weight decay **0.01**, microbatch **4**, **4** accumulation steps (effective batch **16**), 10% warmup, gradient clipping at 1.0, and a 256-token limit. All model layers were trainable.
+
+I chose a small microbatch with gradient checkpointing to fit this Mac. My first dynamic-padding attempt ran out of MPS memory after three epochs. I preserved it as a failed run and repeated the optimization with fixed padding and cache cleanup. The completed run stopped after **9 epochs** with patience 3; **epoch 6** had the best validation macro-F1, **0.6405**. I selected and locked that checkpoint before inspecting test predictions. I did not tune on the test set. 8 training examples and 2 test examples were truncated. [Training configuration](artifacts/training_config.json), [history](artifacts/training_history.json), [selection lock](artifacts/model_selection.json), and [recovery notes](evidence/recovery.md) record the actual run.
+
+The successful run took 149.0 seconds for its training/validation loop. I retained only its best checkpoint, plus the earlier failed-run checkpoint for recovery evidence. The selected model is distributed as a checksum-verified GitHub release asset, not a large Git blob.
+
+## Zero-Shot Baseline
+
+The assignment specified `meta-llama/llama-4-scout-17b-16e-instruct`. I first attempted that exact model through Groq. The account returned **HTTP 404 / model_not_found**. [Sanitized verification](evidence/scout_verification.json) preserves the actual response; [Groq's deprecation documentation](https://console.groq.com/docs/deprecations) lists its July 17, 2026 retirement and replacement. I therefore used **openai/gpt-oss-120b**, not invented Scout results.
+
+My [exact prompt](prompts/baseline_prompt.txt) contains only the taxonomy and strict output instructions, with no examples. I sent comment text without gold labels, used temperature 0 and low reasoning effort, parsed responses strictly, paced requests after a rate limit, and preserved sanitized response evidence. Both systems used the **same 45 locked test IDs in the same order**. See [baseline run](evidence/baseline_run.json).
+
+## Evaluation Results
+
+| Model | Accuracy | Macro precision | Macro recall | Macro-F1 |
+| --- | --- | --- | --- | --- |
+| Groq openai/gpt-oss-120b | 66.67% | 0.7670 | 0.6667 | 0.5894 |
+| Fine-tuned DistilBERT | 64.44% | 0.6330 | 0.6444 | 0.6375 |
+
+Fine-tuning changed accuracy by **-2.22 percentage points** and macro-F1 by **+0.0480**. DistilBERT got **29/45** correct; the baseline got **30/45**. I improved balance across class F1 scores while losing one correct prediction overall. The baseline rarely selected analysis: its analysis recall was 2/15, versus 12/15 for DistilBERT. These small-sample differences do not establish statistical superiority.
+
+My predeclared accuracy >=0.70, macro-F1 >=0.68, and every-class F1 >=0.55 targets were **not met**. Dataset balance and the confidence-ordering target were met. I report the misses rather than revising the targets or test labels after seeing results. [Full comparison](artifacts/evaluation_results.json).
+
+## Per-Class Metrics
+
+| Model | Class | Precision | Recall | F1 | Support |
+| --- | --- | --- | --- | --- | --- |
+| Baseline | analysis | 1.0000 | 0.1333 | 0.2353 | 15 |
+| Baseline | reasoned_opinion | 0.6190 | 0.8667 | 0.7222 | 15 |
+| Baseline | reaction | 0.6818 | 1.0000 | 0.8108 | 15 |
+| Fine-tuned | analysis | 0.7500 | 0.8000 | 0.7742 | 15 |
+| Fine-tuned | reasoned_opinion | 0.4615 | 0.4000 | 0.4286 | 15 |
+| Fine-tuned | reaction | 0.6875 | 0.7333 | 0.7097 | 15 |
+
+## Confusion Matrix
+
+Rows are reference labels and columns are predictions. Counts sum to 45.
+
+| Gold / predicted | analysis | reasoned_opinion | reaction |
+| --- | --- | --- | --- |
+| analysis | 12 | 3 | 0 |
+| reasoned_opinion | 4 | 6 | 5 |
+| reaction | 0 | 4 | 11 |
+
+![Fine-tuned confusion matrix](confusion_matrix.png)
+
+## Error Analysis
+
+I used Codex to inspect all **16 real wrong predictions** and draft the following interpretations. These explanations are hypotheses about failure, not measurements of the model's internal causes. [All errors](artifacts/errors.csv) and [detailed report](evidence/error_analysis.md) preserve the complete evidence.
+
+### hn_50052200
+
+Along those same lines, I still don't really understand why so many people call it 110v and 220v when the US hasn't been those voltages for around 100 years and it's been 120v and 240v for about 60 years (it was gradually stepped up the voltage starting in the 1930s).
+
+Reference **analysis**; predicted **reasoned_opinion**; confidence **0.5951**.
+
+Probabilities: analysis=0.2873, reasoned_opinion=0.5951, reaction=0.1177.
+
+The author challenges the 110/220-volt terminology using specific historical voltage levels and an approximate timeline. That checkable evidence is explicitly tied to the conclusion, which meets analysis even in one paragraph; the classifier does not verify whether the history is true.
+
+I think the opening expression of confusion and the short, conversational wording may have outweighed the dates and evidence. The probabilities show uncertainty rather than a decisive rejection of analysis.
+
+I would add training examples of concise evidence-backed claims, paired with similarly short unsupported claims, and have people independently review the evidence-versus-opinion boundary.
+
+### hn_50042014
+
+I am happy with my Poco F3 with lineageos. Also converted my moms phone, and works better for sure than that chinese crap bloat
+
+Reference **reasoned_opinion**; predicted **reaction**; confidence **0.5865**.
+
+Probabilities: analysis=0.0436, reasoned_opinion=0.3699, reaction=0.5865.
+
+The recommendation is supported by the author’s own phone use and experience converting a family member’s phone, including a brief performance comparison. That is a meaningful personal reason without an extended mechanism, so the reference is reasoned_opinion.
+
+I think the emotive closing language and positive opening may have led the model to emphasize sentiment over the supporting experience. This is a hypothesis from the text, not an attribution measurement.
+
+I would add examples that keep personal experience constant while varying positive, negative, and neutral wording, then validate whether the model relies less on sentiment.
+
+### hn_50048156
+
+My interpretation of this is something like: if LLMs are to be mega useful token counts need to increase by many orders of magnitude -> broad adoption (and spending) would require token costs to drop by many orders of magnitude -> before the common folk get mega useful tools existing GPUs will be worthless
+
+Reference **analysis**; predicted **reasoned_opinion**; confidence **0.4969**.
+
+Probabilities: analysis=0.4228, reasoned_opinion=0.4969, reaction=0.0802.
+
+The comment explicitly links usefulness to larger token volumes, broad adoption to lower token prices, and those economics to the claimed obsolescence of current GPUs. Multiple connected causal steps meet analysis even though the prediction is speculative.
+
+I think the hedged opening and compact arrow notation may have made the model treat the causal chain as a loosely supported opinion. Confidence is low enough that this is a useful borderline example.
+
+I would add compact causal-chain examples in both prose and arrow notation, with counterexamples that merely list opinions, and compare them on a new validation set.
+
+### hn_50052549
+
+> And when it comes to customer support things become even sadder looking. One or two guys in a Discord chatroom cannot support a global user base, especially when those two guys are hunting for underage children to speak to on Discord (yes, I have seen what vibe coders do). > Instead of hurling hate speech and bile at thousands of software engineers who lead innovation at large companies (Adobe, Autodesk, Maxxon, Celsys, and others), show them some gratitude for their efforts. They are the engineers who innovate and everyone else follows. Just because they work at a big company doesn't mean they are committing human rights abuses. We have a generation brainwashed by envy and hate instead of urging everyone to be greater and bigger. I mean okay vibe coded photoshop clones is one thing but arguing your enemies are pedos and you're good guys that deserve all the gratitude in the world is not a great way to make an argument. There are many good valid points in the whole insanity of the whole trend imo but this article drifts a LOT.
+
+Reference **reasoned_opinion**; predicted **analysis**; confidence **0.8636**.
+
+Probabilities: analysis=0.8636, reasoned_opinion=0.1036, reaction=0.0327.
+
+The long initial passages are quotations. The author’s own contribution judges the article’s argumentative style, explains that accusation and self-praise weaken it, and briefly acknowledges valid points. That support is meaningful but not deeply developed, so I retain reasoned_opinion under the author-contribution rule.
+
+I think quoted length and argumentative vocabulary may have inflated the model’s estimate of reasoning depth. The 0.86 confidence makes this a clear overconfident boundary error; I cannot prove that quotes caused it from this single prediction.
+
+I would preserve quotation boundaries in preprocessing and add contrastive quote-heavy examples labeled by the author’s contribution. Any new preprocessing would need a new train/validation experiment and a fresh untouched test set.
+
+## Systematic Error Pattern
+
+The clearest pattern I found in the counts was the middle class: **9/15 reasoned_opinion comments were wrong**, accounting for **9/16 errors (56.25%)**. Five went to reaction and four to analysis. Both directions matter: the model can ignore a brief reason or overestimate its depth. Every wrong prediction crosses a boundary involving reasoned_opinion; there are no direct analysis/reaction confusions in this test set.
+
+| Gold → prediction | Count | Share of all errors |
+| --- | --- | --- |
+| reasoned_opinion → reaction | 5 | 31.25% |
+| reaction → reasoned_opinion | 4 | 25.00% |
+| reasoned_opinion → analysis | 4 | 25.00% |
+| analysis → reasoned_opinion | 3 | 18.75% |
+
+The [error report](evidence/error_analysis.json) also quantifies length, quotation, and difficulty groups. These exploratory patterns come from 45 examples and are not causal claims. I would next collect independently reviewed middle-class and quote-heavy examples, then use a new untouched test set for any revised model.
+
+I also found a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule. I left the locked labels and reported metrics unchanged and flagged it for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
+
+## Confidence Calibration
+
+I used five fixed softmax-confidence bins, without fitting a temperature on test data. ECE is **0.0648**; mean confidence is **0.6496**, compared with accuracy **0.6444**. The higher-confidence half scored **78.26%**, versus **50.00%** for the lower half. Confidence has useful ordering here, but bin accuracy is not strictly increasing: the highest bin has only three examples and one is wrong. The small sample cannot establish dependable calibration.
+
+| Confidence bin | Count | Mean confidence | Accuracy | Accuracy − confidence |
+| --- | --- | --- | --- | --- |
+| [0.00, 0.40) | 0 | empty | empty | empty |
+| [0.40, 0.55) | 13 | 0.4970 | 0.4615 | -0.0354 |
+| [0.55, 0.70) | 17 | 0.6269 | 0.7059 | 0.0790 |
+| [0.70, 0.85) | 12 | 0.7913 | 0.7500 | -0.0413 |
+| [0.85, 1.00] | 3 | 0.8731 | 0.6667 | -0.2064 |
+
+![Reliability plot](calibration_plot.png)
+
+I saved [per-example confidence/correctness](artifacts/calibration_raw.csv), [full probabilities](artifacts/finetuned_predictions.csv), [bins](artifacts/calibration.csv), and [ECE](artifacts/calibration.json). The signed table gap is accuracy minus mean confidence; ECE weights its absolute value by bin count.
+
+## Sample Classifications
+
+I reran these exact real comments using the current selected checkpoint. Full text, source links, reference notes, probabilities, and current-model hashes are in [demo_examples.json](data/demo_examples.json).
+
+| Real comment ID | Reference | Prediction | Confidence | Correct |
+| --- | --- | --- | --- | --- |
+| hn_50042531 | analysis | analysis | 0.5270 | True |
+| hn_50046210 | reasoned_opinion | reasoned_opinion | 0.4904 | True |
+| hn_50009901 | reaction | reaction | 0.8149 | True |
+| hn_50052200 | analysis | reasoned_opinion | 0.5951 | False |
+
+## What the Model Learned vs What I Intended
+
+My goal was reasoning depth, not sentiment, topic, length, or truth. The confusion matrix suggests the model learned a useful separation between substantial analysis and unsupported reaction, but not a stable middle boundary. The concise historical-evidence error and the quote-heavy overconfident error show why surface form can still interfere. That interpretation remains a hypothesis; I did not run causal attribution experiments. A bigger, independently reviewed dataset and story-disjoint evaluation would provide stronger evidence than optimizing this small test set.
+
+## Deployed Interface
+
+I implemented and locally deployed `app.py` with Gradio. It accepts a new comment and shows the predicted label, softmax confidence, all three probabilities, and a truncation notice. Empty input produces a clear error. The interface classifies wording and does not fact-check it.
+
+Codex launched the real HTTP server, exercised its prediction endpoint on the four current-model demo examples, checked empty-input handling, and stopped it cleanly. [Smoke-test evidence](evidence/interface_smoke_test.json) records the results. **This is a tested local deployment; no persistent public hosted endpoint is claimed.** If the instructor interprets this stretch as requiring public hosting, that additional interpretation is not fulfilled by a local URL.
+
+```bash
+cd "/Users/kylewest/Documents/Howard/Courses/Senior Year/AI Course/Project 3/ai201-project3-takemeter"
+source .venv/bin/activate
+python app.py
+```
+
+Open **http://127.0.0.1:7860**. I stop the app with Ctrl+C when finished.
+
+## Inter-Annotator Reliability
+
+**PENDING — real second-person labels required.** I prepared 36 examples and left every `second_annotator_label` blank. I will give the independent person the blind sheet so they cannot copy my reference labels. [Instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) explain the process and `python scripts/compute_agreement.py` computes agreement, Cohen's kappa, and disagreement patterns only when the sample is complete. The primary labels are AI-assisted; I do not claim two independent human annotators.
+
+## AI Usage
+
+I directed the project, approved Hacker News and the taxonomy in my brief, required real source data and test evidence, and asked Codex to recover the storage-interrupted build. Codex wrote substantial code and documentation, ran commands, and performed the automated analysis. I did not personally write all code or manually label all 300 comments.
+
+I used AI in three concrete ways. First, I requested synthetic boundary stress tests and a 36-comment real pilot; the resulting rule distinguishes the author's own reasoning from quotations and excludes pure information requests. Second, I requested annotation assistance: Qwen and Codex supplied initial labels, and Codex's full-text audit changed 26 labels with retained reasons. Third, I requested actual error-pattern analysis; the retained finding is supported by the 9/15 reasoned_opinion failure count, while mechanism explanations stay explicitly tentative. The scripts and provenance distinguish these AI actions from my own later review.
+
+My personal review of representative examples, difficult cases, distribution, results, interpretations, the interface, and final documents is **pending until I actually complete it**. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) makes that review concrete. I will not replace this status with an invented claim that it happened.
+
+## Spec Reflection
+
+The spec helped me separate planning, data, training, and evidence: I committed planning in `b9d7330` before committing the final dataset in `1c1103d`, then locked splits and checkpoint selection before final testing. The numerical confusion matrix and real error requirement kept the report grounded in actual outputs.
+
+My clearest divergence is the unavailable Scout model; I retained the account's real error and used Groq's documented replacement. I also adjusted microbatching and padding after memory failures, while keeping validation-only selection. My results missed the initial quality targets, and independent human review is not complete. I would rather document those limitations than imply the assignment guaranteed a strong classifier.
+
+## Reproduction
+
+For this existing Mac checkout, I can activate `.venv` and run `python app.py`; the selected model is already saved locally. The repository is private, so another machine needs authorized GitHub access.
+
+For a fresh Python 3.12 checkout:
+
+```bash
+git clone https://github.com/WestK25/ai201-project3-takemeter.git
+cd ai201-project3-takemeter
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+# Authenticate gh with an account that can access this private repository.
+python scripts/download_model.py
+python scripts/validate_dataset.py
+python scripts/create_splits.py
+python scripts/evaluate_model.py
+python scripts/calibration.py
+python scripts/analyze_errors.py
+python scripts/prepare_demo.py
+python scripts/smoke_test_interface.py
+pytest
+python scripts/audit_rubric.py
+python app.py
+```
+
+For a fresh Groq baseline, I put `GROQ_API_KEY` in my ignored `.env`, preserve the committed response cache as evidence, and run `python scripts/probe_groq.py` followed by `python scripts/run_baseline.py`. Existing responses are reused only when model, prompt hash, and test hash match. To make new API calls for the same experiment, I first move `evidence/baseline_responses` to a separate backup outside the working tree. A different available model is a new experiment, not the recorded Scout-fallback result.
+
+To independently repeat training, I use a disposable copy of the checkout, preserve the committed reference artifacts, remove only that copy's `artifacts/model_selection.json`, `artifacts/finetuned_predictions.csv`, `artifacts/training_runs`, and `models/takemeter`, then run:
+
+```bash
+python scripts/train.py --run-name reproduced --epochs 10 --batch-size 4 --accumulation-steps 4
+python scripts/select_model.py
+python scripts/evaluate_model.py
+```
+
+That is a replication with fixed hyperparameters, not permission to tune on already published test results. Small numerical differences across hardware and library versions are possible. I do not overwrite the original final run. Core dependencies are pinned in `requirements.txt`; the complete tested environment is in `requirements-lock.txt`. The local `.nosync` layout protects disposable runtime files from iCloud eviction; conventional paths are symlinks on this Mac, and those symlinks are ignored by Git.
+
+## Demo Video
 
 Demo Video: [ADD LINK AFTER RECORDING]
+
+I have not recorded the video. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) provides a 3–5 minute flow with exact inputs and outputs; [DEMO_CHECKLIST.md](DEMO_CHECKLIST.md) lists my recording steps.
+
+## Repository Structure
+
+| Path | Purpose |
+|---|---|
+| `planning.md` | Pre-data plan, taxonomy, success targets, and pre-implementation stretch plan |
+| `data/labeled_posts.csv`, `data/raw/` | Complete real dataset and source snapshots |
+| `data/splits/`, `artifacts/split_manifest.json` | Locked train, validation, and test partitions |
+| `prompts/` | Annotation and exact zero-shot prompts |
+| `scripts/`, `takemeter/` | Reproducible collection, validation, training, evaluation, inference, and audits |
+| `artifacts/` | Actual predictions, metrics, calibration, selection, and release checksums |
+| `evidence/` | API responses, annotation reviews, recovery, tests, and rubric audit |
+| `app.py`, `data/demo_examples.json` | Tested local interface and actual-model examples |
+| `tests/` | Data, parsing, leakage, metrics, inference, calibration, agreement, and security checks |
+| `models/` (ignored) | Saved checkpoints supplied separately as a release asset |
+
+## Security / Secrets
+
+I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json), [test results](evidence/pytest_results.json), and [rubric audit](evidence/final_audit.md) record actual checks. I do not upload credentials or virtual environments with the model release.

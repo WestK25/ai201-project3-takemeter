@@ -1,0 +1,107 @@
+{
+  "checked_at_utc": "2026-10-12T15:30:43Z",
+  "criteria": [
+    {
+      "item": "Label Taxonomy",
+      "points": 3,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "README taxonomy, two examples per label, planning boundary rules"
+    },
+    {
+      "item": "Annotated Dataset",
+      "points": 4,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "300 real source-linked rows; validator and provenance tests; 100/100/100 balance; 50 hard cases; three README cases"
+    },
+    {
+      "item": "Fine-Tuning Pipeline",
+      "points": 2,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "Completed MPS training history; validation-only epoch selection; live saved-model inference test"
+    },
+    {
+      "item": "Baseline Comparison",
+      "points": 2,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "Actual Scout 404 evidence; gpt-oss-120b replacement; zero-shot prompt; identical 45 test IDs"
+    },
+    {
+      "item": "Evaluation / Error Analysis",
+      "points": 5,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "Actual accuracy, per-class precision/recall/F1, Markdown/PNG matrix, four real detailed errors, quantified pattern; quality targets honestly missed"
+    },
+    {
+      "item": "planning.md",
+      "points": 4,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "Planning commit b9d7330 precedes final dataset commit 1c1103d; stretch plan commit 1407b6b precedes implementation"
+    },
+    {
+      "item": "AI Usage / Spec Reflection",
+      "points": 2,
+      "stretch": false,
+      "status": "PASS",
+      "evidence": "First-person AI disclosure with concrete annotation, stress-test and error-analysis examples; honest pending personal review; Scout divergence"
+    },
+    {
+      "item": "Demo Recording",
+      "points": 3,
+      "stretch": false,
+      "status": "PENDING",
+      "evidence": "PENDING — recording required; exact commands, four verified examples, correct/error explanations and 4-minute script prepared"
+    },
+    {
+      "item": "Confidence Calibration",
+      "points": 1,
+      "stretch": true,
+      "status": "PASS",
+      "evidence": "Five fixed bins, count/mean/accuracy/gap, ECE, raw probabilities and validated plot"
+    },
+    {
+      "item": "Error Pattern Analysis",
+      "points": 1,
+      "stretch": true,
+      "status": "PASS",
+      "evidence": "All 16 errors counted; 9/15 middle-class failures; length, quote and difficulty groups; causal claims avoided"
+    },
+    {
+      "item": "Deployed Interface",
+      "points": 1,
+      "stretch": true,
+      "status": "PASS",
+      "evidence": "Gradio locally launched and tested over HTTP, four predictions, empty-input rejection, clean stop. This is local deployment; persistent public hosting is not claimed."
+    },
+    {
+      "item": "Inter-Annotator Reliability",
+      "points": 1,
+      "stretch": true,
+      "status": "PENDING",
+      "evidence": "PENDING — actual independent second-person labels required; 36 real rows, blind sheet and tested kappa tool prepared"
+    }
+  ],
+  "required_pass_points": 22,
+  "required_pending_points": 3,
+  "stretch_pass_points": 3,
+  "stretch_pending_points": 1,
+  "tests": {
+    "status": "PASS",
+    "passed": 52,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 52,
+    "command": "python -m pytest -q --junitxml=evidence/pytest.xml",
+    "junit_sha256": "bc2074c1b0f8951ad1afe040723036af8ccb6ce279c2144466c6b03969472fbc"
+  },
+  "security_status": "PASS",
+  "human_review_status": "PENDING; approval of the original brief is recorded, later personal reviews are not fabricated.",
+  "limitation": "Self-audit against the supplied rubric, not an awarded grade. Interface point uses local deployment; public-hosting interpretation requires additional work.",
+  "status": "PASS_WITH_PENDING_HUMAN_ITEMS"
+}
