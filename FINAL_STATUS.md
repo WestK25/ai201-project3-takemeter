@@ -11,7 +11,7 @@
 - Tests: **52 passed / 0 failed / 0 skipped**, plus 0 test errors.
 - Required self-audit: **22/25 supported**, **3 points pending for the recording**, no failed criteria.
 - Stretch: **3/4 implemented and tested** — calibration, quantified error patterns, and a locally deployed Gradio interface. The interface was stopped cleanly after its HTTP smoke test. I do not claim a persistent public URL.
-- Storage at finalization: approximately **12.1 GiB** free.
+- Storage at finalization: approximately **11.6 GiB** free.
 
 ## What I recovered
 
@@ -19,7 +19,7 @@ I preserved the original planning and setup commits and reused the valid 300-row
 
 ## GitHub delivery
 
-My final GitHub push and release verification are in progress; this status will be updated after they succeed.
+I verified the pushed commit `af68b9b553dab31a797427087c9aa57f56bea412` against remote main, and verified the private release asset by downloading it and checking its SHA-256. The final delivery check is repeated after committing this report so local and remote main agree.
 
 My selected checkpoint is distributed as the private `v1.0.0` GitHub release asset `takemeter-model.zip`, with checksums in artifacts/model_release.json. It is not stored as a huge Git blob. The normal app uses the existing local checkpoint; an authorized fresh checkout can run `python scripts/download_model.py`.
 
