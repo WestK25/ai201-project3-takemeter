@@ -7,6 +7,5 @@
   "local_existed": false,
   "groq_key_available": true,
   "prior_projects_modified": false,
-  "client_date": "2026-10-12",
-  "clock_policy": "Execution timestamps use the actual host clock; user-facing schedule uses client America/New_York date."
+  "client_date": "2026-10-12"
 }

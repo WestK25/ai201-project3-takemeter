@@ -11,7 +11,7 @@ I used Codex to run this evidence-based self-audit. It does not award my grade.
 | Evaluation / Error Analysis | 5 | PASS | Actual accuracy, per-class precision/recall/F1, Markdown/PNG matrix, four real detailed errors, quantified pattern; quality targets honestly missed |
 | planning.md | 4 | PASS | Planning commit b9d7330 precedes final dataset commit 1c1103d; stretch plan commit 1407b6b precedes implementation |
 | AI Usage / Spec Reflection | 2 | PASS | First-person AI disclosure with concrete annotation, stress-test and error-analysis examples; honest pending personal review; Scout divergence |
-| Demo Recording | 3 | PENDING | PENDING — recording required; exact commands, four verified examples, correct/error explanations and 4-minute script prepared |
+| Demo Recording | 3 | PENDING | PENDING — recording required; README retains the video placeholder and application instructions; verified interface examples are preserved |
 | Confidence Calibration | 1 stretch | PASS | Five fixed bins, count/mean/accuracy/gap, ECE, raw probabilities and validated plot |
 | Error Pattern Analysis | 1 stretch | PASS | All 16 errors counted; 9/15 middle-class failures; length, quote and difficulty groups; causal claims avoided |
 | Deployed Interface | 1 stretch | PASS | Gradio locally launched and tested over HTTP, four predictions, empty-input rejection, clean stop. This is local deployment; persistent public hosting is not claimed. |

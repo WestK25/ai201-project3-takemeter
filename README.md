@@ -238,7 +238,7 @@ I directed the project, approved Hacker News and the taxonomy in my brief, requi
 
 I used AI in three concrete ways. First, I requested synthetic boundary stress tests and a 36-comment real pilot; the resulting rule distinguishes the author's own reasoning from quotations and excludes pure information requests. Second, I requested annotation assistance: Qwen and Codex supplied initial labels, and Codex's full-text audit changed 26 labels with retained reasons. Third, I requested actual error-pattern analysis; the retained finding is supported by the 9/15 reasoned_opinion failure count, while mechanism explanations stay explicitly tentative. The scripts and provenance distinguish these AI actions from my own later review.
 
-My personal review of representative examples, difficult cases, distribution, results, interpretations, the interface, and final documents is **pending until I actually complete it**. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) makes that review concrete. I will not replace this status with an invented claim that it happened.
+My personal review of representative examples, difficult cases, distribution, results, interpretations, the interface, and final documents is **pending until I actually complete it**. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records confirmed responsibilities and current review status separately from automated checks.
 
 ## Spec Reflection
 
@@ -288,7 +288,7 @@ That is a replication with fixed hyperparameters, not permission to tune on alre
 
 Demo Video: [ADD LINK AFTER RECORDING]
 
-I have not recorded the video. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) provides a 3–5 minute flow with exact inputs and outputs; [DEMO_CHECKLIST.md](DEMO_CHECKLIST.md) lists my recording steps.
+I have not recorded the required video. The application, example inputs, and inference instructions are documented above.
 
 ## Repository Structure
 

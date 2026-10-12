@@ -170,7 +170,7 @@ I directed the project, approved Hacker News and the taxonomy in my brief, requi
 
 I used AI in three concrete ways. First, I requested synthetic boundary stress tests and a 36-comment real pilot; the resulting rule distinguishes the author's own reasoning from quotations and excludes pure information requests. Second, I requested annotation assistance: Qwen and Codex supplied initial labels, and Codex's full-text audit changed 26 labels with retained reasons. Third, I requested actual error-pattern analysis; the retained finding is supported by the 9/15 reasoned_opinion failure count, while mechanism explanations stay explicitly tentative. The scripts and provenance distinguish these AI actions from my own later review.
 
-My personal review of representative examples, difficult cases, distribution, results, interpretations, the interface, and final documents is **pending until I actually complete it**. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) makes that review concrete. I will not replace this status with an invented claim that it happened.
+My personal review of representative examples, difficult cases, distribution, results, interpretations, the interface, and final documents is **pending until I actually complete it**. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records confirmed responsibilities and current review status separately from automated checks.
 
 ## Spec Reflection
 
@@ -220,7 +220,7 @@ That is a replication with fixed hyperparameters, not permission to tune on alre
 
 Demo Video: [ADD LINK AFTER RECORDING]
 
-I have not recorded the video. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) provides a 3–5 minute flow with exact inputs and outputs; [DEMO_CHECKLIST.md](DEMO_CHECKLIST.md) lists my recording steps.
+I have not recorded the required video. The application, example inputs, and inference instructions are documented above.
 
 ## Repository Structure
 
@@ -242,83 +242,29 @@ I have not recorded the video. [DEMO_SCRIPT.md](DEMO_SCRIPT.md) provides a 3–5
 I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json), [test results](evidence/pytest_results.json), and [rubric audit](evidence/final_audit.md) record actual checks. I do not upload credentials or virtual environments with the model release.
 """
     (ROOT/'README.md').write_text(readme)
-    command=f'cd "{ROOT}"\nsource .venv/bin/activate\npython app.py'
-    blocks=[]
-    for index,d in enumerate(demo,1):
-        explanation=d['reference_note'] if d['correct'] else next(c['gold_reason']+' '+c['failure_hypothesis'] for c in err['cases'] if c['id']==d['id'])
-        blocks.append(f"### Example {index}: {d['id']}\n\n```text\n{d['text']}\n```\n\nExpected prediction: **{d['predicted_label']}**. Confidence: **{d['confidence']:.4f}**. Reference: **{d['gold_label']}**. Correct: **{d['correct']}**.\n\nMy explanation: {explanation}")
-    script=f"""# My TakeMeter demo script
+    review_status = load('evidence/human_review.json')
+    areas = {
+        'community_and_initial_taxonomy': 'Community and initial taxonomy',
+        'boundaries_and_examples': 'Label boundaries and representative examples',
+        'dataset_distribution_and_audit': 'Dataset distribution and annotation audit',
+        'evaluation_and_error_interpretation': 'Evaluation and error interpretation',
+        'interface_and_final_documents': 'Interface and project documentation',
+    }
+    review_table = table(['Area', 'Recorded status'], [
+        [name, review_status[key]['status'].replace('_', ' ')]
+        for key, name in areas.items()
+    ])
+    review = f"""# Human involvement and review status
 
-I aim for 4 minutes. I complete my review in HUMAN_REVIEW.md before recording, and I do not claim the video is already recorded.
+I directed the project and approved Hacker News and the initial taxonomy in my project brief. This record distinguishes those decisions from personal review and automated checks.
 
-## Before recording
+{review_table}
 
-```bash
-{command}
-```
+The statuses above come from [the review record](evidence/human_review.json). Later personal reviews remain pending because their completion has not been confirmed.
 
-I open **http://127.0.0.1:7860** and keep README.md, artifacts/evaluation_results.json, confusion_matrix.png, and calibration_plot.png ready. These expected outputs came from the current saved checkpoint; small displayed rounding differences are normal.
-
-## 0:00–0:35 — My goal and dataset
-
-“I built TakeMeter to classify reasoning depth in Hacker News comments. I use analysis, reasoned opinion, and reaction. I collected 300 real comments with AI-assisted labels, balanced at 100 each, and locked 210 training, 45 validation, and 45 test examples. I directed the project and used Codex for substantial implementation and analysis.”
-
-## 0:35–2:15 — My live examples
-
-I paste the four inputs below or use their example buttons, then click Classify. I show all class probabilities. I explain a correct example and the final incorrect example using the reference taxonomy, not whether I agree with the comment.
-
-{chr(10).join(blocks)}
-
-## 2:15–3:05 — My real evaluation
-
-“I fine-tuned DistilBERT on Apple MPS and selected epoch {config['best_epoch']} using validation macro-F1. Test accuracy was {percent(f['accuracy'])} with macro-F1 {f['macro_f1']:.4f}. Groq's {b['model']} baseline scored {percent(b['accuracy'])} accuracy and {b['macro_f1']:.4f} macro-F1 on the same test set. Scout returned model_not_found, which I saved. Fine-tuning improved macro-F1 but lost one correct prediction overall. My original quality targets were not met.”
-
-I show the Markdown confusion matrix and PNG. “Nine of the fifteen reasoned-opinion examples were misclassified. The middle boundary is the main weakness.”
-
-## 3:05–3:40 — My confidence and limitations
-
-I show calibration_plot.png. “ECE is {cal['ece']:.4f}. The higher-confidence half was more accurate, but confidence is not a guarantee, and the highest bin contains only three comments. My labels are AI-assisted, and related stories span splits. I prepared 36 examples for another person to label independently; that bonus remains pending.”
-
-## 3:40–4:15 — My workflow and evidence
-
-I show planning.md and evidence/final_audit.md. I explain the preserved planning-before-data Git history, tests, honest AI usage, and recovery from storage and MPS memory failures. I use the actual human-review status; I do not say I reviewed every row or wrote every line myself.
-
-## After recording
-
-I stop Gradio with Ctrl+C, upload the video, replace `Demo Video: [ADD LINK AFTER RECORDING]` in README.md with the actual link, update the demo criterion, and commit/push that small change. I check that the instructor can access both the private repository and video.
-"""
-    (ROOT/'DEMO_SCRIPT.md').write_text(script)
-    (ROOT/'DEMO_CHECKLIST.md').write_text(f"""# My recording checklist
-
-- [ ] I completed the concrete review in HUMAN_REVIEW.md and recorded only reviews I actually performed.
-- [ ] I activated `.venv` and ran `python app.py` from the Project 3 repository.
-- [ ] I opened http://127.0.0.1:7860 and checked the four examples in data/demo_examples.json.
-- [ ] I can explain one correct prediction and the real incorrect historical-voltage example.
-- [ ] I have README.md, the confusion matrix, calibration plot, and final audit visible.
-- [ ] I describe the baseline as {b['model']} and mention Scout's saved model_not_found response.
-- [ ] I report {percent(f['accuracy'])} accuracy and {f['macro_f1']:.4f} macro-F1 without claiming every metric improved.
-- [ ] I explain AI-assisted labels, quote handling, middle-class errors, and the pending independent annotation.
-- [ ] I record 3–5 minutes using DEMO_SCRIPT.md.
-- [ ] I stop Gradio with Ctrl+C when finished.
-- [ ] I add the real video link to README.md and verify repository/video access for grading.
-- [ ] I commit and push the recording-link update; I do not mark independent annotation complete without actual labels.
-""")
-    review=f"""# My final human review
-
-I directed the project and approved Hacker News and the initial taxonomy in my brief. The checks below remain **PENDING** until I personally perform them. Codex's automated work does not complete these boxes for me.
-
-- [ ] I reviewed the exact taxonomy and boundary rules in planning.md, including author contribution versus quotation.
-- [ ] I reviewed the three real difficult cases in README.md and representative correct examples in data/demo_examples.json.
-- [ ] I reviewed the balanced distribution (100/100/100), the 26 corrections, AI-assisted provenance, and limitations in evidence/annotation_audit.md.
-- [ ] I reviewed the {percent(f['accuracy'])} versus {percent(b['accuracy'])} accuracy comparison and macro-F1 {f['macro_f1']:.4f} versus {b['macro_f1']:.4f}.
-- [ ] I reviewed all four detailed errors, the 9/15 middle-class failure pattern, and whether the proposed explanations are reasonable hypotheses.
-- [ ] I adjudicated or documented my disagreement with the plausible reference-label issue in hn_50041348; I did not silently revise the locked test metrics.
-- [ ] I tried or reviewed the tested interface and its actual correct and incorrect examples.
-- [ ] I reviewed README.md, evidence/final_audit.md, FINAL_STATUS.md, and the demo script before submission.
-
-I can record my actual review, corrections, and date in evidence/human_review.json after completing it. If I disagree with a label or interpretation, I will preserve the original reported experiment and document an erratum or a new evaluation version. I will not fabricate earlier review dates or independent annotations.
+I used Codex for implementation, annotation audits, evaluation, and automated interface tests. Those activities are disclosed in [README.md](README.md) and the annotation and error-analysis evidence. They do not establish that I personally reviewed every row or independently verified every annotation. The reference-label concern about `hn_50041348` remains documented in README.md; the locked labels and reported metrics are unchanged.
 """
     (ROOT/'HUMAN_REVIEW.md').write_text(review)
-    print('Rendered README, demo script/checklist, and honest human-review packet from current artifacts.')
+    print('Rendered README and human-involvement status from project artifacts.')
 
 if __name__ == '__main__': main()
