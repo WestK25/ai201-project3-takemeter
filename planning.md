@@ -55,3 +55,11 @@ I will preserve planning-before-data chronology in Git, provide a reproducible p
 ## Resource adjustment before training
 
 I found that this Mac has 8 GB of unified memory and very little free disk space. Before looking at any test predictions, I changed the training execution to one run with at most 10 epochs, patience 3 on validation macro-F1, learning rate 2e-5, microbatch size 4 and four accumulation steps (effective batch size 16). I enabled gradient checkpointing and will retain only the best validation checkpoint. This avoids keeping several complete model copies and gives the small dataset enough optimization steps; the test set still plays no role in selection. I use a local symlink for the selected model instead of duplicating its weights.
+
+## Stretch Feature Plan
+
+I will measure confidence calibration on the locked test predictions after model selection using five fixed probability bins, counts, mean confidence, bin accuracy, signed gaps, and expected calibration error. I will preserve the raw probabilities and show a reliability plot; I will not tune confidence on the test set.
+
+I will examine all actual mistakes and quantify label-confusion, length, and difficulty patterns. These are descriptive findings from a small test set, not proven causal explanations. I will build a Gradio interface around the saved model, exercise it through the real local HTTP API, record correct and incorrect demo outputs, and stop the server after testing.
+
+I will prepare a stratified 36-comment inter-annotator sample with blank second-person labels and an agreement/kappa script. I will keep the reference labels hidden from the independent labeling sheet and leave this bonus pending until another person actually completes it.
