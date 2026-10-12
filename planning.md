@@ -51,3 +51,7 @@ I will use Codex to stress-test label boundaries with synthetic examples and ins
 ## Planned delivery
 
 I will preserve planning-before-data chronology in Git, provide a reproducible pipeline and pinned environment, and prepare a 3–5 minute script with actual predictions. I will leave the video link blank until recording. I will plan stretch implementation in a separate later commit before building those features.
+
+## Resource adjustment before training
+
+I found that this Mac has 8 GB of unified memory and very little free disk space. Before looking at any test predictions, I changed the training execution to one run with at most 10 epochs, patience 3 on validation macro-F1, learning rate 2e-5, microbatch size 4 and four accumulation steps (effective batch size 16). I enabled gradient checkpointing and will retain only the best validation checkpoint. This avoids keeping several complete model copies and gives the small dataset enough optimization steps; the test set still plays no role in selection. I use a local symlink for the selected model instead of duplicating its weights.

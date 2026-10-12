@@ -1,0 +1,39 @@
+{
+  "attempted_model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "checked_at_utc": "2026-10-12T07:36:12Z",
+  "documentation": "https://console.groq.com/docs/deprecations",
+  "documented_retirement_date": "2026-07-17",
+  "available_models": [
+    "meta-llama/llama-prompt-guard-2-22m",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-safeguard-20b",
+    "openai/gpt-oss-20b",
+    "allam-2-7b",
+    "meta-llama/llama-prompt-guard-2-86m",
+    "whisper-large-v3",
+    "canopylabs/orpheus-arabic-saudi",
+    "whisper-large-v3-turbo",
+    "canopylabs/orpheus-v1-english"
+  ],
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with OK."
+      }
+    ],
+    "max_completion_tokens": 16
+  },
+  "status": "unavailable",
+  "http_status": 404,
+  "error_body": {
+    "error": {
+      "message": "The model `meta-llama/llama-4-scout-17b-16e-instruct` does not exist or you do not have access to it.",
+      "type": "invalid_request_error",
+      "code": "model_not_found"
+    }
+  },
+  "genuine_unavailability": true,
+  "selected_model": "openai/gpt-oss-120b"
+}
