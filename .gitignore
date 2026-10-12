@@ -10,3 +10,13 @@ __pycache__/
 models/
 checkpoints/
 *.log
+.git.nosync/
+.venv.nosync/
+.cache.nosync/
+models.nosync/
+.recovery/
+
+# Ignore local symlinks as well as their target directories.
+/.venv
+/.cache
+/models

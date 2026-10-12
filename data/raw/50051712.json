@@ -1,0 +1,1 @@
+{"by": "shakna", "id": 50051712, "kids": [50051996], "parent": 50051498, "text": "sscanf has locale things that make it include implementation-defined behaviour, doesn&#x27;t it?", "time": 1791782924, "type": "comment"}

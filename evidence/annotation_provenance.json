@@ -1,0 +1,10 @@
+{
+  "initial_annotated_count": 376,
+  "initial_source_counts": {
+    "qwen/qwen3.8-27b": 170,
+    "Codex": 206
+  },
+  "codex_review_count": 86,
+  "human_annotations_claimed": false,
+  "notes": "Qwen produced 170 cached annotations before a rate-limit failure. Codex directly annotated 206 additional real comments from full text. Codex also reviewed 86 Qwen-annotated comments, including a 36-comment pilot completed before the Qwen pass. All source text comes from the saved HN API collection."
+}

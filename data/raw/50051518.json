@@ -1,0 +1,1 @@
+{"by": "anitil", "id": 50051518, "kids": [50051747], "parent": 50034001, "text": "Even putting aside the ugliness of errno, this is pretty bad. I&#x27;m at the point with libc where I try to use as little of it as I can, though I&#x27;m not writing a lot of C these days", "time": 1791780737, "type": "comment"}

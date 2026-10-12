@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50033531",
+    "hn_50044444",
+    "hn_50048083",
+    "hn_50043911",
+    "hn_50043849",
+    "hn_50022552",
+    "hn_50052637",
+    "hn_50032780",
+    "hn_50047942",
+    "hn_50046210"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50033531",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a strong negative judgment about Citizens United and supports it with a specific causal prediction (it will be cited as a precipitating factor in the decline of the American empire) and a definitional analogy (lobbying is corruption with a suit on)."
+    },
+    {
+      "id": "hn_50044444",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The text consists entirely of questions regarding legal aid and fair use status, with no substantive argument or judgment offered by the author."
+    },
+    {
+      "id": "hn_50048083",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief expression of surprise or disbelief regarding jurisdiction, functioning as an emotional response without providing any reasoning or evidence."
+    },
+    {
+      "id": "hn_50043911",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author refutes a quoted premise by offering a specific alternative explanation (capital's lack of desire for accountability) and a supporting reason for the silence (it is an uncomfortable place to be)."
+    },
+    {
+      "id": "hn_50043849",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses frustration and makes a broad, unsupported generalization about generational accountability without providing specific evidence or a developed causal chain."
+    },
+    {
+      "id": "hn_50022552",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a personal preference statement and a recommendation of a specific service, lacking any substantive reasoning or argumentative structure."
+    },
+    {
+      "id": "hn_50052637",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim about the lack of Linux mainstream adoption through multiple connected reasons, including a specific disconnect between developer assumptions and user needs, UX challenges, and external factors like app support, creating a coherent causal argument."
+    },
+    {
+      "id": "hn_50032780",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The text is a sarcastic prediction and expression of disappointment regarding password policies, offering no substantive reasoning or evidence."
+    },
+    {
+      "id": "hn_50047942",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a pure information-seeking question about the evolution of technology access in North Korea, with no judgment or argument presented."
+    },
+    {
+      "id": "hn_50046210",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author states a positive judgment about the game's use of real sites and supports it with a specific personal example of recognizing a particular location."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-b44cb7ad-4cdc-4ad8-85bb-b61ea9d5e176",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50033531\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment states a strong negative judgment about Citizens United and supports it with a specific causal prediction (it will be cited as a precipitating factor in the decline of the American empire) and a definitional analogy (lobbying is corruption with a suit on).\"\n    },\n    {\n      \"id\": \"hn_50044444\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The text consists entirely of questions regarding legal aid and fair use status, with no substantive argument or judgment offered by the author.\"\n    },\n    {\n      \"id\": \"hn_50048083\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief expression of surprise or disbelief regarding jurisdiction, functioning as an emotional response without providing any reasoning or evidence.\"\n    },\n    {\n      \"id\": \"hn_50043911\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author refutes a quoted premise by offering a specific alternative explanation (capital's lack of desire for accountability) and a supporting reason for the silence (it is an uncomfortable place to be).\"\n    },\n    {\n      \"id\": \"hn_50043849\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses frustration and makes a broad, unsupported generalization about generational accountability without providing specific evidence or a developed causal chain.\"\n    },\n    {\n      \"id\": \"hn_50022552\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a personal preference statement and a recommendation of a specific service, lacking any substantive reasoning or argumentative structure.\"\n    },\n    {\n      \"id\": \"hn_50052637\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment develops a claim about the lack of Linux mainstream adoption through multiple connected reasons, including a specific disconnect between developer assumptions and user needs, UX challenges, and external factors like app support, creating a coherent causal argument.\"\n    },\n    {\n      \"id\": \"hn_50032780\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The text is a sarcastic prediction and expression of disappointment regarding password policies, offering no substantive reasoning or evidence.\"\n    },\n    {\n      \"id\": \"hn_50047942\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a pure information-seeking question about the evolution of technology access in North Korea, with no judgment or argument presented.\"\n    },\n    {\n      \"id\": \"hn_50046210\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author states a positive judgment about the game's use of real sites and supports it with a specific personal example of recognizing a particular location.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791333,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 782,
+      "prompt_tokens": 1207,
+      "total_tokens": 1989,
+      "completion_time": 1.785456559,
+      "prompt_time": 0.105956468,
+      "queue_time": 0.004237619,
+      "total_time": 1.891413027
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qhbxtqek0v31eqh5ft3k79",
+      "seed": 1486789904
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:48:53Z"
+}

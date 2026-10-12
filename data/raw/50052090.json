@@ -1,0 +1,1 @@
+{"by": "self_awareness", "id": 50052090, "parent": 50048312, "text": "TOTP are stored on the server without any salts. You get TOTP key, you can generate TOTP codes.<p>So TOTP only targets the situation that <i>user account is compromised</i>. It doesn&#x27;t help you if the server gets compromised.", "time": 1791786348, "type": "comment"}

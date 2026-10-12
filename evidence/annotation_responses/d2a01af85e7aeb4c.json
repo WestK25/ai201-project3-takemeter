@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50052597",
+    "hn_50032718",
+    "hn_50032882",
+    "hn_50039895",
+    "hn_50042398",
+    "hn_50051896",
+    "hn_50046255",
+    "hn_50051357",
+    "hn_50050061",
+    "hn_50052624"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50052597",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses a preference against mandatory subscriptions and AI features, followed by a speculative 'ironic outcome' that functions as a joke or snark rather than a reasoned argument."
+    },
+    {
+      "id": "hn_50032718",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief, context-dependent statement of personal experience (sharing a password) with no substantive reasoning or argumentative structure."
+    },
+    {
+      "id": "hn_50032882",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a sarcastic remark or joke about a weak password, offering no analysis or supporting evidence."
+    },
+    {
+      "id": "hn_50039895",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author states a preference for using a specific code review tool and provides a concrete reason (volume of code) and personal experience (used to read diffs), but does not develop a deep causal chain or tradeoff analysis."
+    },
+    {
+      "id": "hn_50042398",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim about Cloudflare's potential motives by citing specific external evidence (links to reports on criminal abuse) and connecting it to a logical consequence (removing competition), forming a checkable argument."
+    },
+    {
+      "id": "hn_50051896",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The comment is primarily a question ('I wonder why its not already out?') and a subjective feeling, lacking a developed argument or judgment."
+    },
+    {
+      "id": "hn_50046255",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a satirical prediction or joke about political rhetoric, with no substantive reasoning or evidence provided."
+    },
+    {
+      "id": "hn_50051357",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment provides a specific industry practice (shipping own math libraries) as a supporting example for an implied point about reliability or control, but does not elaborate on the mechanism or tradeoffs."
+    },
+    {
+      "id": "hn_50050061",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author shares a personal experience with lenticular displays and provides specific technical details (HDMI input, 90-degree perspective) to support the judgment that the technology is not fun for long periods."
+    },
+    {
+      "id": "hn_50052624",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "The comment distinguishes between casual and professional users, evaluates the value proposition of subscriptions versus open source, and argues that AI cannot replicate human UX design, developing a multi-faceted position with specific reasoning."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-2ef028f9-3690-47fb-81ac-70c699b4c4d9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50052597\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a preference against mandatory subscriptions and AI features, followed by a speculative 'ironic outcome' that functions as a joke or snark rather than a reasoned argument.\"\n    },\n    {\n      \"id\": \"hn_50032718\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief, context-dependent statement of personal experience (sharing a password) with no substantive reasoning or argumentative structure.\"\n    },\n    {\n      \"id\": \"hn_50032882\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is a sarcastic remark or joke about a weak password, offering no analysis or supporting evidence.\"\n    },\n    {\n      \"id\": \"hn_50039895\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author states a preference for using a specific code review tool and provides a concrete reason (volume of code) and personal experience (used to read diffs), but does not develop a deep causal chain or tradeoff analysis.\"\n    },\n    {\n      \"id\": \"hn_50042398\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment develops a claim about Cloudflare's potential motives by citing specific external evidence (links to reports on criminal abuse) and connecting it to a logical consequence (removing competition), forming a checkable argument.\"\n    },\n    {\n      \"id\": \"hn_50051896\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is primarily a question ('I wonder why its not already out?') and a subjective feeling, lacking a developed argument or judgment.\"\n    },\n    {\n      \"id\": \"hn_50046255\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a satirical prediction or joke about political rhetoric, with no substantive reasoning or evidence provided.\"\n    },\n    {\n      \"id\": \"hn_50051357\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment provides a specific industry practice (shipping own math libraries) as a supporting example for an implied point about reliability or control, but does not elaborate on the mechanism or tradeoffs.\"\n    },\n    {\n      \"id\": \"hn_50050061\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author shares a personal experience with lenticular displays and provides specific technical details (HDMI input, 90-degree perspective) to support the judgment that the technology is not fun for long periods.\"\n    },\n    {\n      \"id\": \"hn_50052624\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"hard\",\n      \"notes\": \"The comment distinguishes between casual and professional users, evaluates the value proposition of subscriptions versus open source, and argues that AI cannot replicate human UX design, developing a multi-faceted position with specific reasoning.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791058,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_ddcc9cf349",
+    "usage": {
+      "completion_tokens": 806,
+      "prompt_tokens": 1036,
+      "total_tokens": 1842,
+      "completion_time": 1.5371534420000001,
+      "prompt_time": 0.079842405,
+      "queue_time": 0.070432285,
+      "total_time": 1.616995847
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh3hm6e8van0stz1nskxn3",
+      "seed": 741890408
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:44:18Z"
+}

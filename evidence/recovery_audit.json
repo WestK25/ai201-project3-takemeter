@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-10-12T15:13:50Z",
+  "branch": "main",
+  "original_commits_preserved": [
+    "ee3c091",
+    "b9d7330"
+  ],
+  "git_fsck": "PASS",
+  "free_bytes": 15171588096,
+  "imports": "all 14 required modules passed",
+  "pip_check": "No broken requirements found",
+  "device": "mps",
+  "json_csv_parse_errors": [],
+  "dataset_rows": 300,
+  "candidate_rows": 953,
+  "initial_annotations": 376,
+  "existing_split_files": 0,
+  "existing_finetuned_model_files": 0,
+  "existing_evaluation_artifacts": 0,
+  "hf_partial_downloads": 0,
+  "local_groq_env_available": true,
+  "github_private": true,
+  "github_branch_before_resume": null,
+  "reuse": [
+    "300 real labeled comments and raw sources",
+    "annotation audit and API responses",
+    "original Git history",
+    "rebuilt Python 3.12 virtual environment",
+    "completed base-model download",
+    "sanitized Scout unavailability response"
+  ],
+  "remaining": [
+    "create and lock splits",
+    "fine-tune and select model",
+    "zero-shot baseline",
+    "evaluation and stretch features",
+    "interface, tests, documentation and push"
+  ]
+}

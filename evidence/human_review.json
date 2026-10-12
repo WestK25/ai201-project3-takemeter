@@ -1,0 +1,19 @@
+{
+  "community_and_initial_taxonomy": {
+    "status": "approved_in_project_brief",
+    "evidence": "The request explicitly selects Hacker News and supplies the taxonomy."
+  },
+  "boundaries_and_examples": {
+    "status": "pending",
+    "evidence": "An asynchronous review request presents three representative comments and one difficult example."
+  },
+  "dataset_distribution_and_audit": {
+    "status": "pending"
+  },
+  "evaluation_and_error_interpretation": {
+    "status": "pending"
+  },
+  "interface_and_final_documents": {
+    "status": "pending"
+  }
+}

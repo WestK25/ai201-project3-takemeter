@@ -1,0 +1,207 @@
+id	label	difficulty	notes
+hn_50049840	analysis	medium	The agent's saved passkeys explain the reduction in repeated credential entry, with a concrete personal implementation.
+hn_50052346	analysis	medium	Screen proportions, specific uses, chip performance and observed responsiveness develop a hardware tradeoff.
+hn_50051578	reasoned_opinion	hard	The commit author supplies one brief reason to treat the project as AI-authored, without a specific linked commit or a developed argument.
+hn_50046112	analysis	medium	The privacy objection links existing cellular telemetry to two additional phone-access and exfiltration mechanisms.
+hn_50041211	analysis	medium	Taxi, delivery, retail and payment examples develop the claim about broad economic dependence and impact.
+hn_50042280	reaction	easy	An unsupported prediction that other data centers will be hit.
+hn_50050745	reaction	easy	Sarcasm about a fine supplies no explanation of deterrence or its absence.
+hn_50050312	analysis	hard	The comment explains how unusual defensive settings create distinctiveness, then proposes randomized values as a response to that mechanism.
+hn_50044064	analysis	medium	A concrete contrast between unrestricted code and a finite action set explains the claimed benefit of tool calls.
+hn_50050605	exclude	medium	A bare question about the relationship to another product does not state a self-contained argument.
+hn_50006780	reasoned_opinion	medium	The preference is supported by a concrete distinction between personally meeting a recipient and anonymous donations.
+hn_50050869	reasoned_opinion	medium	The trap interpretation has one stated reason: another way to require approved software. The precedents are not developed.
+hn_50046383	reaction	easy	A taunting comparison without substantive support.
+hn_50034098	reasoned_opinion	hard	The position distinguishes participation from exploitation for personal benefit, but offers no developed institutional analysis.
+hn_50032849	analysis	easy	Examples, spending imbalance, identified institutional problems and specific remedies develop the defense and criticism of lobbying.
+hn_50045532	reasoned_opinion	medium	The desired remote terminal has a specific practical reason: coding while exercising with voice control.
+hn_50048964	exclude	medium	Dates and map links supply neutral reference information without an explicit argued judgment.
+hn_50039743	reaction	easy	An expression of anticipation without a reason.
+hn_50038526	exclude	easy	A bare list of titles and authors does not state a self-contained position.
+hn_50050559	analysis	medium	Detailed comparisons of site-specific login sequences support the claim that authentication workflows are inconsistent.
+hn_50042094	reasoned_opinion	medium	A comparison with newspaper proxies supplies one undeveloped reason for the legal judgment; I do not verify that judgment.
+hn_50047079	exclude	easy	A news link and attribution alone make no argument.
+hn_50046973	reasoned_opinion	medium	An observed complaint button supplies one concrete reason for the inference that a web process exists.
+hn_50052602	reasoned_opinion	medium	The preference and planned trial are grounded in prior gameplay and observed replays, without a developed technical account.
+hn_50051490	exclude	hard	The fragment does not identify its subject or provide enough context to classify a self-contained position.
+hn_50033663	analysis	medium	Privacy requirements, family experience and comparisons with alternatives develop a decision to remain with the product.
+hn_50033245	reaction	easy	A language preference is asserted without supporting reasons.
+hn_50051990	exclude	easy	The short context-dependent fragment does not specify what functionality it refers to.
+hn_50041067	reasoned_opinion	easy	A dead battery and replacement cost briefly explain why the preferred phone cannot be used.
+hn_50044459	exclude	easy	A pure request for someone else's reasoning.
+hn_50051192	analysis	medium	Restoration mechanisms, species diversity and dated imagery support a detailed critique of the forest description.
+hn_49985812	reasoned_opinion	medium	Possible filing mistakes or misunderstanding of the law give brief reasons to seek a lawyer.
+hn_50051306	analysis	hard	The author explains an evolving cycle between detection techniques, attackers' countermeasures and browser mitigations to qualify the earlier claim.
+hn_50045180	reasoned_opinion	medium	A payment incentive supplies one causal reason for engagement-bait recommendations, without developing the mechanism.
+hn_50051162	reasoned_opinion	hard	A concrete typing-versus-speaking speed comparison qualifies the desired voice interface, but the reasoning remains brief.
+hn_50049135	reasoned_opinion	hard	A privacy judgment is grounded in a specific workplace consideration and alternative choice, without explaining the technical tradeoff.
+hn_50001773	reasoned_opinion	medium	The lawyer recommendation has one explicit reason, gaining the platform's attention, following an empathetic reaction.
+hn_50044696	reasoned_opinion	medium	A product recommendation is supported by relevant features such as local processing and speaker separation, without explaining their mechanisms.
+hn_50052121	reaction	easy	A sarcastic characterization asserts inability and coercion without support.
+hn_50033907	analysis	easy	Concrete examples and an explanation of legislative information flow support the distinction between lobbying and corruption.
+hn_50052530	analysis	medium	Specific voltages, phase relationships and server power-supply options support the recommendation to include another outlet type.
+hn_50040310	analysis	medium	The comparison between two string endings and a training-data observation develop a diagnostic hypothesis.
+hn_50050175	reaction	medium	Enthusiasm and uncertainty about scaling are expressed without a substantive reason.
+hn_50017604	reasoned_opinion	easy	A concrete privacy objective briefly supports the proposed tunnel setup.
+hn_50048773	reasoned_opinion	medium	The complaint about missing elaboration supplies a specific reason for disappointment after praise.
+hn_50049980	reasoned_opinion	easy	A mobile reading problem supports a recommendation to simplify the site.
+hn_50044173	analysis	hard	Corporate incentives, party interests and pressure on scientific institutions connect to the conclusion about weak checks and balances.
+hn_50052627	analysis	medium	A creativity-as-remixing premise and cultural examples develop a critique of ownership and a prediction about AI's effects.
+hn_50049817	reasoned_opinion	medium	A personal before-and-after cancellation experience supports the favorable view of the policy, briefly.
+hn_50047774	analysis	medium	Location limits, fatigue and relative input speed develop several connected reasons to avoid the interface.
+hn_50052223	reaction	easy	Enthusiastic praise of the voiceover has no supporting reason.
+hn_50050925	analysis	easy	The contrast between HTML and JavaScript enumerates specific fingerprinting mechanisms and supports a permission-policy proposal.
+hn_50007453	analysis	medium	Compounding over time, personal donation history and technical volunteering examples develop a recommendation to contribute.
+hn_50052558	analysis	medium	The argument explains a hardware-cost-versus-user-behavior tradeoff and connects standardization priorities to improved outcomes.
+hn_50038072	reaction	easy	An affectionate compliment without supporting reasoning.
+hn_50035035	analysis	medium	Project sustainability, resale protection, future risks and concrete usability tradeoffs develop the subscription decision.
+hn_50044790	reasoned_opinion	medium	Personal gameplay experience and listed tactics support an implied recommendation, without developing causal explanations.
+hn_50052240	analysis	easy	Adoption figures, native-app examples, personal comparisons and a developer-support mechanism develop the ecosystem argument.
+hn_50042158	reaction	easy	A prediction of future attacks is unsupported.
+hn_50050825	analysis	medium	A physical expansion mechanism, two concrete drawbacks and a linked demonstration develop the usability critique.
+hn_50042487	reaction	easy	A farewell joke adds no reasoning to the quoted phrase.
+hn_50049029	exclude	medium	A video reference supplies neutral information without a developed position.
+hn_50041774	analysis	medium	The patch-release delay and partnership access connect to a specific window of opportunity for attackers.
+hn_50034998	reasoned_opinion	medium	A preference for native filling has one explicit performance rationale, without explaining why it would work better.
+hn_50052018	reaction	easy	A superlative design judgment has no supporting reason.
+hn_50046023	analysis	medium	Legal constraints, service communication needs and boycott incentives develop multiple connected dimensions of the problem.
+hn_50031663	reaction	easy	An exaggerated password joke offers no support.
+hn_50031382	reasoned_opinion	easy	The need to learn from incidents and one missing postmortem example support the preference for root-cause reports.
+hn_50050507	reasoned_opinion	medium	Driver openness is one substantive proposed explanation, with uncertainty and no further development.
+hn_50051203	analysis	medium	The author identifies a uniqueness problem and proposes two concrete experiments to distinguish persistent identity from shared hashes.
+hn_50042577	reaction	hard	The recommendations rely on repeated evaluative words such as cute, fun and amazing rather than substantive reasons for those judgments.
+hn_50006587	reaction	easy	Praise without a supporting reason.
+hn_50049084	analysis	medium	The author's own contribution connects uneven benefits, concrete costs and potential public backlash to a proposed change in AI advocacy.
+hn_49982896	reaction	hard	The author adds only an unsupported trademark recommendation to the quoted question.
+hn_50035309	analysis	hard	Separating second-factor secrets explains reduced exposure, while distrust of hosted services motivates a different hosting choice despite that protection.
+hn_50052588	exclude	easy	A dated link to an earlier discussion is neutral reference information.
+hn_50046676	reasoned_opinion	medium	Specific mod categories and continued play support a favorable retrospective judgment, without deeper causal analysis.
+hn_50045163	reasoned_opinion	easy	Continued device usability provides a personal reason to value operating-system support.
+hn_50049787	exclude	easy	A pure request for clarification about open-source components.
+hn_50046481	analysis	hard	Beyond the quote, the author reconstructs a decompile-describe-rebuild process to motivate doubts about the clean-room claim.
+hn_50033919	reaction	easy	A statement of intent with no explicit supporting reason.
+hn_49989570	reasoned_opinion	hard	Sustained personal use supports the favorable software judgment, although the specific benefits are not developed.
+hn_50045439	analysis	medium	The 2022 release date and continued use in 2026 provide a concrete timeline supporting surprise at the model's longevity.
+hn_50048830	analysis	easy	Registration constraints, permission prompts, implementation differences and phishing risks form a developed technical counterargument.
+hn_50049662	analysis	medium	A personal adoption example connects to consumer interest, self-installation and business-market pricing to analyze market fit.
+hn_50040194	reaction	easy	An accusatory judgment without substantive support.
+hn_50051638	exclude	medium	A brief question about novelty does not specify a supported position.
+hn_50052672	analysis	medium	Error-code conventions and language history support a mechanism by which new defaults may matter more than new syntax.
+hn_50039255	exclude	easy	A bare title list states no self-contained judgment.
+hn_50047155	reaction	hard	A link accompanies enthusiasm about better banners, but the comment does not explain any change or its benefit.
+hn_50032792	reasoned_opinion	medium	A specific linked political advertisement gives one concrete example supporting the negative judgment, without a developed causal account.
+hn_50046570	exclude	easy	A previous-discussion link is neutral reference material.
+hn_50051808	reasoned_opinion	medium	An imagined reuse scenario and type-safety benefit briefly support enthusiasm for the idea.
+hn_50041602	reaction	hard	Calling a linked connectivity chart interesting does not explain what it shows or why it matters.
+hn_50052571	reasoned_opinion	medium	The cancellation experience supplies a meaningful practical basis for the negative attitude, expressed sarcastically.
+hn_50046624	reaction	easy	A prediction and corruption comparison have no substantive supporting evidence in the comment.
+hn_50031436	reaction	hard	Rhetorical questions convey disapproval of competence without developing a specific causal explanation or example.
+hn_50052229	reasoned_opinion	medium	The criticism of representativeness gives one reason, restricted filming locations, and refers generally to contrasting witnesses.
+hn_50038288	reasoned_opinion	hard	Most book judgments are unsupported, but the site recommendation gives specific reasons: affiliation and absence from shopping searches.
+hn_50038013	analysis	medium	Several policy scenarios and citizen resistance develop a comparison between game incentives and political reality.
+hn_50042540	reasoned_opinion	easy	Safe practice for a city council is one meaningful reason for wanting a local version.
+hn_50049526	analysis	medium	The author compares two customer segments and their willingness to pay, explaining why one router proposition may work and another may not.
+hn_49991792	reasoned_opinion	medium	A concrete description of GDPR handling supports surprise at the contrasting response, while the home-law explanation remains speculative.
+hn_50049322	reasoned_opinion	medium	Poor page quality is one explicit reason for doubting code quality, without deeper evidence.
+hn_50040226	reasoned_opinion	medium	A specific memory limit supplies one proposed causal explanation, briefly.
+hn_50048565	reaction	easy	A forecast of future success is unsupported.
+hn_50051236	analysis	medium	A concrete emulsion and chemical-development mechanism supports a technical distinction between the article and display technology.
+hn_50052028	reasoned_opinion	medium	The monoculture origin supplies one reason to question the forest label, without developing ecological implications.
+hn_50046717	analysis	medium	Specific camera and rendering properties support the correction of the perspective description.
+hn_50031500	reasoned_opinion	medium	A concrete analogy to PCI auditing supports the recommendation, but the broader case is not developed.
+hn_50047002	reaction	easy	An unsupported comparative insult labels one alternative as better.
+hn_49986031	exclude	easy	The author's own contribution is a clarification question following a quoted legal response.
+hn_50048100	exclude	easy	A pure request to identify the remaining items.
+hn_50044827	reaction	hard	The author's contribution is a dismissive analogy; the substantive content is quoted from someone else.
+hn_50026649	exclude	easy	A neutral description of hosted services contains no evaluative argument.
+hn_50038882	exclude	medium	A family circumstance and an information-seeking question do not develop an evaluative position.
+hn_50052200	analysis	medium	Specific voltage values and a historical sequence support the criticism of outdated terminology.
+hn_50048200	reasoned_opinion	medium	A saturation hypothesis offers one substantive explanation without supporting evidence or elaboration.
+hn_50049154	analysis	medium	Contrasting tracking cookies with simple login cookies develops the rationale for when consent is required; legal truth is not adjudicated.
+hn_50052561	analysis	medium	Historical analogy and a one-time-cost versus recurring-access distinction support a counterargument about the economics of cloning.
+hn_50032272	reasoned_opinion	hard	Even with a possibly sarcastic tone, the recommendation supplies one explicit reason: changing settings may break the system.
+hn_50033811	reasoned_opinion	easy	The absence of stated motivation and changes is a concrete reason for judging the explanation poor.
+hn_50044781	reasoned_opinion	medium	The integration request identifies a specific workflow need and the desired behavior, without a developed implementation argument.
+hn_50041304	exclude	medium	A title list with an unspecified personality qualification lacks a self-contained evaluative argument.
+hn_50049207	reaction	easy	A satirical prediction and entertainment link supply no substantive support.
+hn_50048879	exclude	easy	A request for an investigation offers no conclusion or supporting reasoning of its own.
+hn_50052196	exclude	easy	An information-seeking question with a tentative assumption remains outside the target judgments.
+hn_50017156	analysis	medium	The author develops a disputed institutional-incentive argument using counterfactual history, social claims and proposed goals; the label does not endorse those claims.
+hn_50049631	reasoned_opinion	medium	The recommendation and enthusiasm are supported by a specific book reference and years of relevant personal work, without a developed argument.
+hn_50049457	analysis	medium	The distinction between coding knowledge and professional practice is developed through bug, security and review examples to justify weighting expertise.
+hn_50051107	exclude	medium	A general historical fact supplies no self-contained evaluative position.
+hn_50042735	analysis	medium	A proposed legal interpretation connects mirroring, paid access and competitive incentives into a developed argument, without verification of its legal correctness.
+hn_50046738	reasoned_opinion	medium	A specific personal device price supports a correction about the operating-system comparison.
+hn_49989823	reasoned_opinion	medium	The named contact's role and presence in the community briefly support trying outreach before lawyers.
+hn_50052467	reasoned_opinion	medium	The distinction between renting and building is one substantive reason to reject the price comparison.
+hn_50052435	reasoned_opinion	medium	An app-store tracking example provides one counterexample to the quoted claim, without developing the mechanism.
+hn_50048443	reasoned_opinion	medium	Specific mapping locations and an edit-war example support a limited personal observation about vandalism.
+hn_50051603	reasoned_opinion	medium	A claimed working example in closed-source software supplies brief support for the proposed bug-fixing approach.
+hn_50051856	reasoned_opinion	medium	Tooling features and a compactness preference support the choice, but the comment does not develop the mechanisms.
+hn_50049451	analysis	medium	Age structure and several relevance constraints support a developed critique of using the whole world as the adoption denominator.
+hn_50009901	reaction	easy	A brief compliment without a supporting reason.
+hn_50052609	reasoned_opinion	medium	A claimed subsidy factor gives one specific reason API prices may misstate economic cost, without developing or sourcing the calculation.
+hn_50013886	reaction	medium	An admiring speculation about wealthy people's potential offers no developed support.
+hn_50039124	reaction	medium	Explicit childhood preferences are listed without reasons for the preferences.
+hn_50006621	reaction	hard	Praise and willingness to donate are unsupported judgments, followed by a separate hosting question.
+hn_50048544	analysis	medium	The author compares control, software dependence and login effort across two authentication methods to defend a concrete choice.
+hn_50042311	reaction	easy	A satirical question about selling attacks supplies no substantive reasoning.
+hn_50037978	exclude	easy	A pure question about interpreting a game score.
+hn_50051269	reasoned_opinion	medium	A personal trial and an excessive-options complaint briefly support the decision not to use passkeys.
+hn_50033383	analysis	medium	Consensus practice and limits on regulator expertise connect to a functional explanation of lobbying.
+hn_50033953	analysis	hard	Multiple named scandals and institutional examples support a comparative criticism of political transparency; the label does not verify those allegations.
+hn_50052537	reasoned_opinion	medium	One specific inflammatory passage supports the judgment that the article undermines itself.
+hn_50050587	reaction	hard	The comment reacts to perceived hostility and asks an alternative question without developing a position.
+hn_50042084	reaction	easy	A resigned judgment without a supporting reason.
+hn_50036863	analysis	medium	The author connects representatives' knowledge needs, resource imbalance and interest-group examples to a defense of lobbying.
+hn_50045673	reasoned_opinion	medium	A claimed contrast between criticism and a president's conduct supplies a brief hypocrisy argument, without verified facts or deeper development.
+hn_50046002	analysis	medium	Device age, bootloader constraints and purchasing needs explain why a categorized current-device list would improve guidance.
+hn_50042103	reasoned_opinion	medium	The existing forks provide one reason that further replication might make suppression harder.
+hn_50052101	analysis	hard	Named language examples and explicit exceptions support the general claim about widespread feature support; these are checkable technical examples rather than a bare inventory.
+hn_50045988	analysis	hard	The author uses the quoted material as evidence, then develops an original mechanism linking incentives to downstream research and methodological omissions.
+hn_50007621	analysis	medium	Nonprofit status connects to corporate gifts, grants and a specific payment-service benefit, developing several reasons for clearer disclosure.
+hn_50051741	reasoned_opinion	medium	A CRT analogy supplies one substantive counterexample to the proposed display distinction.
+hn_50051351	reasoned_opinion	easy	A crash during testing supplies one concrete reason for the low-quality judgment.
+hn_50041019	analysis	medium	Specific accomplishments, organizational roles and source links support a developed set of donation recommendations; this labels reasoning form without endorsing the organizations.
+hn_50039988	reasoned_opinion	easy	The need to repeatedly scroll supplies a practical reason for requesting pagination.
+hn_50043167	exclude	medium	A related reference and a feature question do not develop an evaluative position.
+hn_50034306	reasoned_opinion	medium	Long-term use and a functionality criterion briefly support indifference to licensing details.
+hn_50041320	reasoned_opinion	hard	The author's contribution adds one practical benefit, refurbishing laptops, to the quoted hardware-support list.
+hn_50040389	analysis	medium	The comparison between fixed classes, flexible outputs and input modalities explains a concrete difference between model types.
+hn_50040541	reaction	hard	The rhetorical questions express dissatisfaction with lobbying without a substantive explanation of the voting-versus-lobbying distinction.
+hn_50044073	reasoned_opinion	medium	Rhythm and enjoyable allusions are specific reasons for liking the writing, briefly stated.
+hn_50049236	analysis	medium	Math and chess counterexamples, a definition of adaptive intelligence and personal observations develop a warning against overgeneralizing competence.
+hn_50038198	analysis	medium	Multiple concrete travel and technical experiences support a revised belief about another region's technology and the limits of personal expertise.
+hn_50047390	reasoned_opinion	medium	Observed quality, model size and low GPU use support a positive personal account, without deeply explaining the tradeoff.
+hn_50032791	reaction	easy	Calling lobbying bribery repeats an unsupported negative judgment.
+hn_50050303	reasoned_opinion	easy	Preinstalled OpenWrt gives one direct reason for buying the named router.
+hn_49989137	analysis	medium	Past theft examples and contrasting protection for a powerful rights holder support an argument about unequal practical enforcement; allegations remain unverified.
+hn_50031385	reaction	easy	A luggage-password joke offers no substantive support.
+hn_50041263	reaction	medium	The author lists liked childhood books but does not explain why they were liked.
+hn_49990055	reaction	hard	A dismissive recharacterization and prediction provide no explanation of the distinction between inspiration and copying.
+hn_50052622	reasoned_opinion	medium	A proposed publicity motive gives one alternative explanation for building a visible clone before a complete engine.
+hn_50052321	analysis	medium	The rarity of changing host languages while retaining templates explains why cross-language templating adoption faded.
+hn_50017205	reasoned_opinion	easy	Control over streaming quality gives one direct reason for the software choice.
+hn_50050369	reaction	easy	Enthusiastic praise and a metaphor do not provide a substantive reason.
+hn_50050473	reasoned_opinion	medium	The difficulty of analog workflows gives one reason a digital workflow might improve adoption.
+hn_50052006	exclude	easy	A code snippet and reference link have no accompanying evaluative or explanatory argument.
+hn_50051253	analysis	easy	The author explains changing fingerprint features, IP dependence and stable identifiers to distinguish demonstrations from commercial tracking requirements.
+hn_50051527	reasoned_opinion	medium	AI's asserted prevalence across new and existing projects supports the conclusion that avoidance is impractical, briefly.
+hn_50050290	reaction	medium	A boundary-setting response expresses unwillingness to debug further without giving a reason.
+hn_50052549	reasoned_opinion	hard	The author criticizes the quoted accusations and self-praise as poor argumentation, giving a specific but brief reason distinct from the long quotation.
+hn_50037612	reaction	easy	An unsupported recommendation to switch products.
+hn_50052509	analysis	medium	User priorities and concrete brush-engine complications support a developed explanation of implementation order.
+hn_50041445	reasoned_opinion	medium	Specific weak-password examples and reported government use support the surprise, without a developed security explanation.
+hn_50044765	reasoned_opinion	medium	A possible trademark conflict supplies a concrete reason to question the product name; the legal premise is not verified.
+hn_50044217	reaction	easy	A joke about a car being arrested contains no substantive argument.
+hn_50041780	reasoned_opinion	medium	Specific camera-quality experience supports switching to stock software, followed by a brief untested driver hypothesis.
+hn_50040621	reaction	medium	Exaggerated infrastructure obstacles function mainly as satire without a developed argument.
+hn_50050722	analysis	medium	Licensing restrictions, deliberate technical obfuscation and linked sources develop a causal explanation for inaccurate maps; factual scope is not independently verified.
+hn_50046886	reaction	easy	Hope and a wish for mainline Linux offer no supporting reason.
+hn_50037836	exclude	easy	A standalone observation about a game event contains no judgment or argument.
+hn_50047773	reaction	easy	Approval and a wish for continuation have no substantive support.
+hn_50033612	analysis	medium	A before-and-after legislative timeline connects to lobbying and professional-politician growth to support a policy judgment, without proving causation.
+hn_50032340	analysis	medium	Institutional trust, failure to check assumptions and threat awareness connect to the conclusion that replacing software alone would miss the problem.
+hn_50032749	reaction	easy	Annoyance reiterates a negative preference without a substantive reason.
+hn_50047772	analysis	medium	Login barriers, audience loss and reputational concerns develop several reasons to leave the platform.
+hn_50007900	reaction	hard	Admiration and a general claim that small actions can change lives provide no concrete supporting example in this comment.

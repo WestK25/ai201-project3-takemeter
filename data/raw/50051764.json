@@ -1,0 +1,1 @@
+{"by": "lelanthran", "id": 50051764, "parent": 50051498, "text": "That doesn&#x27;t detect overflows and underflows. Also changes based on locale, which is not thread safe (so you cannot set locale, convert, then unset locale).", "time": 1791783366, "type": "comment"}

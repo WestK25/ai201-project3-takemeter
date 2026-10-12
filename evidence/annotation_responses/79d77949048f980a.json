@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50051144",
+    "hn_50052403",
+    "hn_50044336",
+    "hn_50038144",
+    "hn_50050148",
+    "hn_50052642",
+    "hn_50033270",
+    "hn_50052572",
+    "hn_50048627",
+    "hn_50046675"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50051144",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses a positive sentiment ('I like how') and provides a link, but offers no substantive reasoning or analysis of the documentation itself."
+    },
+    {
+      "id": "hn_50052403",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author explains the technical lineage of HTML and PHP constructs by citing specific SGML features (type-checked templating, processing instructions) and contrasting them with entity references, providing a concrete mechanism for the claim."
+    },
+    {
+      "id": "hn_50044336",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment offers a cynical interpretation of the timing and content removal, supported by the specific observation that the URL still contains the word 'disinformation' while the article text does not."
+    },
+    {
+      "id": "hn_50038144",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a pure information-seeking question asking for clarification on the scope of a topic, containing no judgment or argument."
+    },
+    {
+      "id": "hn_50050148",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author states a position on Apple's motives and supports it with a specific example of Google's policy (MEETS_STRONG_INTEGRITY) and a logical inference about commercial incentives (device replacement), but does not deeply analyze the causal chain."
+    },
+    {
+      "id": "hn_50052642",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment expresses a preference for local coding over SaaS based on personal experience with trust and control, and includes a rhetorical challenge to Adobe's innovation claims, but lacks deep structural analysis."
+    },
+    {
+      "id": "hn_50033270",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author develops a claim about human behavior by providing a concrete, step-by-step mechanism of how password policies lead to predictable weak passwords, then connects this to a broader systemic issue of accountability."
+    },
+    {
+      "id": "hn_50052572",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment articulates a complex emotional and professional stance, supported by the specific reason that the author's livelihood depends on the SaaS model, balancing personal concern with an acknowledgment of technological inevitability."
+    },
+    {
+      "id": "hn_50048627",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a short, cynical one-liner that offers a judgment without providing any supporting evidence, mechanism, or detailed reasoning."
+    },
+    {
+      "id": "hn_50046675",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author compares the subject to the Spring Engine and BAR, providing specific examples of their features and personal experience with their design quality to support the opinion that they are superior or relevant alternatives."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-0b73b944-71c5-4003-aab3-fd1e0db99c41",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50051144\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a positive sentiment ('I like how') and provides a link, but offers no substantive reasoning or analysis of the documentation itself.\"\n    },\n    {\n      \"id\": \"hn_50052403\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author explains the technical lineage of HTML and PHP constructs by citing specific SGML features (type-checked templating, processing instructions) and contrasting them with entity references, providing a concrete mechanism for the claim.\"\n    },\n    {\n      \"id\": \"hn_50044336\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment offers a cynical interpretation of the timing and content removal, supported by the specific observation that the URL still contains the word 'disinformation' while the article text does not.\"\n    },\n    {\n      \"id\": \"hn_50038144\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a pure information-seeking question asking for clarification on the scope of a topic, containing no judgment or argument.\"\n    },\n    {\n      \"id\": \"hn_50050148\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author states a position on Apple's motives and supports it with a specific example of Google's policy (MEETS_STRONG_INTEGRITY) and a logical inference about commercial incentives (device replacement), but does not deeply analyze the causal chain.\"\n    },\n    {\n      \"id\": \"hn_50052642\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a preference for local coding over SaaS based on personal experience with trust and control, and includes a rhetorical challenge to Adobe's innovation claims, but lacks deep structural analysis.\"\n    },\n    {\n      \"id\": \"hn_50033270\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author develops a claim about human behavior by providing a concrete, step-by-step mechanism of how password policies lead to predictable weak passwords, then connects this to a broader systemic issue of accountability.\"\n    },\n    {\n      \"id\": \"hn_50052572\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment articulates a complex emotional and professional stance, supported by the specific reason that the author's livelihood depends on the SaaS model, balancing personal concern with an acknowledgment of technological inevitability.\"\n    },\n    {\n      \"id\": \"hn_50048627\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a short, cynical one-liner that offers a judgment without providing any supporting evidence, mechanism, or detailed reasoning.\"\n    },\n    {\n      \"id\": \"hn_50046675\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author compares the subject to the Spring Engine and BAR, providing specific examples of their features and personal experience with their design quality to support the opinion that they are superior or relevant alternatives.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791059,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 831,
+      "prompt_tokens": 1436,
+      "total_tokens": 2267,
+      "completion_time": 1.7699036989999999,
+      "prompt_time": 0.11762335,
+      "queue_time": 0.086694108,
+      "total_time": 1.887527049
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh3jf5e9yb95ksacg6ac86",
+      "seed": 2022556823
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:44:19Z"
+}

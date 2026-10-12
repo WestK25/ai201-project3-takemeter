@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50050525",
+    "hn_50044807",
+    "hn_50052541",
+    "hn_50037560",
+    "hn_50031643",
+    "hn_50051893",
+    "hn_50037869",
+    "hn_50039807",
+    "hn_50051991",
+    "hn_50015504"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50050525",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment provides specific, checkable examples (EOTech, FN) to support the claim that the technology is widely used in commercial and military contexts."
+    },
+    {
+      "id": "hn_50044807",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author states a judgment about the utility of dictation and supports it with a specific personal reason (typing speed), which explains the discrepancy between expectation and usage."
+    },
+    {
+      "id": "hn_50052541",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a speculative, snarky observation about corporate marketing strategy that offers no substantive reasoning or evidence to support the underlying judgment."
+    },
+    {
+      "id": "hn_50037560",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a brief, sarcastic statement of position without any supporting reasons, examples, or analysis."
+    },
+    {
+      "id": "hn_50031643",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a short, rhetorical expression of frustration or irony that does not develop an argument or provide substantive reasoning."
+    },
+    {
+      "id": "hn_50051893",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim about programming language design by tracing a causal chain from a specific limitation (returning two values) to concrete, checkable consequences (insane APIs, reliance on global variables like errno)."
+    },
+    {
+      "id": "hn_50037869",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a brief, humorous analogy and a statement of intent to generate more content, lacking substantive reasoning or argumentative development."
+    },
+    {
+      "id": "hn_50039807",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author provides a specific criterion (readability over and over) and supports it with concrete examples of books that meet that criterion."
+    },
+    {
+      "id": "hn_50051991",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment states a position on the value of breaking a duopoly and supports it with specific personal constraints (control, payments) and a concrete alternative plan (using a small Android phone for banking)."
+    },
+    {
+      "id": "hn_50015504",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment introduces a specific use case (password store) and supports it with concrete, checkable details about the 'pass' utility's git integration and the author's own long-term, low-cost implementation."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-ca4579d5-07fd-450c-9b12-01e919dccba4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50050525\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment provides specific, checkable examples (EOTech, FN) to support the claim that the technology is widely used in commercial and military contexts.\"\n    },\n    {\n      \"id\": \"hn_50044807\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author states a judgment about the utility of dictation and supports it with a specific personal reason (typing speed), which explains the discrepancy between expectation and usage.\"\n    },\n    {\n      \"id\": \"hn_50052541\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a speculative, snarky observation about corporate marketing strategy that offers no substantive reasoning or evidence to support the underlying judgment.\"\n    },\n    {\n      \"id\": \"hn_50037560\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is a brief, sarcastic statement of position without any supporting reasons, examples, or analysis.\"\n    },\n    {\n      \"id\": \"hn_50031643\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a short, rhetorical expression of frustration or irony that does not develop an argument or provide substantive reasoning.\"\n    },\n    {\n      \"id\": \"hn_50051893\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment develops a claim about programming language design by tracing a causal chain from a specific limitation (returning two values) to concrete, checkable consequences (insane APIs, reliance on global variables like errno).\"\n    },\n    {\n      \"id\": \"hn_50037869\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is a brief, humorous analogy and a statement of intent to generate more content, lacking substantive reasoning or argumentative development.\"\n    },\n    {\n      \"id\": \"hn_50039807\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author provides a specific criterion (readability over and over) and supports it with concrete examples of books that meet that criterion.\"\n    },\n    {\n      \"id\": \"hn_50051991\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment states a position on the value of breaking a duopoly and supports it with specific personal constraints (control, payments) and a concrete alternative plan (using a small Android phone for banking).\"\n    },\n    {\n      \"id\": \"hn_50015504\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment introduces a specific use case (password store) and supports it with concrete, checkable details about the 'pass' utility's git integration and the author's own long-term, low-cost implementation.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791240,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 786,
+      "prompt_tokens": 1071,
+      "total_tokens": 1857,
+      "completion_time": 1.657347847,
+      "prompt_time": 0.093085526,
+      "queue_time": 0.065475349,
+      "total_time": 1.750433373
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh93hzezdrtq01z85z9nhq",
+      "seed": 1329038568
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:47:20Z"
+}

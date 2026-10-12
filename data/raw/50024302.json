@@ -1,0 +1,1 @@
+{"by": "test6554", "id": 50024302, "kids": [50024408], "parent": 49985548, "text": "I have one VM that uses traefik, letsencrypt, OIDC, stun&#x2F;turn, and tailscale and acts as a front door to my homelab. Gives me TLS termination and actual domain names for the services that I want to be publicly accessible.", "time": 1791568633, "type": "comment"}

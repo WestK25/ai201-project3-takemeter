@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50040757",
+    "hn_50051372",
+    "hn_50050224",
+    "hn_50050715",
+    "hn_50052022",
+    "hn_50040260",
+    "hn_50051171",
+    "hn_50051634",
+    "hn_50047901",
+    "hn_50034699"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50040757",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The comment poses two direct questions about future infrastructure trends without offering a judgment, argument, or supporting evidence."
+    },
+    {
+      "id": "hn_50051372",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief observation of a specific behavior without providing context, explanation, or a broader judgment."
+    },
+    {
+      "id": "hn_50050224",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author states a position that the current situation is 'backwards' and provides a specific causal reason (antitrust concerns leading to alternatives) to support that judgment."
+    },
+    {
+      "id": "hn_50050715",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The comment primarily seeks factual verification ('Does anyone have facts...') regarding a claim, making it an information-seeking question rather than an argument."
+    },
+    {
+      "id": "hn_50052022",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author expresses a judgment on the status of SSIs and supports it with the specific factual reason that they were never part of the HTML standard."
+    },
+    {
+      "id": "hn_50040260",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a snarky rhetorical question expressing skepticism about terminology without developing a substantive argument or providing evidence."
+    },
+    {
+      "id": "hn_50051171",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment provides specific, checkable evidence comparing fingerprint persistence across Chrome, Safari, and Firefox, and uses this data to derive a practical conclusion about browser sufficiency."
+    },
+    {
+      "id": "hn_50051634",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author offers a specific example (enterprise font naming) to illustrate a point about fingerprinting vectors, providing a concrete instance to support the observation."
+    },
+    {
+      "id": "hn_50047901",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses personal enthusiasm and a subjective ranking ('7 Wonders') based on a reading experience, without offering analytical support."
+    },
+    {
+      "id": "hn_50034699",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral informational statement identifying a specific software alternative without expressing a judgment or argument."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-fe875ad5-c9a8-488d-9bce-fa07142721d6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50040757\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment poses two direct questions about future infrastructure trends without offering a judgment, argument, or supporting evidence.\"\n    },\n    {\n      \"id\": \"hn_50051372\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief observation of a specific behavior without providing context, explanation, or a broader judgment.\"\n    },\n    {\n      \"id\": \"hn_50050224\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author states a position that the current situation is 'backwards' and provides a specific causal reason (antitrust concerns leading to alternatives) to support that judgment.\"\n    },\n    {\n      \"id\": \"hn_50050715\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment primarily seeks factual verification ('Does anyone have facts...') regarding a claim, making it an information-seeking question rather than an argument.\"\n    },\n    {\n      \"id\": \"hn_50052022\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author expresses a judgment on the status of SSIs and supports it with the specific factual reason that they were never part of the HTML standard.\"\n    },\n    {\n      \"id\": \"hn_50040260\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a snarky rhetorical question expressing skepticism about terminology without developing a substantive argument or providing evidence.\"\n    },\n    {\n      \"id\": \"hn_50051171\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment provides specific, checkable evidence comparing fingerprint persistence across Chrome, Safari, and Firefox, and uses this data to derive a practical conclusion about browser sufficiency.\"\n    },\n    {\n      \"id\": \"hn_50051634\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author offers a specific example (enterprise font naming) to illustrate a point about fingerprinting vectors, providing a concrete instance to support the observation.\"\n    },\n    {\n      \"id\": \"hn_50047901\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses personal enthusiasm and a subjective ranking ('7 Wonders') based on a reading experience, without offering analytical support.\"\n    },\n    {\n      \"id\": \"hn_50034699\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral informational statement identifying a specific software alternative without expressing a judgment or argument.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791110,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 729,
+      "prompt_tokens": 945,
+      "total_tokens": 1674,
+      "completion_time": 1.529411728,
+      "prompt_time": 0.084425107,
+      "queue_time": 0.136260257,
+      "total_time": 1.6138368349999999
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh54cpem3btd8gke5d2bcb",
+      "seed": 56032362
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:45:10Z"
+}

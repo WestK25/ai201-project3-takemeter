@@ -1,0 +1,1 @@
+{"by": "kistaro", "id": 50039200, "parent": 50036864, "text": "Popovers cannot be scrolled in mobile Safari without flipping the screen to landscape and back, and sometimes not even then. It tried to have an adaptive layout but didn’t nail it. Ask Claude to fix mobile scroll target handling?", "time": 1791685208, "type": "comment"}

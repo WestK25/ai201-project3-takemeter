@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50050101",
+    "hn_50009588",
+    "hn_50024302",
+    "hn_50041348",
+    "hn_50046713",
+    "hn_50010078",
+    "hn_50048689",
+    "hn_50049598",
+    "hn_50042440",
+    "hn_50032755"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50050101",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a judgment that 'Do no evil' is impossible and provides a specific linguistic/functional distinction ('Don't be evil' vs 'Do no evil') as the supporting reason."
+    },
+    {
+      "id": "hn_50009588",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral informational update and expression of gratitude regarding donations and a typo correction, containing no argument or judgment."
+    },
+    {
+      "id": "hn_50024302",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The text is a factual inventory of technical components (VM, traefik, etc.) and their function without offering a judgment or argument."
+    },
+    {
+      "id": "hn_50041348",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is primarily an expression of approval ('Great guide!') and a report of a successful outcome, lacking substantive reasoning or analysis."
+    },
+    {
+      "id": "hn_50046713",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author develops a claim about intellectual property by using a concrete historical example (Pandemic 2 vs Plague Inc) to illustrate a mechanism where motivation and execution outweigh ownership, supporting the conclusion that IP should be more fluid."
+    },
+    {
+      "id": "hn_50010078",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses surprise and approval regarding performance but does not offer reasons or evidence to explain why the performance difference exists."
+    },
+    {
+      "id": "hn_50048689",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author refutes a claim by citing specific personal experience with spec-driven design and listing concrete failure modes (edge cases, architectural issues) to support the conclusion that autonomous agents are not yet reliable for quality software."
+    },
+    {
+      "id": "hn_50049598",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a complaint and a prediction ('Hope they learn') without providing substantive reasoning or evidence for the judgment."
+    },
+    {
+      "id": "hn_50042440",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment poses a hypothesis that datacenter traffic is mostly bots and provides a single meaningful supporting reason: the low density of humans in datacenters."
+    },
+    {
+      "id": "hn_50032755",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is an expression of surprise/disapproval toward other commenters without offering any substantive reasoning or evidence."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-8937a4f9-66d8-4554-847a-5c213a8463c8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50050101\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment states a judgment that 'Do no evil' is impossible and provides a specific linguistic/functional distinction ('Don't be evil' vs 'Do no evil') as the supporting reason.\"\n    },\n    {\n      \"id\": \"hn_50009588\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral informational update and expression of gratitude regarding donations and a typo correction, containing no argument or judgment.\"\n    },\n    {\n      \"id\": \"hn_50024302\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The text is a factual inventory of technical components (VM, traefik, etc.) and their function without offering a judgment or argument.\"\n    },\n    {\n      \"id\": \"hn_50041348\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is primarily an expression of approval ('Great guide!') and a report of a successful outcome, lacking substantive reasoning or analysis.\"\n    },\n    {\n      \"id\": \"hn_50046713\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author develops a claim about intellectual property by using a concrete historical example (Pandemic 2 vs Plague Inc) to illustrate a mechanism where motivation and execution outweigh ownership, supporting the conclusion that IP should be more fluid.\"\n    },\n    {\n      \"id\": \"hn_50010078\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses surprise and approval regarding performance but does not offer reasons or evidence to explain why the performance difference exists.\"\n    },\n    {\n      \"id\": \"hn_50048689\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author refutes a claim by citing specific personal experience with spec-driven design and listing concrete failure modes (edge cases, architectural issues) to support the conclusion that autonomous agents are not yet reliable for quality software.\"\n    },\n    {\n      \"id\": \"hn_50049598\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a complaint and a prediction ('Hope they learn') without providing substantive reasoning or evidence for the judgment.\"\n    },\n    {\n      \"id\": \"hn_50042440\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment poses a hypothesis that datacenter traffic is mostly bots and provides a single meaningful supporting reason: the low density of humans in datacenters.\"\n    },\n    {\n      \"id\": \"hn_50032755\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is an expression of surprise/disapproval toward other commenters without offering any substantive reasoning or evidence.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791152,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 767,
+      "prompt_tokens": 1419,
+      "total_tokens": 2186,
+      "completion_time": 1.590354752,
+      "prompt_time": 0.124310668,
+      "queue_time": 0.158542851,
+      "total_time": 1.71466542
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh6dd6edr9efzxv6kz658n",
+      "seed": 794246604
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:45:52Z"
+}

@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50051763",
+    "hn_50048156",
+    "hn_50007841",
+    "hn_50052280",
+    "hn_50051367",
+    "hn_50046778",
+    "hn_50048840",
+    "hn_50041644",
+    "hn_50049554",
+    "hn_50049977"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50051763",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses a subjective feeling of incompleteness and points out a technical fact (unencrypted key) but does not develop an argument or explain the consequences of this design choice."
+    },
+    {
+      "id": "hn_50048156",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment constructs a logical chain connecting LLM utility, token costs, and GPU value, providing a specific causal mechanism for why existing hardware might become worthless."
+    },
+    {
+      "id": "hn_50007841",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The text consists primarily of questions seeking information about oversight mechanisms and legal processes, with no substantive argument or judgment offered by the author."
+    },
+    {
+      "id": "hn_50052280",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author states a judgment that the plugs are over-engineered ('space pen') and supports it with a specific example of mismatched voltage usage, but does not deeply analyze the engineering tradeoffs."
+    },
+    {
+      "id": "hn_50051367",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a preference for building custom routers and provides a specific alternative (GL.Inet/OpenWrt) as a supporting example, but lacks a developed argument for why this is superior."
+    },
+    {
+      "id": "hn_50046778",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment proposes a solution (pro-consumer practices) and gives a reason for it (easier than segmentation), but the support is brief and does not constitute a full analysis of the implementation challenges."
+    },
+    {
+      "id": "hn_50048840",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a vague, unsupported statement about evolution and intelligence that functions as a rhetorical flourish or snark rather than a reasoned argument."
+    },
+    {
+      "id": "hn_50041644",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The text is a question asking for confirmation about software builds and requirements, containing no judgment or argumentative content."
+    },
+    {
+      "id": "hn_50049554",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author states a position on fingerprinting privacy and supports it with a specific example (Tor Browser) and a counter-example (Brave), but does not deeply analyze the technical defenses."
+    },
+    {
+      "id": "hn_50049977",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment offers a personal recollection of hologram quality and compares different variants, providing a specific example to support the judgment, but does not develop a broader analytical argument."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-9eb30c8a-d60d-4285-baef-636da4a4f241",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50051763\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a subjective feeling of incompleteness and points out a technical fact (unencrypted key) but does not develop an argument or explain the consequences of this design choice.\"\n    },\n    {\n      \"id\": \"hn_50048156\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment constructs a logical chain connecting LLM utility, token costs, and GPU value, providing a specific causal mechanism for why existing hardware might become worthless.\"\n    },\n    {\n      \"id\": \"hn_50007841\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The text consists primarily of questions seeking information about oversight mechanisms and legal processes, with no substantive argument or judgment offered by the author.\"\n    },\n    {\n      \"id\": \"hn_50052280\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author states a judgment that the plugs are over-engineered ('space pen') and supports it with a specific example of mismatched voltage usage, but does not deeply analyze the engineering tradeoffs.\"\n    },\n    {\n      \"id\": \"hn_50051367\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment states a preference for building custom routers and provides a specific alternative (GL.Inet/OpenWrt) as a supporting example, but lacks a developed argument for why this is superior.\"\n    },\n    {\n      \"id\": \"hn_50046778\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment proposes a solution (pro-consumer practices) and gives a reason for it (easier than segmentation), but the support is brief and does not constitute a full analysis of the implementation challenges.\"\n    },\n    {\n      \"id\": \"hn_50048840\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a vague, unsupported statement about evolution and intelligence that functions as a rhetorical flourish or snark rather than a reasoned argument.\"\n    },\n    {\n      \"id\": \"hn_50041644\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The text is a question asking for confirmation about software builds and requirements, containing no judgment or argumentative content.\"\n    },\n    {\n      \"id\": \"hn_50049554\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author states a position on fingerprinting privacy and supports it with a specific example (Tor Browser) and a counter-example (Brave), but does not deeply analyze the technical defenses.\"\n    },\n    {\n      \"id\": \"hn_50049977\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment offers a personal recollection of hologram quality and compares different variants, providing a specific example to support the judgment, but does not develop a broader analytical argument.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791790914,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 807,
+      "prompt_tokens": 1062,
+      "total_tokens": 1869,
+      "completion_time": 1.7032179809999999,
+      "prompt_time": 0.091787309,
+      "queue_time": 0.004648962,
+      "total_time": 1.79500529
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qgz5jwe0mvc3scktzyzprn",
+      "seed": 876215363
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:41:54Z"
+}

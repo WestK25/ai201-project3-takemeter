@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50041843",
+    "hn_50045577",
+    "hn_50052610",
+    "hn_50046446",
+    "hn_50051996",
+    "hn_50042501",
+    "hn_50050995",
+    "hn_50049843",
+    "hn_50048534",
+    "hn_50048866"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50041843",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a brief acknowledgment and a statement of intent to update a training set, offering no substantive reasoning or analysis."
+    },
+    {
+      "id": "hn_50045577",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a direct expression of gratitude and a statement of a specific action (donating), which functions as an emotional or supportive response rather than an argument."
+    },
+    {
+      "id": "hn_50052610",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author provides a personal experience with Google Soy templates and draws a specific analogy to Helm and Go templates to support their understanding of the technology."
+    },
+    {
+      "id": "hn_50046446",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a speculative prediction about the future of game decompilation without providing any supporting evidence or reasoning."
+    },
+    {
+      "id": "hn_50051996",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a strong, unsupported judgment about the state of UTF-8 implementations, functioning as a snarky or dismissive reaction."
+    },
+    {
+      "id": "hn_50042501",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author states a position on the conflict and supports it with a specific claim about Russian strikes in September, providing a causal reason for the current situation."
+    },
+    {
+      "id": "hn_50050995",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim about AI's impact through a detailed personal anecdote, comparing the AI's performance to a senior engineer's expected performance and time investment to support a broader conclusion."
+    },
+    {
+      "id": "hn_50049843",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author refutes a claim by providing a concrete technical mechanism (passkeys as clear-text strings) and a specific, checkable example of a tool (BitWarden/Vaultwarden) used to manage them."
+    },
+    {
+      "id": "hn_50048534",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment states a legal judgment and supports it with a specific analogy to the tactics used by archive.is, providing a reason for the difficulty of operating such a service."
+    },
+    {
+      "id": "hn_50048866",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author provides a specific observation about North Korea's tourism policies and supports it with concrete, checkable evidence in the form of YouTube video links."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-bdeeb700-54fe-471b-8a16-8ad7540e8afd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50041843\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is a brief acknowledgment and a statement of intent to update a training set, offering no substantive reasoning or analysis.\"\n    },\n    {\n      \"id\": \"hn_50045577\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a direct expression of gratitude and a statement of a specific action (donating), which functions as an emotional or supportive response rather than an argument.\"\n    },\n    {\n      \"id\": \"hn_50052610\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author provides a personal experience with Google Soy templates and draws a specific analogy to Helm and Go templates to support their understanding of the technology.\"\n    },\n    {\n      \"id\": \"hn_50046446\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a speculative prediction about the future of game decompilation without providing any supporting evidence or reasoning.\"\n    },\n    {\n      \"id\": \"hn_50051996\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is a strong, unsupported judgment about the state of UTF-8 implementations, functioning as a snarky or dismissive reaction.\"\n    },\n    {\n      \"id\": \"hn_50042501\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author states a position on the conflict and supports it with a specific claim about Russian strikes in September, providing a causal reason for the current situation.\"\n    },\n    {\n      \"id\": \"hn_50050995\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment develops a claim about AI's impact through a detailed personal anecdote, comparing the AI's performance to a senior engineer's expected performance and time investment to support a broader conclusion.\"\n    },\n    {\n      \"id\": \"hn_50049843\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author refutes a claim by providing a concrete technical mechanism (passkeys as clear-text strings) and a specific, checkable example of a tool (BitWarden/Vaultwarden) used to manage them.\"\n    },\n    {\n      \"id\": \"hn_50048534\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment states a legal judgment and supports it with a specific analogy to the tactics used by archive.is, providing a reason for the difficulty of operating such a service.\"\n    },\n    {\n      \"id\": \"hn_50048866\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author provides a specific observation about North Korea's tourism policies and supports it with concrete, checkable evidence in the form of YouTube video links.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791008,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 785,
+      "prompt_tokens": 1189,
+      "total_tokens": 1974,
+      "completion_time": 1.621988945,
+      "prompt_time": 0.10416189,
+      "queue_time": 0.021096008,
+      "total_time": 1.7261508349999999
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh20m1e4ks5y69vngxzzaj",
+      "seed": 1362400407
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:43:28Z"
+}

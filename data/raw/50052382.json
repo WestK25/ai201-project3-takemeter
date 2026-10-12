@@ -1,0 +1,1 @@
+{"by": "chii", "id": 50052382, "parent": 50052361, "text": "and this leads to html injection attacks when there are small errors in your escaping.<p>Using a template engine means you systematically ensure that values are escaped (at least, that&#x27;s one of the reasons i would choose an engine over raw dogging the html).", "time": 1791788519, "type": "comment"}

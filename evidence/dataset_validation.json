@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "count": 300,
+  "label_counts": {
+    "analysis": 100,
+    "reaction": 100,
+    "reasoned_opinion": 100
+  },
+  "errors": []
+}

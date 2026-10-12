@@ -1,0 +1,1 @@
+{"by": "edwcross", "id": 50052344, "parent": 50051893, "text": "errno is global, but also _Thread_local, to help mitigate issues in a multithreaded environment. A kludge over a kludge...", "time": 1791788285, "type": "comment"}

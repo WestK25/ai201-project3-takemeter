@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "total_examples": 300,
+  "label_counts": {
+    "analysis": 100,
+    "reaction": 100,
+    "reasoned_opinion": 100
+  },
+  "label_percentages": {
+    "analysis": 33.33333333333333,
+    "reaction": 33.33333333333333,
+    "reasoned_opinion": 33.33333333333333
+  },
+  "ai_assisted_count": 300,
+  "human_all_rows_reviewed": false,
+  "human_sample_review_status": "pending",
+  "hard_case_count": 50,
+  "duplicates_removed_during_collection": 0,
+  "duplicate_ids_final": 0,
+  "duplicate_texts_final": 0,
+  "initial_annotation_model": "qwen/qwen3.8-27b + Codex",
+  "initial_source_counts": {
+    "Codex": 206,
+    "qwen/qwen3.8-27b": 170
+  },
+  "final_initial_source_counts": {
+    "Codex": 156,
+    "qwen/qwen3.8-27b": 144
+  },
+  "initial_annotated_count": 376,
+  "initial_label_counts": {
+    "reasoned_opinion": 126,
+    "analysis": 101,
+    "reaction": 100,
+    "exclude": 49
+  },
+  "audited_pool_counts": {
+    "reasoned_opinion": 117,
+    "analysis": 114,
+    "reaction": 102,
+    "exclude": 43
+  },
+  "reviewer": "Codex AI",
+  "codex_full_text_review_count": 86,
+  "reviewed_examples_retained": 79,
+  "corrections": [
+    {
+      "id": "hn_50051846",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "A decade of use, price, condition and bootloader support combine into a recommendation with a stated future tradeoff.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50051494",
+      "initial_label": "reaction",
+      "final_label": "analysis",
+      "reason": "A specific linked commit and the claim about its authorship supply checkable evidence for the negative judgment; factual verification is outside this task.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50047779",
+      "initial_label": "exclude",
+      "final_label": "reaction",
+      "reason": "Praise followed by an unanswered question does not develop support.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50052496",
+      "initial_label": "analysis",
+      "final_label": "reaction",
+      "reason": "The long reasoning belongs to the quoted opponent; the author adds ridicule and says the logic is unparseable.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50052518",
+      "initial_label": "reaction",
+      "final_label": "reasoned_opinion",
+      "reason": "The recommendation includes a brief functional reason and a clunkiness caveat, without a mechanism.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50044500",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "Personal encounters, anticipatory research incentives and a distinction between lobbying and scientists develop a defended position.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50049573",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "A mechanism links detectability, entropy and shared iPhone properties to fingerprint uniqueness.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50037878",
+      "initial_label": "exclude",
+      "final_label": "reaction",
+      "reason": "A list of liked books states preferences without reasons.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50031632",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "Multiple levels of responsibility and a recurring scapegoating experience support system-wide reform.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50048714",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "The author develops an explicit security-versus-workflow tradeoff and contrasts different audiences.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50051667",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "The code example gives specific checkable support for the claim that macros avoid separate syntax and files.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50051763",
+      "initial_label": "reaction",
+      "final_label": "reasoned_opinion",
+      "reason": "The exposed unencrypted key is a meaningful reason for the feeling of incompleteness, even though the consequences are not developed.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50007841",
+      "initial_label": "exclude",
+      "final_label": "reasoned_opinion",
+      "reason": "The concern about oversight includes a substantive misuse scenario in cash-constrained families; it is more than a pure request for information.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50041644",
+      "initial_label": "exclude",
+      "final_label": "reasoned_opinion",
+      "reason": "The missing-build observation has a specific proposed reason, strict kernel/eBPF requirements, before the follow-up question.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50042501",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "A concrete month, strike count and named targets support the interpretation of retaliation; this is evidence-linked reasoning without a claim that I verified its truth.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50048866",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "Three concrete videos support an observational conclusion about filming access, with an explicit qualification about restricted travel.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50050430",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "Existing darkroom equipment explains the low incremental setup cost, while a two-country plate supply explains the remaining bottleneck.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50009182",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "Specific programs, funding amounts, verification status and a teacher-outcome example develop several connected reasons to support the charity.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50042530",
+      "initial_label": "analysis",
+      "final_label": "reasoned_opinion",
+      "reason": "The judgment of unsurprising follows one concise subset argument: stopping all network traffic also stops its bots. It does not develop that support further.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50051769",
+      "initial_label": "exclude",
+      "final_label": "reasoned_opinion",
+      "reason": "The practical goal of learning Korean and the writing-speed constraint give a meaningful reason for a qualified usefulness judgment.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50041335",
+      "initial_label": "exclude",
+      "final_label": "reaction",
+      "reason": "Gratitude and an invitation to file issues are a supportive response with no substantive reasoning, consistent with other acknowledgments.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50052599",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "Two concrete safety design comparisons support the preference; insulated sleeves are explicitly linked to preventing contact with live pins.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50007040",
+      "initial_label": "reasoned_opinion",
+      "final_label": "reaction",
+      "reason": "The text repeats admiration and calls the impact tangible without giving a concrete supporting example or developing the scale-versus-impact observation.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_49989929",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "The author links ad-supported economics to return visits, then broader tool access to increased copying. The connected causal claims develop the position even if debatable.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50044336",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "The edited article and unchanged URL provide specific checkable evidence for the stated suspicion about removal; the political interpretation is not fact-checked.",
+      "reviewer": "Codex AI"
+    },
+    {
+      "id": "hn_50050148",
+      "initial_label": "reasoned_opinion",
+      "final_label": "analysis",
+      "reason": "The argument connects attestation requirements, security updates, institutional adoption and accelerated device replacement to commercial incentives.",
+      "reviewer": "Codex AI"
+    }
+  ],
+  "correction_count": 26,
+  "corrections_retained": 26,
+  "excluded_count": 43,
+  "story_count": 32,
+  "dataset_sha256": "5cf96375533113a912976d9e992056bc3e62d4b580f83c4fa97c4a7e5f9784eb",
+  "selection": "100 examples per label; retain reviewed eligible examples, then seed-42 random fill. Artificially balanced, not community prevalence.",
+  "limitations": [
+    "AI-assisted reference labels are not independent expert ground truth.",
+    "Ambiguous reasoning-depth boundaries remain subjective.",
+    "The reviewed sample is deliberately retained, which makes it unrepresentative of HN prevalence."
+  ],
+  "unresolved_consistency_issues": []
+}

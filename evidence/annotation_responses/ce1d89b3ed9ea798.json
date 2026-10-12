@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50041965",
+    "hn_50037878",
+    "hn_50017613",
+    "hn_50031632",
+    "hn_50048714",
+    "hn_50033859",
+    "hn_50039251",
+    "hn_50051445",
+    "hn_50048888",
+    "hn_50020248"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50041965",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The comment consists entirely of direct questions seeking information about the project's purpose and creator, containing no argument or judgment."
+    },
+    {
+      "id": "hn_50037878",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral inventory of book titles and authors without any accompanying opinion, analysis, or reasoning."
+    },
+    {
+      "id": "hn_50017613",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The comment provides a factual statement about infrastructure costs without offering a judgment or argumentative point."
+    },
+    {
+      "id": "hn_50031632",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author states a position on systemic responsibility and supports it with personal corporate experience regarding how blame is typically assigned, but does not develop a deep causal analysis of the specific incident."
+    },
+    {
+      "id": "hn_50048714",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment expresses a preference for passkeys based on specific workflow benefits and acknowledges tradeoffs regarding user confusion, providing meaningful support for the stance without extensive technical analysis."
+    },
+    {
+      "id": "hn_50033859",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief, unsupported judgment that the issue is not significant, relying on a vague analogy to LastPass without explaining the mechanism or evidence."
+    },
+    {
+      "id": "hn_50039251",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The text is a simple list of book series with no argument, opinion, or reasoning attached."
+    },
+    {
+      "id": "hn_50051445",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim by explaining specific technical mechanisms (asymmetric keys, attestation, signature counters) and how their implementation status affects the practical simplicity of passkeys."
+    },
+    {
+      "id": "hn_50048888",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author critiques the article by identifying a specific missing security feature (domain-binding/MITM resistance) and connects it to the broader design motivation of preventing phishing, providing a concrete technical argument."
+    },
+    {
+      "id": "hn_50020248",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral list of potential use cases for a server without any judgment, argument, or reasoning."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-7355cddd-0e3d-4c07-9255-c9e7666acd76",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50041965\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment consists entirely of direct questions seeking information about the project's purpose and creator, containing no argument or judgment.\"\n    },\n    {\n      \"id\": \"hn_50037878\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral inventory of book titles and authors without any accompanying opinion, analysis, or reasoning.\"\n    },\n    {\n      \"id\": \"hn_50017613\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment provides a factual statement about infrastructure costs without offering a judgment or argumentative point.\"\n    },\n    {\n      \"id\": \"hn_50031632\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author states a position on systemic responsibility and supports it with personal corporate experience regarding how blame is typically assigned, but does not develop a deep causal analysis of the specific incident.\"\n    },\n    {\n      \"id\": \"hn_50048714\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment expresses a preference for passkeys based on specific workflow benefits and acknowledges tradeoffs regarding user confusion, providing meaningful support for the stance without extensive technical analysis.\"\n    },\n    {\n      \"id\": \"hn_50033859\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief, unsupported judgment that the issue is not significant, relying on a vague analogy to LastPass without explaining the mechanism or evidence.\"\n    },\n    {\n      \"id\": \"hn_50039251\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The text is a simple list of book series with no argument, opinion, or reasoning attached.\"\n    },\n    {\n      \"id\": \"hn_50051445\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment develops a claim by explaining specific technical mechanisms (asymmetric keys, attestation, signature counters) and how their implementation status affects the practical simplicity of passkeys.\"\n    },\n    {\n      \"id\": \"hn_50048888\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author critiques the article by identifying a specific missing security feature (domain-binding/MITM resistance) and connects it to the broader design motivation of preventing phishing, providing a concrete technical argument.\"\n    },\n    {\n      \"id\": \"hn_50020248\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral list of potential use cases for a server without any judgment, argument, or reasoning.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791790773,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 737,
+      "prompt_tokens": 1498,
+      "total_tokens": 2235,
+      "completion_time": 1.530389919,
+      "prompt_time": 0.120505235,
+      "queue_time": 0.033823739,
+      "total_time": 1.650895154
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qgtvnkeq69ppvf61eydncr",
+      "seed": 720215764
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:39:33Z"
+}

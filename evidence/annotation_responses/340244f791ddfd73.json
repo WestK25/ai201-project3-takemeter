@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50039465",
+    "hn_50050485",
+    "hn_49990355",
+    "hn_50052665",
+    "hn_50052451",
+    "hn_50051667",
+    "hn_49990080",
+    "hn_50036770",
+    "hn_50051854",
+    "hn_50019568"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50039465",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a judgment about market behavior and provides a specific causal reason (AI rendering the service obsolete in 2-3 years) to support it."
+    },
+    {
+      "id": "hn_50050485",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author distinguishes between two technical concepts by defining the mechanism of holography (interference/diffraction) and contrasting it with the described particle-based method, providing a concrete technical basis for the correction."
+    },
+    {
+      "id": "hn_49990355",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral informational inventory of software services and their configurations without offering a judgment, argument, or substantive reasoning."
+    },
+    {
+      "id": "hn_50052665",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses a negative judgment using strong adjectives and an analogy to MS-DOS, but offers no substantive reasoning or evidence to support the claim of unambition."
+    },
+    {
+      "id": "hn_50052451",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author defends a position by providing a specific comparative example (blue/red CEE plugs) to support the claim that the item is not bulky."
+    },
+    {
+      "id": "hn_50051667",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a preference for Rust macros and supports it with a concrete code example demonstrating the capability, but does not develop a deeper analysis of tradeoffs or mechanisms."
+    },
+    {
+      "id": "hn_49990080",
+      "label": "analysis",
+      "difficulty": "easy",
+      "notes": "The comment presents a specific, checkable timeline (3 hours vs 25 days) and cites a specific admission from the platform to support the implicit criticism of the response time."
+    },
+    {
+      "id": "hn_50036770",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author describes a psychological reaction and provides a personal context (being a paying customer) and a self-identified limitation (not a lawyer) to explain the source of the anxiety."
+    },
+    {
+      "id": "hn_50051854",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief statement of agreement and a prediction of future action (publishing a fix) without any substantive reasoning or explanation."
+    },
+    {
+      "id": "hn_50019568",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment identifies a specific architectural pattern (bastion host) and explains its function (sacrificial server) to support the implied judgment that this is a valid or interesting setup."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-d59aebe6-d937-4702-8685-da960389ef70",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50039465\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment states a judgment about market behavior and provides a specific causal reason (AI rendering the service obsolete in 2-3 years) to support it.\"\n    },\n    {\n      \"id\": \"hn_50050485\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author distinguishes between two technical concepts by defining the mechanism of holography (interference/diffraction) and contrasting it with the described particle-based method, providing a concrete technical basis for the correction.\"\n    },\n    {\n      \"id\": \"hn_49990355\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral informational inventory of software services and their configurations without offering a judgment, argument, or substantive reasoning.\"\n    },\n    {\n      \"id\": \"hn_50052665\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a negative judgment using strong adjectives and an analogy to MS-DOS, but offers no substantive reasoning or evidence to support the claim of unambition.\"\n    },\n    {\n      \"id\": \"hn_50052451\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author defends a position by providing a specific comparative example (blue/red CEE plugs) to support the claim that the item is not bulky.\"\n    },\n    {\n      \"id\": \"hn_50051667\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment states a preference for Rust macros and supports it with a concrete code example demonstrating the capability, but does not develop a deeper analysis of tradeoffs or mechanisms.\"\n    },\n    {\n      \"id\": \"hn_49990080\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment presents a specific, checkable timeline (3 hours vs 25 days) and cites a specific admission from the platform to support the implicit criticism of the response time.\"\n    },\n    {\n      \"id\": \"hn_50036770\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author describes a psychological reaction and provides a personal context (being a paying customer) and a self-identified limitation (not a lawyer) to explain the source of the anxiety.\"\n    },\n    {\n      \"id\": \"hn_50051854\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief statement of agreement and a prediction of future action (publishing a fix) without any substantive reasoning or explanation.\"\n    },\n    {\n      \"id\": \"hn_50019568\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment identifies a specific architectural pattern (bastion host) and explains its function (sacrificial server) to support the implied judgment that this is a valid or interesting setup.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791790822,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 804,
+      "prompt_tokens": 1140,
+      "total_tokens": 1944,
+      "completion_time": 1.711182193,
+      "prompt_time": 0.098577082,
+      "queue_time": 0.050358045,
+      "total_time": 1.809759275
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qgwbnhexwb8qmn68x8t847",
+      "seed": 1626437578
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:40:22Z"
+}

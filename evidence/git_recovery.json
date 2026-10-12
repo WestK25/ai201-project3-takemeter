@@ -1,0 +1,8 @@
+{
+  "restored_original_commit": "ee3c091a98108705e72d58abd55c7c42d29936cd",
+  "preserved_planning_commit": "b9d7330ebd4b055b760cc8956e6899424c004b1c",
+  "objects_reconstructed": 12,
+  "all_original_object_hashes_match": true,
+  "history_rewritten": false,
+  "method": "Reconstruct exact bytes of the original generated files, trees and initial commit; accept each only if its SHA-1 matches the existing Git object filename."
+}

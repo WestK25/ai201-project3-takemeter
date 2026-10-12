@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50046170",
+    "hn_50052594",
+    "hn_50042514",
+    "hn_50029565",
+    "hn_50046375",
+    "hn_50045167",
+    "hn_50040698",
+    "hn_50041737",
+    "hn_50052099",
+    "hn_50042510"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50046170",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a satirical joke about a consumer plan, offering no substantive reasoning or argumentative support."
+    },
+    {
+      "id": "hn_50052594",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim by contrasting the cost and capability of building a full clone versus a tailored tool, providing a concrete tradeoff and specific cost evidence."
+    },
+    {
+      "id": "hn_50042514",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief associative reference or vibe check without any supporting reasoning or argument."
+    },
+    {
+      "id": "hn_50029565",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author explains a specific technical mechanism (Mixture Density Networks) and the causal reason for adopting it (handling corners), providing a developed technical explanation."
+    },
+    {
+      "id": "hn_50046375",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment outlines specific design constraints and tradeoffs (token efficiency, harness-agnosticism, invasiveness) to support a position on implementation."
+    },
+    {
+      "id": "hn_50045167",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is primarily an information-seeking question about local transcription, accompanied by a brief, unsupported anecdote."
+    },
+    {
+      "id": "hn_50040698",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a short, unsupported factual statement or observation without any reasoning or argument."
+    },
+    {
+      "id": "hn_50041737",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral informational inventory consisting of a data point and a quoted definition, lacking a judgment or argument."
+    },
+    {
+      "id": "hn_50052099",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief factual assertion without any supporting reasoning or development of the point."
+    },
+    {
+      "id": "hn_50042510",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a preference for using Libredirect and provides one meaningful supporting reason (convenience of reading X posts via Nitter)."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-f63e4144-db84-462a-831d-2cac713b5106",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50046170\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a satirical joke about a consumer plan, offering no substantive reasoning or argumentative support.\"\n    },\n    {\n      \"id\": \"hn_50052594\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment develops a claim by contrasting the cost and capability of building a full clone versus a tailored tool, providing a concrete tradeoff and specific cost evidence.\"\n    },\n    {\n      \"id\": \"hn_50042514\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief associative reference or vibe check without any supporting reasoning or argument.\"\n    },\n    {\n      \"id\": \"hn_50029565\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author explains a specific technical mechanism (Mixture Density Networks) and the causal reason for adopting it (handling corners), providing a developed technical explanation.\"\n    },\n    {\n      \"id\": \"hn_50046375\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment outlines specific design constraints and tradeoffs (token efficiency, harness-agnosticism, invasiveness) to support a position on implementation.\"\n    },\n    {\n      \"id\": \"hn_50045167\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is primarily an information-seeking question about local transcription, accompanied by a brief, unsupported anecdote.\"\n    },\n    {\n      \"id\": \"hn_50040698\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a short, unsupported factual statement or observation without any reasoning or argument.\"\n    },\n    {\n      \"id\": \"hn_50041737\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral informational inventory consisting of a data point and a quoted definition, lacking a judgment or argument.\"\n    },\n    {\n      \"id\": \"hn_50052099\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief factual assertion without any supporting reasoning or development of the point.\"\n    },\n    {\n      \"id\": \"hn_50042510\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment states a preference for using Libredirect and provides one meaningful supporting reason (convenience of reading X posts via Nitter).\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791791290,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 691,
+      "prompt_tokens": 1386,
+      "total_tokens": 2077,
+      "completion_time": 1.408779572,
+      "prompt_time": 0.123833137,
+      "queue_time": 0.004153596,
+      "total_time": 1.532612709
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qhampfewcbszpm8tpmffsb",
+      "seed": 813304921
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:48:10Z"
+}

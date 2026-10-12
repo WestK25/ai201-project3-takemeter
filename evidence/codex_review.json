@@ -1,0 +1,698 @@
+{
+  "reviewer": "Codex AI, not an independent human annotator",
+  "items": [
+    {
+      "id": "hn_50041794",
+      "label": "reaction",
+      "difficulty": "medium",
+      "notes": "A planned trial and privacy jab offer no supporting reason.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50031865",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The main contribution is a joke about a password.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50050656",
+      "label": "reaction",
+      "difficulty": "medium",
+      "notes": "Praise and a documentary link do not explain why the analysis is good or the film unique.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50049549",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "A favorable recommendation calls the travelog classic but gives no developed reason; a link alone is not evidence-linked analysis.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50042014",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "Personal use and a comparison with bloatware support the preference, briefly.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50042327",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "An externally checkable traffic dashboard and the UDP observation support a concrete security assessment. This labels the argument form, not its correctness.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50051846",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "A decade of use, price, condition and bootloader support combine into a recommendation with a stated future tradeoff.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50051494",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "A specific linked commit and the claim about its authorship supply checkable evidence for the negative judgment; factual verification is outside this task.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50047779",
+      "label": "reaction",
+      "difficulty": "medium",
+      "notes": "Praise followed by an unanswered question does not develop support.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50052496",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "The long reasoning belongs to the quoted opponent; the author adds ridicule and says the logic is unparseable.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50052518",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The recommendation includes a brief functional reason and a clunkiness caveat, without a mechanism.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50040887",
+      "label": "analysis",
+      "difficulty": "easy",
+      "notes": "Sampling commits estimates missed issues and their cost, which enables a speed-versus-detection decision.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50051498",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "Concrete code, scientific-notation support and a sentinel-value check develop the recommendation.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50044500",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "Personal encounters, anticipatory research incentives and a distinction between lobbying and scientists develop a defended position.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50046908",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "An unsupported joke about a search provider.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50049573",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "A mechanism links detectability, entropy and shared iPhone properties to fingerprint uniqueness.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50043746",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "A wordplay reaction without support.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50043522",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "A political joke without developed support.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50040274",
+      "label": "reaction",
+      "difficulty": "medium",
+      "notes": "A sarcastic game recommendation is not a developed argument; the link alone does not change that.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50049636",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "On reconsideration, a museum visit locates the experience but does not explain what made it neat. The positive judgment itself remains unsupported.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50041965",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "Pure information-seeking questions do not fit the taxonomy.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50037878",
+      "label": "reaction",
+      "difficulty": "medium",
+      "notes": "A list of liked books states preferences without reasons.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50017613",
+      "label": "exclude",
+      "difficulty": "medium",
+      "notes": "A server and price fact supplies no self-contained position to classify.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50031632",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "Multiple levels of responsibility and a recurring scapegoating experience support system-wide reform.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50048714",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author develops an explicit security-versus-workflow tradeoff and contrasts different audiences.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50033859",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "An undeveloped LastPass allusion and reassurance do not supply an explicit substantive reason.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50039251",
+      "label": "exclude",
+      "difficulty": "medium",
+      "notes": "On reconsideration, the bare book-title list lacks an explicit evaluative position when read alone, unlike the adjacent comment that explicitly says I have always liked.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50051445",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The passkey position is supported by several concrete specification and implementation distinctions.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50048888",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author connects phishing, domain binding and the omitted security feature to a critique of the article.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50020248",
+      "label": "exclude",
+      "difficulty": "medium",
+      "notes": "A bare list of server uses is informational, without a supported judgment.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50039465",
+      "label": "reasoned_opinion",
+      "difficulty": "hard",
+      "notes": "A speculative AI displacement reason supports cashing in now, but the prediction has no developed mechanism.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50050485",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author contrasts interference and particles to support a technical classification while qualifying uncertainty.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_49990355",
+      "label": "exclude",
+      "difficulty": "medium",
+      "notes": "A descriptive inventory of services has no clear argument or evaluative position.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50052665",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "The dismissive analogy to MS-DOS repeats the negative evaluation without explaining the underlying reason.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50052451",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "A comparison to other plugs gives a brief concrete reason to reject the bulkiness criticism.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50051667",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "The code example gives specific checkable support for the claim that macros avoid separate syntax and files.",
+      "reviewer": "Codex AI",
+      "phase": "pilot"
+    },
+    {
+      "id": "hn_50051763",
+      "label": "reasoned_opinion",
+      "difficulty": "hard",
+      "notes": "The exposed unencrypted key is a meaningful reason for the feeling of incompleteness, even though the consequences are not developed.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50048156",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment constructs a logical chain connecting LLM utility, token costs, and GPU value, providing a specific causal mechanism for why existing hardware might become worthless.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50007841",
+      "label": "reasoned_opinion",
+      "difficulty": "hard",
+      "notes": "The concern about oversight includes a substantive misuse scenario in cash-constrained families; it is more than a pure request for information.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052280",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author states a judgment that the plugs are over-engineered ('space pen') and supports it with a specific example of mismatched voltage usage, but does not deeply analyze the engineering tradeoffs.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50051367",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment states a preference for building custom routers and provides a specific alternative (GL.Inet/OpenWrt) as a supporting example, but lacks a developed argument for why this is superior.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50046778",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment proposes a solution (pro-consumer practices) and gives a reason for it (easier than segmentation), but the support is brief and does not constitute a full analysis of the implementation challenges.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50048840",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a vague, unsupported statement about evolution and intelligence that functions as a rhetorical flourish or snark rather than a reasoned argument.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50041644",
+      "label": "reasoned_opinion",
+      "difficulty": "hard",
+      "notes": "The missing-build observation has a specific proposed reason, strict kernel/eBPF requirements, before the follow-up question.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50049554",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author states a position on fingerprinting privacy and supports it with a specific example (Tor Browser) and a counter-example (Brave), but does not deeply analyze the technical defenses.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50049977",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment offers a personal recollection of hologram quality and compares different variants, providing a specific example to support the judgment, but does not develop a broader analytical argument.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50041843",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a brief acknowledgment and a statement of intent to update a training set, offering no substantive reasoning or analysis.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50045577",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a direct expression of gratitude and a statement of a specific action (donating), which functions as an emotional or supportive response rather than an argument.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052610",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The author provides a personal experience with Google Soy templates and draws a specific analogy to Helm and Go templates to support their understanding of the technology.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50046446",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a speculative prediction about the future of game decompilation without providing any supporting evidence or reasoning.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50051996",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment is a strong, unsupported judgment about the state of UTF-8 implementations, functioning as a snarky or dismissive reaction.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50042501",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "A concrete month, strike count and named targets support the interpretation of retaliation; this is evidence-linked reasoning without a claim that I verified its truth.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50050995",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment develops a claim about AI's impact through a detailed personal anecdote, comparing the AI's performance to a senior engineer's expected performance and time investment to support a broader conclusion.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50049843",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author refutes a claim by providing a concrete technical mechanism (passkeys as clear-text strings) and a specific, checkable example of a tool (BitWarden/Vaultwarden) used to manage them.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50048534",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The comment states a legal judgment and supports it with a specific analogy to the tactics used by archive.is, providing a reason for the difficulty of operating such a service.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50048866",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "Three concrete videos support an observational conclusion about filming access, with an explicit qualification about restricted travel.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50031862",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a humorous mnemonic or joke about the acronym, offering no substantive reasoning or argument.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50047373",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment details a specific mechanism (cancellation fees equal to remaining term costs) and predicts a strategic business response to new regulations, providing a concrete causal chain.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50044670",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "It distinguishes between derived features (velocity) and new information (pressure) to explain why the model's performance changed, offering a technical rationale for the observation.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50039978",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief nostalgic remark with no supporting evidence or developed argument.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50044463",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author argues against singling out oil companies by citing the open nature of climate science and the collective benefit of cheap energy, connecting these points to a conclusion about shared responsibility.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50008049",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This expresses a positive emotional response and a vague comparison to 'intellectual EA vibe' without providing specific reasons or evidence.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052326",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is an unsupported factual claim or prediction about future design quality, lacking any reasoning or evidence.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50050430",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "Existing darkroom equipment explains the low incremental setup cost, while a two-country plate supply explains the remaining bottleneck.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50009182",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "Specific programs, funding amounts, verification status and a teacher-outcome example develop several connected reasons to support the charity.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50042530",
+      "label": "reasoned_opinion",
+      "difficulty": "hard",
+      "notes": "The judgment of unsurprising follows one concise subset argument: stopping all network traffic also stops its bots. It does not develop that support further.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_49990080",
+      "label": "analysis",
+      "difficulty": "easy",
+      "notes": "The comment presents a specific, checkable timeline (3 hours vs 25 days) and cites a specific admission from the platform to support the implicit criticism of the response time.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50036770",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author describes a psychological reaction and provides a personal context (being a paying customer) and a self-identified limitation (not a lawyer) to explain the source of the anxiety.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50051854",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief statement of agreement and a prediction of future action (publishing a fix) without any substantive reasoning or explanation.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50019568",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment identifies a specific architectural pattern (bastion host) and explains its function (sacrificial server) to support the implied judgment that this is a valid or interesting setup.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50051769",
+      "label": "reasoned_opinion",
+      "difficulty": "hard",
+      "notes": "The practical goal of learning Korean and the writing-speed constraint give a meaningful reason for a qualified usefulness judgment.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50041335",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "Gratitude and an invitation to file issues are a supportive response with no substantive reasoning, consistent with other acknowledgments.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50049669",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment provides a specific causal chain linking the cessation of sales to the founder's company stopping production and the disruption of the Russian supply chain due to war, supported by specific external references.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052607",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author develops a prediction about AI capabilities by contrasting current UI cloning with the technical complexity of legacy file formats, then argues that AI's ability to perform decompilation based on prior knowledge will eventually overcome these limits.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50048085",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment cites specific financial figures to support a judgment that Exxon's earnings are favorable because the high costs are externalities, but it does not deeply analyze the mechanism of those externalities or the broader economic implications.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50050506",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a direct question inquiring about the software's handling of specific languages, with no argument or judgment presented.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052599",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "Two concrete safety design comparisons support the preference; insulated sleeves are explicitly linked to preventing contact with live pins.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50007040",
+      "label": "reaction",
+      "difficulty": "hard",
+      "notes": "The text repeats admiration and calls the impact tangible without giving a concrete supporting example or developing the scale-versus-impact observation.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_49989929",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "The author links ad-supported economics to return visits, then broader tool access to increased copying. The connected causal claims develop the position even if debatable.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50042343",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment proposes a hypothesis about the data source (Yandex IP range) and then provides specific, checkable evidence from Cloudflare Radar links to refute the initial assumption, demonstrating a logical process of verification.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50051144",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses a positive sentiment ('I like how') and provides a link, but offers no substantive reasoning or analysis of the documentation itself.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052403",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author explains the technical lineage of HTML and PHP constructs by citing specific SGML features (type-checked templating, processing instructions) and contrasting them with entity references, providing a concrete mechanism for the claim.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50044336",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "The edited article and unchanged URL provide specific checkable evidence for the stated suspicion about removal; the political interpretation is not fact-checked.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50038144",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a pure information-seeking question asking for clarification on the scope of a topic, containing no judgment or argument.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50050148",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "The argument connects attestation requirements, security updates, institutional adoption and accelerated device replacement to commercial incentives.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    },
+    {
+      "id": "hn_50052642",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment expresses a preference for local coding over SaaS based on personal experience with trust and control, and includes a rhetorical challenge to Adobe's innovation claims, but lacks deep structural analysis.",
+      "reviewer": "Codex AI",
+      "phase": "full-text consistency review"
+    }
+  ],
+  "scope": "36 pilot comments plus 50 additional full-text comments. I do not claim that a human reviewed these automatically.",
+  "pilot_reconsiderations": [
+    "hn_50049636",
+    "hn_50039251"
+  ]
+}

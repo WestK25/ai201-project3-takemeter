@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50041794",
+    "hn_50031865",
+    "hn_50050656",
+    "hn_50049549",
+    "hn_50042014",
+    "hn_50042327",
+    "hn_50051846",
+    "hn_50051494",
+    "hn_50047779",
+    "hn_50052496"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50041794",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses a personal intention to test a specific technical setup (cuttlefish + webrtc) but offers no reasoning, evidence, or analysis to support the feasibility or value of this approach."
+    },
+    {
+      "id": "hn_50031865",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a snarky judgment about a password's security without providing any substantive reasoning or context to support the claim that it is insecure."
+    },
+    {
+      "id": "hn_50050656",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment provides a link to a documentary and offers a brief, unsupported opinion that it is 'unique,' lacking any detailed analysis or specific reasons for this assessment."
+    },
+    {
+      "id": "hn_50049549",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a simple recommendation of a resource (a blog post) with a brief descriptive label, offering no argument or analysis regarding the content itself."
+    },
+    {
+      "id": "hn_50042014",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The user states a preference for LineageOS on a Poco F3 and supports it with personal experience ('works better... than that chinese crap bloat'), but does not develop the technical reasons for this performance difference."
+    },
+    {
+      "id": "hn_50042327",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment cites specific external evidence (UDP traffic dominance from a specific ASN) to support the conclusion that the activity is benign, providing a concrete mechanism for the judgment."
+    },
+    {
+      "id": "hn_50051846",
+      "label": "reasoned_opinion",
+      "difficulty": "medium",
+      "notes": "The user recommends a specific hardware/software combination based on personal experience and cost-effectiveness, but the support remains anecdotal and does not delve into technical tradeoffs or detailed analysis."
+    },
+    {
+      "id": "hn_50051494",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "The comment expresses an emotional reaction ('horrified') to a specific observation about commit history, without offering any deeper analysis of why this is significant or problematic."
+    },
+    {
+      "id": "hn_50047779",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "The comment is primarily a question seeking information about data distribution, with a brief compliment to the previous analysis, and does not present its own argument or judgment."
+    },
+    {
+      "id": "hn_50052496",
+      "label": "analysis",
+      "difficulty": "hard",
+      "notes": "The comment deconstructs a specific argument by introducing a concrete conceptual tradeoff (equating AI generation speed to human development time) and uses this to explain why the opposing view is logically flawed."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-5689f1da-3fed-4b63-a315-2efe0ae3f92f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50041794\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a personal intention to test a specific technical setup (cuttlefish + webrtc) but offers no reasoning, evidence, or analysis to support the feasibility or value of this approach.\"\n    },\n    {\n      \"id\": \"hn_50031865\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a snarky judgment about a password's security without providing any substantive reasoning or context to support the claim that it is insecure.\"\n    },\n    {\n      \"id\": \"hn_50050656\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment provides a link to a documentary and offers a brief, unsupported opinion that it is 'unique,' lacking any detailed analysis or specific reasons for this assessment.\"\n    },\n    {\n      \"id\": \"hn_50049549\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a simple recommendation of a resource (a blog post) with a brief descriptive label, offering no argument or analysis regarding the content itself.\"\n    },\n    {\n      \"id\": \"hn_50042014\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The user states a preference for LineageOS on a Poco F3 and supports it with personal experience ('works better... than that chinese crap bloat'), but does not develop the technical reasons for this performance difference.\"\n    },\n    {\n      \"id\": \"hn_50042327\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment cites specific external evidence (UDP traffic dominance from a specific ASN) to support the conclusion that the activity is benign, providing a concrete mechanism for the judgment.\"\n    },\n    {\n      \"id\": \"hn_50051846\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The user recommends a specific hardware/software combination based on personal experience and cost-effectiveness, but the support remains anecdotal and does not delve into technical tradeoffs or detailed analysis.\"\n    },\n    {\n      \"id\": \"hn_50051494\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses an emotional reaction ('horrified') to a specific observation about commit history, without offering any deeper analysis of why this is significant or problematic.\"\n    },\n    {\n      \"id\": \"hn_50047779\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment is primarily a question seeking information about data distribution, with a brief compliment to the previous analysis, and does not present its own argument or judgment.\"\n    },\n    {\n      \"id\": \"hn_50052496\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"hard\",\n      \"notes\": \"The comment deconstructs a specific argument by introducing a concrete conceptual tradeoff (equating AI generation speed to human development time) and uses this to explain why the opposing view is logically flawed.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791790737,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_ddcc9cf349",
+    "usage": {
+      "completion_tokens": 810,
+      "prompt_tokens": 1068,
+      "total_tokens": 1878,
+      "completion_time": 1.692506035,
+      "prompt_time": 0.075518265,
+      "queue_time": 0.064051614,
+      "total_time": 1.7680243
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qgsredeg5tvrk92h1fg8d9",
+      "seed": 701395597
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:38:57Z"
+}

@@ -1,0 +1,116 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "input_ids": [
+    "hn_50045136",
+    "hn_50052521",
+    "hn_50041875",
+    "hn_50052207",
+    "hn_50041076",
+    "hn_50041035",
+    "hn_49991040",
+    "hn_50047685",
+    "hn_50041757",
+    "hn_50050087"
+  ],
+  "prompt_sha256": "eea4321e7a16f2a6073923d38917ff3cb7911621bab0603daf3ab1c0080ef3aa",
+  "parsed": [
+    {
+      "id": "hn_50045136",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The comment identifies a specific market gap (diarization and note cleaning) and contrasts it with the crowded single-dictation space, providing a concrete mechanism for where value lies."
+    },
+    {
+      "id": "hn_50052521",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The author expresses a strong negative judgment about AI-generated content and supports it with general observations about the quality of output and the behavior of 'grifters,' but does not develop a deep causal chain or specific evidence."
+    },
+    {
+      "id": "hn_50041875",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a brief, sarcastic or ironic statement expressing an emotional response or prediction without any substantive reasoning or support."
+    },
+    {
+      "id": "hn_50052207",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The user states a change in opinion regarding voice dictation and supports it with personal experience (increased productivity and clarity), which constitutes a meaningful supporting reason."
+    },
+    {
+      "id": "hn_50041076",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is an unsupported assertion or preference for decentralized infrastructure without explaining the tradeoffs, mechanisms, or reasons why this would be superior."
+    },
+    {
+      "id": "hn_50041035",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The comment expresses a preference for keeping an older device and thanks maintainers, supported by the specific reason that it prevents the phone from going to landfill."
+    },
+    {
+      "id": "hn_49991040",
+      "label": "analysis",
+      "difficulty": "medium",
+      "notes": "The author constructs an ethical argument by drawing a parallel between Photopea's cloning of Photoshop and LLM companies scraping data, using this analogy to argue that the project has ceded the right to complain about forks."
+    },
+    {
+      "id": "hn_50047685",
+      "label": "reaction",
+      "difficulty": "easy",
+      "notes": "This is a subjective aesthetic judgment about the site design with no supporting reasoning or explanation of why it is calming."
+    },
+    {
+      "id": "hn_50041757",
+      "label": "reasoned_opinion",
+      "difficulty": "easy",
+      "notes": "The user recommends GrapheneOS over LineageOS based on specific comparative attributes (updates, security, usability) and a concrete example of update speed, but stops short of a deep technical analysis."
+    },
+    {
+      "id": "hn_50050087",
+      "label": "exclude",
+      "difficulty": "easy",
+      "notes": "This is a neutral informational statement pointing to a specific research lab and video, lacking any judgment, argument, or personal opinion."
+    }
+  ],
+  "response": {
+    "id": "chatcmpl-b108534d-08d5-47f8-af41-e73f26dd5690",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\n  \"rows\": [\n    {\n      \"id\": \"hn_50045136\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The comment identifies a specific market gap (diarization and note cleaning) and contrasts it with the crowded single-dictation space, providing a concrete mechanism for where value lies.\"\n    },\n    {\n      \"id\": \"hn_50052521\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The author expresses a strong negative judgment about AI-generated content and supports it with general observations about the quality of output and the behavior of 'grifters,' but does not develop a deep causal chain or specific evidence.\"\n    },\n    {\n      \"id\": \"hn_50041875\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a brief, sarcastic or ironic statement expressing an emotional response or prediction without any substantive reasoning or support.\"\n    },\n    {\n      \"id\": \"hn_50052207\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The user states a change in opinion regarding voice dictation and supports it with personal experience (increased productivity and clarity), which constitutes a meaningful supporting reason.\"\n    },\n    {\n      \"id\": \"hn_50041076\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is an unsupported assertion or preference for decentralized infrastructure without explaining the tradeoffs, mechanisms, or reasons why this would be superior.\"\n    },\n    {\n      \"id\": \"hn_50041035\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The comment expresses a preference for keeping an older device and thanks maintainers, supported by the specific reason that it prevents the phone from going to landfill.\"\n    },\n    {\n      \"id\": \"hn_49991040\",\n      \"label\": \"analysis\",\n      \"difficulty\": \"medium\",\n      \"notes\": \"The author constructs an ethical argument by drawing a parallel between Photopea's cloning of Photoshop and LLM companies scraping data, using this analogy to argue that the project has ceded the right to complain about forks.\"\n    },\n    {\n      \"id\": \"hn_50047685\",\n      \"label\": \"reaction\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a subjective aesthetic judgment about the site design with no supporting reasoning or explanation of why it is calming.\"\n    },\n    {\n      \"id\": \"hn_50041757\",\n      \"label\": \"reasoned_opinion\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"The user recommends GrapheneOS over LineageOS based on specific comparative attributes (updates, security, usability) and a concrete example of update speed, but stops short of a deep technical analysis.\"\n    },\n    {\n      \"id\": \"hn_50050087\",\n      \"label\": \"exclude\",\n      \"difficulty\": \"easy\",\n      \"notes\": \"This is a neutral informational statement pointing to a specific research lab and video, lacking any judgment, argument, or personal opinion.\"\n    }\n  ]\n}",
+          "role": "assistant",
+          "executed_tools": null,
+          "function_call": null,
+          "reasoning": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1791790965,
+    "model": "qwen/qwen3.8-27b",
+    "object": "chat.completion",
+    "system_fingerprint": "fp_c7e30c203c",
+    "usage": {
+      "completion_tokens": 793,
+      "prompt_tokens": 1384,
+      "total_tokens": 2177,
+      "completion_time": 1.680679765,
+      "prompt_time": 0.12460235,
+      "queue_time": 0.026771483,
+      "total_time": 1.805282115
+    },
+    "usage_breakdown": null,
+    "x_groq": {
+      "id": "req_01m4qh0pk9ebsbmwm6j2snsc6f",
+      "seed": 2047498058
+    },
+    "service_tier": "on_demand"
+  },
+  "created_at_utc": "2026-10-12T07:42:45Z"
+}

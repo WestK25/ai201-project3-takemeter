@@ -1,0 +1,203 @@
+{
+  "api": "https://hacker-news.firebaseio.com/v0/",
+  "stories": [
+    {
+      "id": 50052156,
+      "title": "Attack of the Vibe Coded Photoshop Clones",
+      "url": "https://www.shokunin.studio/blog/2026/10/9/attack-of-the-vibe-coded-photoshop-clones",
+      "time": 1791786905
+    },
+    {
+      "id": 50041619,
+      "title": "Bot traffic from Yandex",
+      "url": "https://radar.cloudflare.com/bots/as13238?dateRange=7d",
+      "time": 1791714473
+    },
+    {
+      "id": 50039291,
+      "title": "Ask HN: Do you want a router that has DD-WRT pre-installed?",
+      "url": null,
+      "time": 1791686253
+    },
+    {
+      "id": 50051573,
+      "title": "Type-safe HTML templating in Zig",
+      "url": "https://lalinsky.com/2026/10/11/type-safe-html-templating-in-zig.html",
+      "time": 1791781354
+    },
+    {
+      "id": 50040547,
+      "title": "3rd Yandex Cloud Data Center Was Hit",
+      "url": "https://status.yandex.cloud/en/incidents/2136",
+      "time": 1791704085
+    },
+    {
+      "id": 49982498,
+      "title": "Tell HN: GitHub refuses to remove cracked copies of my software after a month",
+      "url": null,
+      "time": 1791312841
+    },
+    {
+      "id": 50048642,
+      "title": "Fingerprints are the new cookies",
+      "url": "https://royfish.dev/fingerprints-are-the-new-cookies",
+      "time": 1791758019
+    },
+    {
+      "id": 50036864,
+      "title": "A city-building game in which the city would prefer you didn't",
+      "url": "https://housing.over.pizza/",
+      "time": 1791664310
+    },
+    {
+      "id": 50006366,
+      "title": "Tell HN: I've been paying for a rural Tanzanian's education for 10 years",
+      "url": null,
+      "time": 1791470387
+    },
+    {
+      "id": 50045984,
+      "title": "Total Annihilation, rebuilt for modern computers",
+      "url": "https://nanolathe.gg",
+      "time": 1791741887
+    },
+    {
+      "id": 50048312,
+      "title": "Passkeys are a trap",
+      "url": "https://nonfunctional.substack.com/p/passkeys-are-a-trap-do-not-use-them",
+      "time": 1791755988
+    },
+    {
+      "id": 49985548,
+      "title": "Ask HN: What do you run on a $5 VPS that's worth keeping online 24/7?",
+      "url": null,
+      "time": 1791328616
+    },
+    {
+      "id": 50032556,
+      "title": "Lobbying is corruption",
+      "url": "https://carette.xyz/posts/lobbying_and_corruption/",
+      "time": 1791637558
+    },
+    {
+      "id": 50042333,
+      "title": "Show HN: BetterWispr \u2013 Free, open-source dictation for Mac",
+      "url": "https://betterwispr.com/",
+      "time": 1791720088
+    },
+    {
+      "id": 50037949,
+      "title": "Build your own decision model",
+      "url": "https://nishtahir.com/build-your-own-decision-model/",
+      "time": 1791672610
+    },
+    {
+      "id": 50049411,
+      "title": "Whatever became of holography? (2011)",
+      "url": "https://www.americanscientist.org/article/whatever-became-of-holography",
+      "time": 1791762634
+    },
+    {
+      "id": 50041682,
+      "title": "Nitter: Update Oct 10th seeking funding and legal help",
+      "url": "https://nitter.net",
+      "time": 1791715075
+    },
+    {
+      "id": 50047091,
+      "title": "Cartographers of North Korea (2019)",
+      "url": "https://cartographers-nk.wonyoung.so/",
+      "time": 1791748000
+    },
+    {
+      "id": 50045946,
+      "title": "NYC's \"Click to Cancel\" rule is now in effect",
+      "url": "https://www.nyc.gov/main/click-to-cancel",
+      "time": 1791741676
+    },
+    {
+      "id": 50034001,
+      "title": "No portable way to detect string-to-float conversion errors in standard C",
+      "url": "https://sebsite.pw/w/20261009-strtod.html",
+      "time": 1791646770
+    },
+    {
+      "id": 50040276,
+      "title": "LineageOS 24",
+      "url": "https://lineageos.org/Changelog-32/",
+      "time": 1791699539
+    },
+    {
+      "id": 50037859,
+      "title": "Ask HN: What's your favorite children's books?",
+      "url": null,
+      "time": 1791671635
+    },
+    {
+      "id": 50051530,
+      "title": "Will Linux phones become a viable alternative to the Android/iOS duopoly?",
+      "url": "https://amosbbatto.wordpress.com/2026/10/05/linux-phones-alternative/",
+      "time": 1791780840
+    },
+    {
+      "id": 50047422,
+      "title": "The gap in shared understanding of LLM capability is widening",
+      "url": "https://twitter.com/karpathy/status/2109361546505966046",
+      "time": 1791750052
+    },
+    {
+      "id": 50006930,
+      "title": "Show HN: Diffle, a keyboard-centric diff viewer with LSP support",
+      "url": "https://github.com/moritzwilksch/diffle",
+      "time": 1791472999
+    },
+    {
+      "id": 50049872,
+      "title": "Doory \u2013 Open-Source Canva",
+      "url": "https://github.com/shaongitbd/doory",
+      "time": 1791766107
+    },
+    {
+      "id": 50048638,
+      "title": "Google is illegaly cutting forest to build data centers",
+      "url": "https://www.theguardian.com/technology/2026/oct/06/google-datacentres-finland-temporary-halt-environmental-impact-assessment",
+      "time": 1791758010
+    },
+    {
+      "id": 50031269,
+      "title": "`123456' password used in Danish CPR data breach",
+      "url": "https://cphpost.dk/2026-10-10/news/round-up/123456-password-used-in-massive-danish-cpr-data-breach/",
+      "time": 1791625909
+    },
+    {
+      "id": 50033407,
+      "title": "Bitwarden Dual License Model",
+      "url": "https://community.bitwarden.com/t/published-version-update-in-app-stores/102750",
+      "time": 1791642770
+    },
+    {
+      "id": 50015833,
+      "title": "Show HN: Happy Hangul Day! An RNN for Generating Korean Handwriting Strokes",
+      "url": "https://hangul.ink/blog/hangul-day",
+      "time": 1791518296
+    },
+    {
+      "id": 50038088,
+      "title": "Every US Electrical Outlet Explained [video]",
+      "url": "https://www.youtube.com/watch?v=n_1wzYQwnts",
+      "time": 1791673975
+    },
+    {
+      "id": 50043682,
+      "title": "Documents add to evidence in climate deception case against ExxonMobil",
+      "url": "https://insideclimatenews.org/news/07102026/exxonmobil-climate-deception-new-evidence/",
+      "time": 1791728919
+    }
+  ],
+  "candidate_count": 953,
+  "duplicates_removed": 0,
+  "excluded_by_cleaning": 206,
+  "seed": 42,
+  "selection": "Round-robin feed stories; shuffled top-level comments followed by replies; 25\u20132000 characters; >=5 words",
+  "collected_at_utc": "2026-10-12T07:35:26Z"
+}
