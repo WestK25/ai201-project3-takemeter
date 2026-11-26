@@ -15,5 +15,11 @@
   },
   "interface_and_final_documents": {
     "status": "pending"
+  },
+  "all_annotations": {
+    "status": "pending",
+    "pool_size": 376,
+    "released_rows": 300,
+    "documented_personal_decisions": 0
   }
 }

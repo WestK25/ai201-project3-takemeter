@@ -221,7 +221,7 @@ I implemented and locally deployed `app.py` with Gradio. It accepts a new commen
 Codex launched the real HTTP server, exercised its prediction endpoint on the four current-model demo examples, checked empty-input handling, and stopped it cleanly. [Smoke-test evidence](evidence/interface_smoke_test.json) records the results. **This is a tested local deployment; no persistent public hosted endpoint is claimed.** If the instructor interprets this stretch as requiring public hosting, that additional interpretation is not fulfilled by a local URL.
 
 ```bash
-cd "/Users/kylewest/Documents/Howard/Courses/Senior Year/AI Course/Project 3/ai201-project3-takemeter"
+# Run from the root of the TakeMeter checkout.
 source .venv/bin/activate
 python app.py
 ```
@@ -238,7 +238,7 @@ I directed the project, approved Hacker News and the taxonomy in my brief, requi
 
 I used AI in three concrete ways. First, I requested synthetic boundary stress tests and a 36-comment real pilot; the resulting rule distinguishes the author's own reasoning from quotations and excludes pure information requests. Second, I requested annotation assistance: Qwen and Codex supplied initial labels, and Codex's full-text audit changed 26 labels with retained reasons. Third, I requested actual error-pattern analysis; the retained finding is supported by the 9/15 reasoned_opinion failure count, while mechanism explanations stay explicitly tentative. The scripts and provenance distinguish these AI actions from my own later review.
 
-My personal review of representative examples, difficult cases, distribution, results, interpretations, the interface, and final documents is **pending until I actually complete it**. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records confirmed responsibilities and current review status separately from automated checks.
+My personal review is pending. I have 376 AI-assisted annotation decisions to inspect, including the 300 comments in the released dataset. I will record confirmations or corrections by comment ID and keep any revised evaluation separate from the original experiment. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records confirmed responsibilities and current review status separately from automated checks.
 
 ## Spec Reflection
 
@@ -248,7 +248,7 @@ My clearest divergence is the unavailable Scout model; I retained the account's 
 
 ## Reproduction
 
-For this existing Mac checkout, I can activate `.venv` and run `python app.py`; the selected model is already saved locally. The repository is private, so another machine needs authorized GitHub access.
+From an existing checkout with the saved model, I activate `.venv` and run `python app.py`. A fresh checkout needs GitHub access to the private repository and model release.
 
 For a fresh Python 3.12 checkout:
 
@@ -260,17 +260,12 @@ source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
 # Authenticate gh with an account that can access this private repository.
 python scripts/download_model.py
-python scripts/validate_dataset.py
-python scripts/create_splits.py
-python scripts/evaluate_model.py
-python scripts/calibration.py
-python scripts/analyze_errors.py
-python scripts/prepare_demo.py
-python scripts/smoke_test_interface.py
-pytest
-python scripts/audit_rubric.py
+python scripts/create_splits.py  # verifies the locked splits when they already exist
+python -m pytest -q
 python app.py
 ```
+
+To repeat the artifact-producing checks in a disposable checkout, I run `python scripts/validate_dataset.py`, `python scripts/smoke_test_interface.py`, and `python scripts/audit_rubric.py`. The smoke test starts and stops the web server and records four real predictions.
 
 For a fresh Groq baseline, I put `GROQ_API_KEY` in my ignored `.env`, preserve the committed response cache as evidence, and run `python scripts/probe_groq.py` followed by `python scripts/run_baseline.py`. Existing responses are reused only when model, prompt hash, and test hash match. To make new API calls for the same experiment, I first move `evidence/baseline_responses` to a separate backup outside the working tree. A different available model is a new experiment, not the recorded Scout-fallback result.
 

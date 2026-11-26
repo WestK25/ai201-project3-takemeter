@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-12T20:14:09Z",
+  "checked_at_utc": "2026-11-26T17:31:17Z",
   "criteria": [
     {
       "item": "Label Taxonomy",
@@ -12,8 +12,8 @@
       "item": "Annotated Dataset",
       "points": 4,
       "stretch": false,
-      "status": "PASS",
-      "evidence": "300 real source-linked rows; validator and provenance tests; 100/100/100 balance; 50 hard cases; three README cases"
+      "status": "PENDING",
+      "evidence": "300 real source-linked rows; validator and provenance tests; 100/100/100 balance; 50 hard cases; three README cases. Technical checks passed. Personal review of the annotation pool is pending."
     },
     {
       "item": "Fine-Tuning Pipeline",
@@ -86,8 +86,8 @@
       "evidence": "PENDING — actual independent second-person labels required; 36 real rows, blind sheet and tested kappa tool prepared"
     }
   ],
-  "required_pass_points": 22,
-  "required_pending_points": 3,
+  "required_pass_points": 18,
+  "required_pending_points": 7,
   "stretch_pass_points": 3,
   "stretch_pending_points": 1,
   "tests": {

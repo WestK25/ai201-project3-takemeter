@@ -6,6 +6,7 @@ I directed the project and approved Hacker News and the initial taxonomy in my p
 | --- | --- |
 | Community and initial taxonomy | approved in project brief |
 | Label boundaries and representative examples | pending |
+| Personal decisions on all 376 AI-assisted annotations | pending |
 | Dataset distribution and annotation audit | pending |
 | Evaluation and error interpretation | pending |
 | Interface and project documentation | pending |

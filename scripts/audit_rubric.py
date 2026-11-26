@@ -21,6 +21,10 @@ def main():
     readme=(ROOT/'README.md').read_text(); plan=(ROOT/'planning.md').read_text()
     add('Label Taxonomy',3,False,lambda: len(TAXONOMY)==3 and all(v.endswith('.') for v in TAXONOMY.values()) and all(v in plan and v in readme for v in TAXONOMY.values()) and 'Synthetic planning example 2' in readme,'README taxonomy, two examples per label, planning boundary rules')
     add('Annotated Dataset',4,False,lambda: not validate(pd.read_csv(ROOT/'data/labeled_posts.csv')) and load('evidence/annotation_audit.json')['hard_case_count']>=3 and '## Difficult Annotation Cases' in readme,'300 real source-linked rows; validator and provenance tests; 100/100/100 balance; 50 hard cases; three README cases')
+    annotation_review = load('evidence/human_review.json')['all_annotations']
+    if rows[-1]['status'] == 'PASS' and annotation_review['status'] != 'complete':
+        rows[-1]['status'] = 'PENDING'
+        rows[-1]['evidence'] += '. Technical checks passed. Personal review of the annotation pool is pending.'
     add('Fine-Tuning Pipeline',2,False,lambda: load('artifacts/training_config.json')['status']=='complete' and load('artifacts/training_config.json')['base_model']=='distilbert-base-uncased' and load('artifacts/model_selection.json')['weights_sha256']==sha256(ROOT/'models/takemeter/model.safetensors'),'Completed MPS training history; validation-only epoch selection; live saved-model inference test')
     add('Baseline Comparison',2,False,lambda: verify_splits() and load('evidence/baseline_run.json')['status']=='complete' and load('evidence/baseline_run.json')['zero_shot'] and load('artifacts/evaluation_results.json')['same_locked_test_ids'],'Actual Scout 404 evidence; gpt-oss-120b replacement; zero-shot prompt; identical 45 test IDs')
     add('Evaluation / Error Analysis',5,False,lambda: load('evidence/error_analysis.json')['n_errors']>=3 and len(load('evidence/error_analysis.json')['cases'])>=3 and '| Gold / predicted | analysis | reasoned_opinion | reaction |' in readme and exists('confusion_matrix.png','artifacts/evaluation_results.json'),'Actual accuracy, per-class precision/recall/F1, Markdown/PNG matrix, four real detailed errors, quantified pattern; quality targets honestly missed')
@@ -48,7 +52,7 @@ def main():
     lines=['# My rubric self-audit','','I used Codex to run this evidence-based self-audit. It does not award my grade.','',
            '| Item | Points | Status | Evidence |','|---|---:|---|---|']
     lines += [f"| {x['item']} | {x['points']}{' stretch' if x['stretch'] else ''} | {x['status']} | {x['evidence']} |" for x in rows]
-    lines += ['',f"Required: {result['required_pass_points']}/25 points supported; {result['required_pending_points']} pending for the actual recording. Stretch: {result['stretch_pass_points']}/4 implemented and tested; {result['stretch_pending_points']} pending for independent labels.",'',
+    lines += ['',f"Required: {result['required_pass_points']}/25 points supported; {result['required_pending_points']} pending across the annotation review and demo categories. Stretch: {result['stretch_pass_points']}/4 implemented and tested; {result['stretch_pending_points']} pending for independent labels.",'',
               f"Tests: {tests['passed']} passed, {tests['failed']} failed, {tests['skipped']} skipped. Secret scan: {security['status']}.",'',result['human_review_status'],'',result['limitation'],'']
     (ROOT/'evidence/final_audit.md').write_text('\n'.join(lines))
     print(result['status'], 'required', result['required_pass_points'], 'stretch',result['stretch_pass_points'])
