@@ -58,7 +58,7 @@ These examples are synthetic illustrations, kept outside the real dataset:
 
 ## Hardest Label Boundary
 
-The hardest boundary for me was one meaningful reason versus developed analysis. I use an explicit mechanism, connected reasoning, tradeoff, or evidence tied to a conclusion for analysis. One brief supporting reason or experience is reasoned_opinion. An unsupported judgment, joke, or emotional response is reaction. I classify the author's contribution, not reasoning they quote. Length, technical vocabulary, a link alone, and factual correctness do not determine the label. Pure information-seeking questions and fragments without a fitting discourse function were excluded.
+The hardest boundary is one meaningful reason versus developed analysis. I use an explicit mechanism, connected reasoning, tradeoff, or evidence tied to a conclusion for analysis. One brief supporting reason or experience is reasoned_opinion. An unsupported judgment, joke, or emotional response is reaction. I classify the author's contribution, not reasoning they quote. Length, technical vocabulary, a link alone, and factual correctness do not determine the label. Pure information-seeking questions and fragments without a fitting discourse function were excluded.
 
 ## Dataset
 
@@ -78,7 +78,7 @@ I used AI assistance to identify and explain these real boundary cases. My own r
 
 ## Fine-Tuning Pipeline
 
-I fine-tuned **distilbert-base-uncased** locally on an Apple Silicon Mac with **8 GB unified memory**, Python 3.12, PyTorch {config['torch_version']}, and **Apple MPS**. I used learning rate **{config['learning_rate']}**, AdamW weight decay **{config['weight_decay']}**, microbatch **{config['batch_size']}**, **{config['gradient_accumulation_steps']}** accumulation steps (effective batch **{config['effective_batch_size']}**), 10% warmup, gradient clipping at 1.0, and a 256-token limit. All model layers were trainable.
+I fine-tuned **distilbert-base-uncased** locally on an Apple Silicon Mac with **8 GB unified memory**, Python 3.12, PyTorch {config['torch_version']}, and **Apple MPS**. I used learning rate **{config['learning_rate']}**, AdamW weight decay **{config['weight_decay']}**, microbatch **{config['batch_size']}**, **{config['gradient_accumulation_steps']}** accumulation steps (effective batch **{config['effective_batch_size']}**), 10% warmup, gradient clipping at 1.0, and a 256-token limit. All model layers were trainable. Learning rate 2e-5 and weight decay 0.01 are conventional starting values for fine-tuning BERT-family models on small datasets; they were kept fixed rather than searched, because a 45-comment validation set is too small to compare many settings reliably. The 256-token limit bounds memory on this Mac while truncating only {config['truncated_train_examples']} of the 210 training comments.
 
 I chose a small microbatch with gradient checkpointing to fit this Mac. My first dynamic-padding attempt ran out of MPS memory after three epochs. I preserved it as a failed run and repeated the optimization with fixed padding and cache cleanup. The completed run stopped after **{config['epochs_completed']} epochs** with patience 3; **epoch {config['best_epoch']}** had the best validation macro-F1, **{config['best_validation_macro_f1']:.4f}**. I selected and locked that checkpoint before inspecting test predictions. I did not tune on the test set. {config['truncated_train_examples']} training examples and {f['truncated_examples']} test examples were truncated. [Training configuration](artifacts/training_config.json), [history](artifacts/training_history.json), [selection lock](artifacts/model_selection.json), and [recovery notes](evidence/recovery.md) record the actual run.
 
@@ -118,13 +118,13 @@ I used Codex to inspect all **16 real wrong predictions** and draft the followin
 
 ## Systematic Error Pattern
 
-The clearest pattern I found in the counts was the middle class: **9/15 reasoned_opinion comments were wrong**, accounting for **9/16 errors (56.25%)**. Five went to reaction and four to analysis. Both directions matter: the model can ignore a brief reason or overestimate its depth. Every wrong prediction crosses a boundary involving reasoned_opinion; there are no direct analysis/reaction confusions in this test set.
+The clearest pattern in the counts was the middle class: **9/15 reasoned_opinion comments were wrong**, accounting for **9/16 errors (56.25%)**. Five went to reaction and four to analysis. Both directions matter: the model can ignore a brief reason or overestimate its depth. Every wrong prediction crosses a boundary involving reasoned_opinion; there are no direct analysis/reaction confusions in this test set.
 
 {pairs}
 
-The [error report](evidence/error_analysis.json) also quantifies length, quotation, and difficulty groups. These exploratory patterns come from 45 examples and are not causal claims. I would next collect independently reviewed middle-class and quote-heavy examples, then use a new untouched test set for any revised model.
+The [error report](evidence/error_analysis.json) also quantifies length, quotation, and difficulty groups. These exploratory patterns come from 45 examples and are not causal claims. The next step would be to collect independently reviewed middle-class and quote-heavy examples, then use a new untouched test set for any revised model.
 
-I also found a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule. I left the locked labels and reported metrics unchanged and flagged it for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
+Codex's error review also flagged a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule. The locked labels and reported metrics were left unchanged, and the comment is flagged for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
 
 ## Confidence Calibration
 
@@ -141,6 +141,8 @@ I saved [per-example confidence/correctness](artifacts/calibration_raw.csv), [fu
 I reran these exact real comments using the current selected checkpoint. Full text, source links, reference notes, probabilities, and current-model hashes are in [demo_examples.json](data/demo_examples.json).
 
 {samples}
+
+**Why one correct prediction worked.** `hn_50009901` ("You are a decent person. Bravo.") is pure approval with no reason, example, or evidence, which is exactly the reaction definition. The model put 0.8149 on reaction, 0.1470 on reasoned_opinion and 0.0382 on analysis, its most confident call among these samples. Nothing in the text resembles the support the other two labels require, so the middle-class ambiguity behind most errors does not arise. The correct analysis example, `hn_50042531`, is a useful contrast: a traffic statistic, named companies and a source link meet the evidence rule, yet the model was only 0.5270 confident, with 0.3429 on reasoned_opinion. That narrow margin matches the systematic error pattern above. These readings compare outputs with the taxonomy; they do not measure which tokens drove each prediction.
 
 ## What the Model Learned vs What I Intended
 
@@ -197,7 +199,7 @@ python -m pytest -q
 python app.py
 ```
 
-To repeat the artifact-producing checks in a disposable checkout, I run `python scripts/validate_dataset.py`, `python scripts/smoke_test_interface.py`, and `python scripts/audit_rubric.py`. The smoke test starts and stops the web server and records four real predictions.
+To repeat the artifact-producing checks in a disposable checkout, I run `python scripts/validate_dataset.py` and `python scripts/smoke_test_interface.py`. The smoke test starts and stops the web server and records four real predictions.
 
 For a fresh Groq baseline, I put `GROQ_API_KEY` in my ignored `.env`, preserve the committed response cache as evidence, and run `python scripts/probe_groq.py` followed by `python scripts/run_baseline.py`. Existing responses are reused only when model, prompt hash, and test hash match. To make new API calls for the same experiment, I first move `evidence/baseline_responses` to a separate backup outside the working tree. A different available model is a new experiment, not the recorded Scout-fallback result.
 
@@ -227,14 +229,14 @@ I have not recorded the required video. The application, example inputs, and inf
 | `prompts/` | Annotation and exact zero-shot prompts |
 | `scripts/`, `takemeter/` | Reproducible collection, validation, training, evaluation, inference, and audits |
 | `artifacts/` | Actual predictions, metrics, calibration, selection, and release checksums |
-| `evidence/` | API responses, annotation reviews, recovery, tests, and rubric audit |
+| `evidence/` | API responses, annotation reviews, recovery notes, and test results |
 | `app.py`, `data/demo_examples.json` | Tested local interface and actual-model examples |
 | `tests/` | Data, parsing, leakage, metrics, inference, calibration, agreement, and security checks |
 | `models/` (ignored) | Saved checkpoints supplied separately as a release asset |
 
 ## Security / Secrets
 
-I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json), [test results](evidence/pytest_results.json), and [rubric audit](evidence/final_audit.md) record actual checks. I do not upload credentials or virtual environments with the model release.
+I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json) and [test results](evidence/pytest_results.json) record actual checks. I do not upload credentials or virtual environments with the model release.
 """
     (ROOT/'README.md').write_text(readme)
     review_status = load('evidence/human_review.json')

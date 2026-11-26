@@ -28,7 +28,7 @@ These examples are synthetic illustrations, kept outside the real dataset:
 
 ## Hardest Label Boundary
 
-The hardest boundary for me was one meaningful reason versus developed analysis. I use an explicit mechanism, connected reasoning, tradeoff, or evidence tied to a conclusion for analysis. One brief supporting reason or experience is reasoned_opinion. An unsupported judgment, joke, or emotional response is reaction. I classify the author's contribution, not reasoning they quote. Length, technical vocabulary, a link alone, and factual correctness do not determine the label. Pure information-seeking questions and fragments without a fitting discourse function were excluded.
+The hardest boundary is one meaningful reason versus developed analysis. I use an explicit mechanism, connected reasoning, tradeoff, or evidence tied to a conclusion for analysis. One brief supporting reason or experience is reasoned_opinion. An unsupported judgment, joke, or emotional response is reaction. I classify the author's contribution, not reasoning they quote. Length, technical vocabulary, a link alone, and factual correctness do not determine the label. Pure information-seeking questions and fragments without a fitting discourse function were excluded.
 
 ## Dataset
 
@@ -62,7 +62,7 @@ My AI-assisted annotation decision: A mechanism links detectability, entropy and
 
 ## Fine-Tuning Pipeline
 
-I fine-tuned **distilbert-base-uncased** locally on an Apple Silicon Mac with **8 GB unified memory**, Python 3.12, PyTorch 2.8.0, and **Apple MPS**. I used learning rate **2e-05**, AdamW weight decay **0.01**, microbatch **4**, **4** accumulation steps (effective batch **16**), 10% warmup, gradient clipping at 1.0, and a 256-token limit. All model layers were trainable.
+I fine-tuned **distilbert-base-uncased** locally on an Apple Silicon Mac with **8 GB unified memory**, Python 3.12, PyTorch 2.8.0, and **Apple MPS**. I used learning rate **2e-05**, AdamW weight decay **0.01**, microbatch **4**, **4** accumulation steps (effective batch **16**), 10% warmup, gradient clipping at 1.0, and a 256-token limit. All model layers were trainable. Learning rate 2e-5 and weight decay 0.01 are conventional starting values for fine-tuning BERT-family models on small datasets; they were kept fixed rather than searched, because a 45-comment validation set is too small to compare many settings reliably. The 256-token limit bounds memory on this Mac while truncating only 8 of the 210 training comments.
 
 I chose a small microbatch with gradient checkpointing to fit this Mac. My first dynamic-padding attempt ran out of MPS memory after three epochs. I preserved it as a failed run and repeated the optimization with fixed padding and cache cleanup. The completed run stopped after **9 epochs** with patience 3; **epoch 6** had the best validation macro-F1, **0.6405**. I selected and locked that checkpoint before inspecting test predictions. I did not tune on the test set. 8 training examples and 2 test examples were truncated. [Training configuration](artifacts/training_config.json), [history](artifacts/training_history.json), [selection lock](artifacts/model_selection.json), and [recovery notes](evidence/recovery.md) record the actual run.
 
@@ -122,9 +122,9 @@ Probabilities: analysis=0.2873, reasoned_opinion=0.5951, reaction=0.1177.
 
 The author challenges the 110/220-volt terminology using specific historical voltage levels and an approximate timeline. That checkable evidence is explicitly tied to the conclusion, which meets analysis even in one paragraph; the classifier does not verify whether the history is true.
 
-I think the opening expression of confusion and the short, conversational wording may have outweighed the dates and evidence. The probabilities show uncertainty rather than a decisive rejection of analysis.
+A plausible explanation is that the opening expression of confusion and the short, conversational wording may have outweighed the dates and evidence. The probabilities show uncertainty rather than a decisive rejection of analysis.
 
-I would add training examples of concise evidence-backed claims, paired with similarly short unsupported claims, and have people independently review the evidence-versus-opinion boundary.
+A next step would be to add training examples of concise evidence-backed claims, paired with similarly short unsupported claims, and have people independently review the evidence-versus-opinion boundary.
 
 ### hn_50042014
 
@@ -136,9 +136,9 @@ Probabilities: analysis=0.0436, reasoned_opinion=0.3699, reaction=0.5865.
 
 The recommendation is supported by the author’s own phone use and experience converting a family member’s phone, including a brief performance comparison. That is a meaningful personal reason without an extended mechanism, so the reference is reasoned_opinion.
 
-I think the emotive closing language and positive opening may have led the model to emphasize sentiment over the supporting experience. This is a hypothesis from the text, not an attribution measurement.
+A plausible explanation is that the emotive closing language and positive opening may have led the model to emphasize sentiment over the supporting experience. This is a hypothesis from the text, not an attribution measurement.
 
-I would add examples that keep personal experience constant while varying positive, negative, and neutral wording, then validate whether the model relies less on sentiment.
+A next step would be to add examples that keep personal experience constant while varying positive, negative, and neutral wording, then validate whether the model relies less on sentiment.
 
 ### hn_50048156
 
@@ -150,9 +150,9 @@ Probabilities: analysis=0.4228, reasoned_opinion=0.4969, reaction=0.0802.
 
 The comment explicitly links usefulness to larger token volumes, broad adoption to lower token prices, and those economics to the claimed obsolescence of current GPUs. Multiple connected causal steps meet analysis even though the prediction is speculative.
 
-I think the hedged opening and compact arrow notation may have made the model treat the causal chain as a loosely supported opinion. Confidence is low enough that this is a useful borderline example.
+A plausible explanation is that the hedged opening and compact arrow notation may have made the model treat the causal chain as a loosely supported opinion. Confidence is low enough that this is a useful borderline example.
 
-I would add compact causal-chain examples in both prose and arrow notation, with counterexamples that merely list opinions, and compare them on a new validation set.
+A next step would be to add compact causal-chain examples in both prose and arrow notation, with counterexamples that merely list opinions, and compare them on a new validation set.
 
 ### hn_50052549
 
@@ -162,15 +162,15 @@ Reference **reasoned_opinion**; predicted **analysis**; confidence **0.8636**.
 
 Probabilities: analysis=0.8636, reasoned_opinion=0.1036, reaction=0.0327.
 
-The long initial passages are quotations. The author’s own contribution judges the article’s argumentative style, explains that accusation and self-praise weaken it, and briefly acknowledges valid points. That support is meaningful but not deeply developed, so I retain reasoned_opinion under the author-contribution rule.
+The long initial passages are quotations. The author’s own contribution judges the article’s argumentative style, explains that accusation and self-praise weaken it, and briefly acknowledges valid points. That support is meaningful but not deeply developed, so the reference label stays reasoned_opinion under the author-contribution rule.
 
-I think quoted length and argumentative vocabulary may have inflated the model’s estimate of reasoning depth. The 0.86 confidence makes this a clear overconfident boundary error; I cannot prove that quotes caused it from this single prediction.
+A plausible explanation is that quoted length and argumentative vocabulary may have inflated the model’s estimate of reasoning depth. The 0.86 confidence makes this a clear overconfident boundary error; this single prediction cannot prove that quotes caused it.
 
-I would preserve quotation boundaries in preprocessing and add contrastive quote-heavy examples labeled by the author’s contribution. Any new preprocessing would need a new train/validation experiment and a fresh untouched test set.
+A next step would be to preserve quotation boundaries in preprocessing and add contrastive quote-heavy examples labeled by the author’s contribution. Any new preprocessing would need a new train/validation experiment and a fresh untouched test set.
 
 ## Systematic Error Pattern
 
-The clearest pattern I found in the counts was the middle class: **9/15 reasoned_opinion comments were wrong**, accounting for **9/16 errors (56.25%)**. Five went to reaction and four to analysis. Both directions matter: the model can ignore a brief reason or overestimate its depth. Every wrong prediction crosses a boundary involving reasoned_opinion; there are no direct analysis/reaction confusions in this test set.
+The clearest pattern in the counts was the middle class: **9/15 reasoned_opinion comments were wrong**, accounting for **9/16 errors (56.25%)**. Five went to reaction and four to analysis. Both directions matter: the model can ignore a brief reason or overestimate its depth. Every wrong prediction crosses a boundary involving reasoned_opinion; there are no direct analysis/reaction confusions in this test set.
 
 | Gold → prediction | Count | Share of all errors |
 | --- | --- | --- |
@@ -179,9 +179,9 @@ The clearest pattern I found in the counts was the middle class: **9/15 reasoned
 | reasoned_opinion → analysis | 4 | 25.00% |
 | analysis → reasoned_opinion | 3 | 18.75% |
 
-The [error report](evidence/error_analysis.json) also quantifies length, quotation, and difficulty groups. These exploratory patterns come from 45 examples and are not causal claims. I would next collect independently reviewed middle-class and quote-heavy examples, then use a new untouched test set for any revised model.
+The [error report](evidence/error_analysis.json) also quantifies length, quotation, and difficulty groups. These exploratory patterns come from 45 examples and are not causal claims. The next step would be to collect independently reviewed middle-class and quote-heavy examples, then use a new untouched test set for any revised model.
 
-I also found a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule. I left the locked labels and reported metrics unchanged and flagged it for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
+Codex's error review also flagged a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule. The locked labels and reported metrics were left unchanged, and the comment is flagged for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
 
 ## Confidence Calibration
 
@@ -209,6 +209,8 @@ I reran these exact real comments using the current selected checkpoint. Full te
 | hn_50046210 | reasoned_opinion | reasoned_opinion | 0.4904 | True |
 | hn_50009901 | reaction | reaction | 0.8149 | True |
 | hn_50052200 | analysis | reasoned_opinion | 0.5951 | False |
+
+**Why one correct prediction worked.** `hn_50009901` ("You are a decent person. Bravo.") is pure approval with no reason, example, or evidence, which is exactly the reaction definition. The model put 0.8149 on reaction, 0.1470 on reasoned_opinion and 0.0382 on analysis, its most confident call among these samples. Nothing in the text resembles the support the other two labels require, so the middle-class ambiguity behind most errors does not arise. The correct analysis example, `hn_50042531`, is a useful contrast: a traffic statistic, named companies and a source link meet the evidence rule, yet the model was only 0.5270 confident, with 0.3429 on reasoned_opinion. That narrow margin matches the systematic error pattern above. These readings compare outputs with the taxonomy; they do not measure which tokens drove each prediction.
 
 ## What the Model Learned vs What I Intended
 
@@ -265,7 +267,7 @@ python -m pytest -q
 python app.py
 ```
 
-To repeat the artifact-producing checks in a disposable checkout, I run `python scripts/validate_dataset.py`, `python scripts/smoke_test_interface.py`, and `python scripts/audit_rubric.py`. The smoke test starts and stops the web server and records four real predictions.
+To repeat the artifact-producing checks in a disposable checkout, I run `python scripts/validate_dataset.py` and `python scripts/smoke_test_interface.py`. The smoke test starts and stops the web server and records four real predictions.
 
 For a fresh Groq baseline, I put `GROQ_API_KEY` in my ignored `.env`, preserve the committed response cache as evidence, and run `python scripts/probe_groq.py` followed by `python scripts/run_baseline.py`. Existing responses are reused only when model, prompt hash, and test hash match. To make new API calls for the same experiment, I first move `evidence/baseline_responses` to a separate backup outside the working tree. A different available model is a new experiment, not the recorded Scout-fallback result.
 
@@ -295,11 +297,11 @@ I have not recorded the required video. The application, example inputs, and inf
 | `prompts/` | Annotation and exact zero-shot prompts |
 | `scripts/`, `takemeter/` | Reproducible collection, validation, training, evaluation, inference, and audits |
 | `artifacts/` | Actual predictions, metrics, calibration, selection, and release checksums |
-| `evidence/` | API responses, annotation reviews, recovery, tests, and rubric audit |
+| `evidence/` | API responses, annotation reviews, recovery notes, and test results |
 | `app.py`, `data/demo_examples.json` | Tested local interface and actual-model examples |
 | `tests/` | Data, parsing, leakage, metrics, inference, calibration, agreement, and security checks |
 | `models/` (ignored) | Saved checkpoints supplied separately as a release asset |
 
 ## Security / Secrets
 
-I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json), [test results](evidence/pytest_results.json), and [rubric audit](evidence/final_audit.md) record actual checks. I do not upload credentials or virtual environments with the model release.
+I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json) and [test results](evidence/pytest_results.json) record actual checks. I do not upload credentials or virtual environments with the model release.

@@ -1,3 +1,4 @@
+import re
 import json
 from pathlib import Path
 import numpy as np
@@ -97,5 +98,6 @@ def test_readme_has_current_metrics_and_no_false_demo_claim():
         score = load(f'artifacts/{name}_metrics.json')
         assert f"{score['accuracy']:.2%}" in readme
         assert f"{score['macro_f1']:.4f}" in readme
-    assert 'Demo Video: [ADD LINK AFTER RECORDING]' in readme
+    # Either the honest pending placeholder or a real recording link, never an invented claim.
+    assert re.search(r'Demo Video: (\[ADD LINK AFTER RECORDING\]|https://\S+)', readme)
     assert '| Gold / predicted | analysis | reasoned_opinion | reaction |' in readme

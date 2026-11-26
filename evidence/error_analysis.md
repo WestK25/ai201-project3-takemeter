@@ -30,9 +30,9 @@ Probabilities: analysis=0.2873, reasoned_opinion=0.5951, reaction=0.1177
 
 Why the reference follows the taxonomy: The author challenges the 110/220-volt terminology using specific historical voltage levels and an approximate timeline. That checkable evidence is explicitly tied to the conclusion, which meets analysis even in one paragraph; the classifier does not verify whether the history is true.
 
-My AI-assisted interpretation: I think the opening expression of confusion and the short, conversational wording may have outweighed the dates and evidence. The probabilities show uncertainty rather than a decisive rejection of analysis.
+AI-drafted interpretation: A plausible explanation is that the opening expression of confusion and the short, conversational wording may have outweighed the dates and evidence. The probabilities show uncertainty rather than a decisive rejection of analysis.
 
-A future improvement: I would add training examples of concise evidence-backed claims, paired with similarly short unsupported claims, and have people independently review the evidence-versus-opinion boundary.
+A future improvement: A next step would be to add training examples of concise evidence-backed claims, paired with similarly short unsupported claims, and have people independently review the evidence-versus-opinion boundary.
 
 ## hn_50042014
 
@@ -44,9 +44,9 @@ Probabilities: analysis=0.0436, reasoned_opinion=0.3699, reaction=0.5865
 
 Why the reference follows the taxonomy: The recommendation is supported by the author’s own phone use and experience converting a family member’s phone, including a brief performance comparison. That is a meaningful personal reason without an extended mechanism, so the reference is reasoned_opinion.
 
-My AI-assisted interpretation: I think the emotive closing language and positive opening may have led the model to emphasize sentiment over the supporting experience. This is a hypothesis from the text, not an attribution measurement.
+AI-drafted interpretation: A plausible explanation is that the emotive closing language and positive opening may have led the model to emphasize sentiment over the supporting experience. This is a hypothesis from the text, not an attribution measurement.
 
-A future improvement: I would add examples that keep personal experience constant while varying positive, negative, and neutral wording, then validate whether the model relies less on sentiment.
+A future improvement: A next step would be to add examples that keep personal experience constant while varying positive, negative, and neutral wording, then validate whether the model relies less on sentiment.
 
 ## hn_50048156
 
@@ -58,9 +58,9 @@ Probabilities: analysis=0.4228, reasoned_opinion=0.4969, reaction=0.0802
 
 Why the reference follows the taxonomy: The comment explicitly links usefulness to larger token volumes, broad adoption to lower token prices, and those economics to the claimed obsolescence of current GPUs. Multiple connected causal steps meet analysis even though the prediction is speculative.
 
-My AI-assisted interpretation: I think the hedged opening and compact arrow notation may have made the model treat the causal chain as a loosely supported opinion. Confidence is low enough that this is a useful borderline example.
+AI-drafted interpretation: A plausible explanation is that the hedged opening and compact arrow notation may have made the model treat the causal chain as a loosely supported opinion. Confidence is low enough that this is a useful borderline example.
 
-A future improvement: I would add compact causal-chain examples in both prose and arrow notation, with counterexamples that merely list opinions, and compare them on a new validation set.
+A future improvement: A next step would be to add compact causal-chain examples in both prose and arrow notation, with counterexamples that merely list opinions, and compare them on a new validation set.
 
 ## hn_50052549
 
@@ -70,10 +70,10 @@ Reference: **reasoned_opinion**; prediction: **analysis**; confidence: **0.8636*
 
 Probabilities: analysis=0.8636, reasoned_opinion=0.1036, reaction=0.0327
 
-Why the reference follows the taxonomy: The long initial passages are quotations. The author’s own contribution judges the article’s argumentative style, explains that accusation and self-praise weaken it, and briefly acknowledges valid points. That support is meaningful but not deeply developed, so I retain reasoned_opinion under the author-contribution rule.
+Why the reference follows the taxonomy: The long initial passages are quotations. The author’s own contribution judges the article’s argumentative style, explains that accusation and self-praise weaken it, and briefly acknowledges valid points. That support is meaningful but not deeply developed, so the reference label stays reasoned_opinion under the author-contribution rule.
 
-My AI-assisted interpretation: I think quoted length and argumentative vocabulary may have inflated the model’s estimate of reasoning depth. The 0.86 confidence makes this a clear overconfident boundary error; I cannot prove that quotes caused it from this single prediction.
+AI-drafted interpretation: A plausible explanation is that quoted length and argumentative vocabulary may have inflated the model’s estimate of reasoning depth. The 0.86 confidence makes this a clear overconfident boundary error; this single prediction cannot prove that quotes caused it.
 
-A future improvement: I would preserve quotation boundaries in preprocessing and add contrastive quote-heavy examples labeled by the author’s contribution. Any new preprocessing would need a new train/validation experiment and a fresh untouched test set.
+A future improvement: A next step would be to preserve quotation boundaries in preprocessing and add contrastive quote-heavy examples labeled by the author’s contribution. Any new preprocessing would need a new train/validation experiment and a fresh untouched test set.
 
 Post-hoc descriptive patterns from 45 comments. Mechanism explanations are hypotheses; no statistical or causal claim.

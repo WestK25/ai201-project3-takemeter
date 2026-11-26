@@ -50,7 +50,7 @@ def main():
         text += ['', f"## {c['id']}", '', c['text'], '', f"Reference: **{c['gold_label']}**; prediction: **{c['predicted_label']}**; confidence: **{c['confidence']:.4f}**.", '',
                  'Probabilities: '+', '.join(f"{k}={v:.4f}" for k,v in c['probabilities'].items()), '',
                  'Why the reference follows the taxonomy: '+c['gold_reason'], '',
-                 'My AI-assisted interpretation: '+c['failure_hypothesis'], '',
+                 'AI-drafted interpretation: '+c['failure_hypothesis'], '',
                  'A future improvement: '+c['improvement']]
     text += ['', report['limitation'], '']
     (ROOT/'evidence/error_analysis.md').write_text('\n'.join(text))
