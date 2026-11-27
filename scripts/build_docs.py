@@ -21,6 +21,11 @@ def main():
     demo=load('data/demo_examples.json'); splits=load('artifacts/split_manifest.json')
     qa=load('evidence/annotation_quality_audit.json'); xc=qa['blind_crosscheck']; ad=qa['adjudication']; dc=qa['deterministic_checks']
     words=dc['median_words_by_label']; clear_ref=[e for e in ad['clear_errors'] if e['verdict']!='reference_supported']
+    ts=qa['test_sensitivity']; preds=pd.read_csv(ROOT/'artifacts/finetuned_predictions.csv').set_index('id')
+    def probs(i): return {k: preds.loc[i, 'prob_'+k] for k in LABELS}
+    p_bravo, p_traffic, p_holo = probs('hn_50009901'), probs('hn_50042531'), probs('hn_50051458')
+    blind_ro_on_missed = ts['blind_labels_on_baseline_missed_analysis'].get('reasoned_opinion', 0)
+    sided_with_model = ts['finetuned_errors_where_blind_matches_prediction']
     data=pd.read_csv(ROOT/'data/labeled_posts.csv').set_index('id')
     taxonomy='\n\n'.join(f'**`{name}`:** {definition}' for name,definition in TAXONOMY.items())
     examples=table(['Label', 'Synthetic planning example 1', 'Synthetic planning example 2'],[
@@ -50,7 +55,7 @@ TakeMeter classifies how well a Hacker News comment supports its point. There ar
 
 **Results.** Fine-tuned DistilBERT reached **{percent(f['accuracy'])}** accuracy and **{f['macro_f1']:.4f}** macro-F1. The baseline reached {percent(b['accuracy'])} accuracy but only {b['macro_f1']:.4f} macro-F1, because it rarely predicted analysis. The result is mixed, and I report it that way.
 
-**Annotation audit.** A second-pass audit then showed why the middle of the scale is hard. A blind re-label agreed with the reference labels on only {xc['per_reference_label_agreement']['analysis']} of 100 analysis comments. Part of the analysis class therefore reflects a more generous threshold than my written definition.
+**Annotation audit.** A second-pass audit then showed why the middle of the scale is hard. A blind re-label agreed with the reference labels on only {xc['per_reference_label_agreement']['analysis']} of 100 analysis comments. That suggests part of the analysis class reflects a more generous threshold than my written definition.
 
 **How the work was split.** I directed the project from problem definition to evaluation. I chose the community and approved the taxonomy and its decision rules. I required real source data, a test set locked before training and used once, a baseline scored on the same comments, and evidence for every reported number. AI coding agents did the implementation and audits under that direction, and [AI Usage](#ai-usage) separates their work from mine.
 
@@ -86,7 +91,7 @@ I wanted to know whether the labels apply my written rules consistently, so I ha
 1. **Blind re-label.** Claude re-labelled all 300 comments using only the comment text and the annotation rules. It never saw the reference labels.
 2. **Adjudication.** It then adjudicated {ad['rows']} of the disagreements against the written definitions.
 
-Both passes are AI, so this measures consistency with the rules, not human agreement. The [audit report](evidence/annotation_quality_audit.md) has the full method and every adjudicated row.
+Both passes are AI, so this measures consistency with the rules, not human agreement. The [audit report](evidence/annotation_quality_audit.md) has the full method, and [adjudication.json](evidence/annotation_crosscheck/adjudication.json) lists every adjudicated row.
 
 - **Overall agreement.** {xc['agreements']}/{xc['rows']} ({percent(xc['percent_agreement'])}), Cohen's κ {xc['cohens_kappa']:.4f}.
 - **Reaction is stable; analysis is not.** The blind pass agreed on {xc['per_reference_label_agreement']['reaction']}/100 reaction comments but only {xc['per_reference_label_agreement']['analysis']}/100 analysis comments. It moved {xc['confusion_reference_rows_blind_columns']['analysis']['reasoned_opinion']} analysis comments to reasoned_opinion. Only {xc['analysis_reaction_two_step_disagreements']} disagreements jump directly between analysis and reaction.
@@ -130,8 +135,8 @@ My [exact prompt](prompts/baseline_prompt.txt) contains only the taxonomy and st
 Fine-tuning changed accuracy by **{score['delta_finetuned_minus_baseline']['accuracy']*100:+.2f} percentage points** and macro-F1 by **{score['delta_finetuned_minus_baseline']['macro_f1']:+.4f}**. DistilBERT got **29/45** correct; the baseline got **30/45**. I improved balance across class F1 scores while losing one correct prediction overall. The baseline rarely selected analysis: its analysis recall was 2/15, versus 12/15 for DistilBERT. These small-sample differences do not establish statistical superiority.
 
 **The annotation audit changes how I read that gap.**
-- The baseline missed 13 of the test comments labelled analysis, and the blind re-label also called 9 of those 13 reasoned_opinion. Part of the baseline's low analysis recall therefore reflects the reference set's generous analysis threshold, not only model failure.
-- Measured against the blind labels instead of the reference labels, the baseline agrees on 29/45 test comments and DistilBERT on 24/45. The fine-tuned model's macro-F1 gain partly comes from learning the reference set's boundary.
+- The baseline missed {ts['baseline_missed_reference_analysis']} of the test comments labelled analysis, and the blind re-label also called {blind_ro_on_missed} of those {ts['baseline_missed_reference_analysis']} reasoned_opinion. Part of the baseline's low analysis recall therefore reflects the reference set's generous analysis threshold, not only model failure.
+- Measured against the blind labels instead of the reference labels, the baseline agrees on {ts['baseline_agrees_with_blind']}/{ts['test_rows']} test comments and DistilBERT on {ts['finetuned_agrees_with_blind']}/{ts['test_rows']}. The fine-tuned model's macro-F1 gain partly comes from learning the reference set's boundary.
 
 This is a sensitivity check only. The reported metrics use the locked reference labels.
 
@@ -153,7 +158,7 @@ Rows are reference labels and columns are predictions. Counts sum to 45.
 
 I used Codex to inspect all **16 real wrong predictions** and draft the interpretations below. They are hypotheses about failure, not measurements of the model's internal causes. [All errors](artifacts/errors.csv) and the [detailed report](evidence/error_analysis.md) preserve the complete evidence.
 
-The blind re-label sided with the model's prediction on 5 of the 16 errors, including `hn_50052200` below. Some of these "errors" are therefore disagreements with the reference label rather than clear model mistakes. `hn_50052549` and `hn_50042014` are errors under both annotation passes.
+The blind re-label chose the model's label on {len(sided_with_model)} of the {ts['finetuned_errors']} errors, including `hn_50052200` below. Some of these "errors" may be disagreements with the reference label rather than clear model mistakes, although one of them, `hn_50006780`, was adjudicated and the reference label held. `hn_50052549` and `hn_50042014` are errors under both annotation passes.
 
 {cases}
 
@@ -183,11 +188,11 @@ I reran these exact real comments using the current selected checkpoint. Full te
 
 {samples}
 
-**Why one correct prediction worked.** `hn_50009901` ("You are a decent person. Bravo.") is pure approval with no reason, example, or evidence, which is exactly the reaction definition. The model put 0.8149 on reaction, 0.1470 on reasoned_opinion and 0.0382 on analysis, its most confident call among these samples. Nothing in the text resembles the support the other two labels require, so the middle-class ambiguity behind most errors does not arise. Both annotation passes agree on reaction.
+**Why one correct prediction worked.** `hn_50009901` ("You are a decent person. Bravo.") is pure approval with no reason, example, or evidence, which is exactly the reaction definition. The model put {p_bravo['reaction']:.4f} on reaction, {p_bravo['reasoned_opinion']:.4f} on reasoned_opinion and {p_bravo['analysis']:.4f} on analysis, its most confident call among these samples. Nothing in the text resembles the support the other two labels require, so the middle-class ambiguity behind most errors does not arise. Both annotation passes agree on reaction.
 
-`hn_50042531` matches its reference label, but it is a weak example of analysis. The model was only 0.5270 confident, with 0.3429 on reasoned_opinion. The annotation audit judged its reference label a clear error: one traffic statistic and a link, with no stated conclusion, fit exclude better than analysis.
+`hn_50042531` matches its reference label, but it is a weak example of analysis. The model was only {p_traffic['analysis']:.4f} confident, with {p_traffic['reasoned_opinion']:.4f} on reasoned_opinion. The annotation audit judged its reference label a clear error: one traffic statistic and a link, with no stated conclusion, fit exclude better than analysis.
 
-A stronger correct analysis prediction is the test comment `hn_50051458` (analysis 0.8815, reasoned_opinion 0.0872, reaction 0.0313). It explains that a hologram records phase as well as intensity, then derives the "3D picture" property as a consequence of re-emitting the same light. That is a mechanism tied to a conclusion, and the reference label, the blind re-label and the model all agree.
+A stronger correct analysis prediction is the test comment `hn_50051458` (analysis {p_holo['analysis']:.4f}, reasoned_opinion {p_holo['reasoned_opinion']:.4f}, reaction {p_holo['reaction']:.4f}). It explains that a hologram records phase as well as intensity, then derives the "3D picture" property as a consequence of re-emitting the same light. That is a mechanism tied to a conclusion, and the reference label, the blind re-label and the model all agree.
 
 These readings compare outputs with the taxonomy; they do not measure which tokens drove each prediction.
 
@@ -248,9 +253,9 @@ I also asked Codex to recover the build after a storage failure interrupted it. 
 **Claude (Anthropic)** audited the finished project:
 - re-derived every reported metric, both confusion matrices and the ECE from the raw prediction files;
 - confirmed that both systems scored the same 45 test IDs in the same order;
-- reran the saved checkpoint on the demo comments (for example, `hn_50009901` → reaction, 0.8149);
+- reran the saved checkpoint on the demo comments (for example, `hn_50009901` → reaction, {p_bravo['reaction']:.4f});
 - ran the blind annotation cross-check and adjudication described under Dataset;
-- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit showed that `hn_50042531` was a weak example of analysis.
+- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit found that `hn_50042531` was a weak example of analysis.
 
 All 300 released labels are AI-assisted. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records which reviews are mine and which are automated. Human adjudication of the analysis boundary is the next step for this dataset.
 
@@ -260,13 +265,13 @@ The spec helped me separate planning, data, training, and evidence: I committed 
 
 My clearest divergence is the unavailable Scout model; I retained the account's real error and used Groq's documented replacement. I also adjusted microbatching and padding after memory failures, while keeping validation-only selection.
 
-My results missed the initial quality targets, and the annotation audit showed that my analysis definition was applied more generously than written. I would rather document those limitations than present a stronger classifier than the evidence supports.
+My results missed the initial quality targets, and the annotation audit suggests that my analysis definition was applied more generously than written. I would rather document those limitations than present a stronger classifier than the evidence supports.
 
 If I repeated the project, I would change two things before the full annotation pass:
 - put two or three contrastive examples per boundary directly into the annotation prompt;
 - have a person label a calibration batch first.
 
-The audit shows that the written definition alone did not pin down what "developed" support means.
+The audit suggests that the written definition alone did not pin down what "developed" support means.
 
 ## Reproduction
 
@@ -353,7 +358,7 @@ The statuses above come from [the review record](evidence/human_review.json). La
 
 I used Codex for implementation, annotation assistance, evaluation and automated interface tests. I used Claude for the second-pass annotation audit (a blind re-label of all 300 comments and adjudication of 67 disagreements) and for re-deriving the reported metrics from raw predictions. Those activities are disclosed in [README.md](README.md) and in the [annotation quality audit](evidence/annotation_quality_audit.md). They are automated checks, recorded separately from the personal reviews in the table above.
 
-The audit's flagged rows, including `hn_50041348` and `hn_50042531`, are recommendations for human adjudication. The locked labels and reported metrics are unchanged.
+The audit's clear-error rows (such as `hn_50042531`) and Codex's earlier flag on `hn_50041348` are recommendations for human adjudication. The locked labels and reported metrics are unchanged.
 """
     (ROOT/'HUMAN_REVIEW.md').write_text(review)
     print('Rendered README and human-involvement status from project artifacts.')

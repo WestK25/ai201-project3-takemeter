@@ -10,7 +10,7 @@ TakeMeter classifies how well a Hacker News comment supports its point. There ar
 
 **Results.** Fine-tuned DistilBERT reached **64.44%** accuracy and **0.6375** macro-F1. The baseline reached 66.67% accuracy but only 0.5894 macro-F1, because it rarely predicted analysis. The result is mixed, and I report it that way.
 
-**Annotation audit.** A second-pass audit then showed why the middle of the scale is hard. A blind re-label agreed with the reference labels on only 28 of 100 analysis comments. Part of the analysis class therefore reflects a more generous threshold than my written definition.
+**Annotation audit.** A second-pass audit then showed why the middle of the scale is hard. A blind re-label agreed with the reference labels on only 28 of 100 analysis comments. That suggests part of the analysis class reflects a more generous threshold than my written definition.
 
 **How the work was split.** I directed the project from problem definition to evaluation. I chose the community and approved the taxonomy and its decision rules. I required real source data, a test set locked before training and used once, a baseline scored on the same comments, and evidence for every reported number. AI coding agents did the implementation and audits under that direction, and [AI Usage](#ai-usage) separates their work from mine.
 
@@ -54,7 +54,7 @@ I wanted to know whether the labels apply my written rules consistently, so I ha
 1. **Blind re-label.** Claude re-labelled all 300 comments using only the comment text and the annotation rules. It never saw the reference labels.
 2. **Adjudication.** It then adjudicated 67 of the disagreements against the written definitions.
 
-Both passes are AI, so this measures consistency with the rules, not human agreement. The [audit report](evidence/annotation_quality_audit.md) has the full method and every adjudicated row.
+Both passes are AI, so this measures consistency with the rules, not human agreement. The [audit report](evidence/annotation_quality_audit.md) has the full method, and [adjudication.json](evidence/annotation_crosscheck/adjudication.json) lists every adjudicated row.
 
 - **Overall agreement.** 183/300 (61.00%), Cohen's κ 0.4375.
 - **Reaction is stable; analysis is not.** The blind pass agreed on 88/100 reaction comments but only 28/100 analysis comments. It moved 63 analysis comments to reasoned_opinion. Only 5 disagreements jump directly between analysis and reaction.
@@ -149,7 +149,7 @@ Rows are reference labels and columns are predictions. Counts sum to 45.
 
 I used Codex to inspect all **16 real wrong predictions** and draft the interpretations below. They are hypotheses about failure, not measurements of the model's internal causes. [All errors](artifacts/errors.csv) and the [detailed report](evidence/error_analysis.md) preserve the complete evidence.
 
-The blind re-label sided with the model's prediction on 5 of the 16 errors, including `hn_50052200` below. Some of these "errors" are therefore disagreements with the reference label rather than clear model mistakes. `hn_50052549` and `hn_50042014` are errors under both annotation passes.
+The blind re-label chose the model's label on 5 of the 16 errors, including `hn_50052200` below. Some of these "errors" may be disagreements with the reference label rather than clear model mistakes, although one of them, `hn_50006780`, was adjudicated and the reference label held. `hn_50052549` and `hn_50042014` are errors under both annotation passes.
 
 ### hn_50052200
 
@@ -316,7 +316,7 @@ I also asked Codex to recover the build after a storage failure interrupted it. 
 - confirmed that both systems scored the same 45 test IDs in the same order;
 - reran the saved checkpoint on the demo comments (for example, `hn_50009901` → reaction, 0.8149);
 - ran the blind annotation cross-check and adjudication described under Dataset;
-- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit showed that `hn_50042531` was a weak example of analysis.
+- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit found that `hn_50042531` was a weak example of analysis.
 
 All 300 released labels are AI-assisted. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records which reviews are mine and which are automated. Human adjudication of the analysis boundary is the next step for this dataset.
 
@@ -326,13 +326,13 @@ The spec helped me separate planning, data, training, and evidence: I committed 
 
 My clearest divergence is the unavailable Scout model; I retained the account's real error and used Groq's documented replacement. I also adjusted microbatching and padding after memory failures, while keeping validation-only selection.
 
-My results missed the initial quality targets, and the annotation audit showed that my analysis definition was applied more generously than written. I would rather document those limitations than present a stronger classifier than the evidence supports.
+My results missed the initial quality targets, and the annotation audit suggests that my analysis definition was applied more generously than written. I would rather document those limitations than present a stronger classifier than the evidence supports.
 
 If I repeated the project, I would change two things before the full annotation pass:
 - put two or three contrastive examples per boundary directly into the annotation prompt;
 - have a person label a calibration batch first.
 
-The audit shows that the written definition alone did not pin down what "developed" support means.
+The audit suggests that the written definition alone did not pin down what "developed" support means.
 
 ## Reproduction
 
