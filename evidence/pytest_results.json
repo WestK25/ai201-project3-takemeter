@@ -1,10 +1,10 @@
 {
   "status": "PASS",
-  "passed": 52,
+  "passed": 56,
   "failed": 0,
   "errors": 0,
   "skipped": 0,
-  "total": 52,
+  "total": 56,
   "command": "python -m pytest -q --junitxml=evidence/pytest.xml",
-  "junit_sha256": "24fb3a3ac18facaea0e961bd6d140a5580094cb0a1af7a0368086ffe4e777c54"
+  "junit_sha256": "fe8f6cb46058c555ad63de3d2c76f9dbf2c0e779acbaa524162ec883aac8c247"
 }
