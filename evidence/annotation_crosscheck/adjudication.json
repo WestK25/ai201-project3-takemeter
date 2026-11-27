@@ -1,0 +1,877 @@
+{
+ "description": "AI adjudication (Claude) of 67 reference/blind disagreements against the written annotation rules. Selection: every high-confidence disagreement, every analysis<->reaction disagreement, every blind exclude flag, every quote-heavy disagreement, plus seeded samples of 15 analysis->reasoned_opinion and 8 reasoned_opinion->reaction disagreements. Verdicts are recommendations for human review; no label was changed.",
+ "created": "2026-11-27",
+ "rows": [
+  {
+   "id": "hn_49989929",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "After the snark (\"the entitlement is strong\"), the author gives two brief one-step reasons (\"you need to provide even more value than a paid product\"; \"MORE of the masses have access... thieves multiply\"), not a developed chain."
+  },
+  {
+   "id": "hn_49990080",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The implied criticism rests on one personal experience (\"It took Github 25 days to take it down\") with a concession (\"experiencing high volumes\"), and the rules treat a personal experience as reasoned_opinion even when it includes times."
+  },
+  {
+   "id": "hn_49991040",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "reference_supported",
+   "best_label": "analysis",
+   "severity": "boundary",
+   "rationale": "The author develops a connected ethical argument: Photopea's premise (\"we made a near perfect clone of Photoshop so you don't have to pay for it\") means it has \"ethically ceded the right to complain\", grounded in a \"duty of reciprocity\", an LLM-scraping parallel and a concession about copyright law."
+  },
+  {
+   "id": "hn_50006780",
+   "split": "test",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "reference_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "\"I would be way more willing to meet someone and sponsor _them_ than I would be to just give anonymous dollars\" gives a personal behavioral reason for loving the approach, set against anonymous giving, rather than just repeating the approval."
+  },
+  {
+   "id": "hn_50007621",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The advice to \"Highlight the fact that it's a 501(c)(3)\" is backed by parallel brief benefits (corporate donations, government grants, PayPal's nonprofit structure, hedged with \"IIRC\"), not a connected chain."
+  },
+  {
+   "id": "hn_50007841",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Beyond the questions, the author offers praise (\"This is amazing\") and a reasoned worry that where \"money is tight\" families \"just use the money for other things\", so it is not purely information-seeking, though asking about oversight and the 501c3 process remains its main function."
+  },
+  {
+   "id": "hn_50009182",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The donation pitch lists separate supporting points (\"very transparent\", \"verified Dutch non-profit\", the kids who started in the program are now the teachers) without connecting them into a developed argument."
+  },
+  {
+   "id": "hn_50017205",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"MediaMTX so I can stream to it in whatever quality I want\" is a verbless answer fragment naming a tool with a purpose clause; the purpose could count as a reason for a choice, but no judgment is argued and the meaning depends on the unseen parent question."
+  },
+  {
+   "id": "hn_50019568",
+   "split": "validation",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"My home servers do all the heavy lifting and then go through the VPS as a sacrificial server\" only describes the author's setup, and A's \"implied judgment\" requires guessing parent context the rules say not to supply."
+  },
+  {
+   "id": "hn_50032272",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"if you change to many settings, it will break. So don't change anything. So it doesn't break.\" is circular sarcastic advice whose reason just restates the conclusion, so its main function is snark."
+  },
+  {
+   "id": "hn_50032340",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "both_defensible",
+   "best_label": "analysis",
+   "severity": "boundary",
+   "rationale": "The author builds a loose causal account (institutional trust means \"the System has never felt the need to ask: Does it work as intended?\") and ties it explicitly to the conclusion (\"since the problem is trust in the system\"), but the chain is muddled enough that it could be read as one reason."
+  },
+  {
+   "id": "hn_50033531",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "The \"greatest national blunders\" verdict is backed only by a prediction about \"future textbooks\" and the slogan \"Lobbying is indeed corruption with a suit on\", which the rules treat as prediction and unsupported analogy rather than a meaningful reason."
+  },
+  {
+   "id": "hn_50033663",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The decision to stay is supported by several brief, parallel personal reasons (\"no Google services/telemetry\", a family member who \"can't imagine not using it\", disliking \"the UI of Proton Pass\"), not a developed chain or worked-through tradeoff."
+  },
+  {
+   "id": "hn_50033811",
+   "split": "train",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The judgment \"very badly explained\" is backed only by the thin observation \"They don't list any\" motivation or say \"what actually changes\", a concrete but minimal reason."
+  },
+  {
+   "id": "hn_50033953",
+   "split": "validation",
+   "selected_because": [
+    "two_step"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reaction",
+   "verdict": "neither",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The named examples (Nord Stream 2, the former chancellor's Russian oil post, \"Caviar diplomacy\") are offered as support for \"At least lobby is transparent\", which goes beyond bare snark, but as rhetorical jabs they are never developed into an argument, so analysis over-credits."
+  },
+  {
+   "id": "hn_50034098",
+   "split": "train",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The position \"Lobbying itself is not\" is backed by a distinction (\"When people exploit that for personal benefit, then it becomes\") and a general principle about extremes, which is thin but more than bare assertion, though the closing line is a platitude."
+  },
+  {
+   "id": "hn_50035035",
+   "split": "validation",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Each stance gets one brief reason or experience (\"I get the need to protect from low effort/value add reselling\", having to unlock the desktop app separately \"became kinda annoying\"), with no developed chain tying them to one conclusion."
+  },
+  {
+   "id": "hn_50036770",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "The author frames this as a gut feeling (\"my hackles always hackle\") about changes that \"seem kind of harmless\", and \"I'm not a lawyer\" and \"I am a paying customer\" explain the anxiety rather than support a judgment."
+  },
+  {
+   "id": "hn_50037878",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"I have always liked\" states plain preferences with no reasons, and the rules say a plain preference can still be reaction, so this is not a neutral inventory with no judgment."
+  },
+  {
+   "id": "hn_50038013",
+   "split": "train",
+   "selected_because": [
+    "two_step"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "clear_error",
+   "rationale": "The resistance scenarios are imagined jokes (\"I can never help but wonder what it would be like... when the people of the territory act like Americans\"), and \"I don't think it would actually make the game more fun\" is unsupported, so no claim is developed for analysis."
+  },
+  {
+   "id": "hn_50038198",
+   "split": "test",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The revised view that Europe \"had kept pace\" rests entirely on the author's travel anecdotes (photographing \"the circuit breaker box\", getting \"zapped a few times\"), and the rules treat personal experience as reasoned_opinion and length as no guarantee of analysis."
+  },
+  {
+   "id": "hn_50038288",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The list carries judgments (\"by far the best\", \"Authors that were always good\") and gives a stated reason for the bookstore recommendation (\"affiliated with the Internet Archive and they don't show up in shopping searches\"), so it is not a neutral inventory."
+  },
+  {
+   "id": "hn_50039124",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"As a kid, loved:\" frames the list as personal preferences given without reasons, which the rules treat as reaction rather than a judgment-free inventory."
+  },
+  {
+   "id": "hn_50040310",
+   "split": "train",
+   "selected_because": [
+    "two_step"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reaction",
+   "verdict": "reference_supported",
+   "best_label": "analysis",
+   "severity": "clear_error",
+   "rationale": "The author contrasts failing \"다\" with working \"다.\" to locate the bug and then rules out data scarcity (\"There should be plenty of \"다\" data in the training set, maybe there's something deeper going on\"), a short evidence-linked diagnostic chain that rules out reaction's \"little or no substantive reasoning\"."
+  },
+  {
+   "id": "hn_50040698",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "clear_error",
+   "rationale": "\"3rd cloud data center so far.\" is a bare count whose meaning depends on the parent and voices no approval, emotion, joke or judgment, which makes it a context-dependent fragment, and A's own note calls it a factual statement."
+  },
+  {
+   "id": "hn_50041263",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"I liked\" and \"I really enjoyed\" state plain preferences without reasons, which the rules allow as reaction rather than a judgment-free inventory."
+  },
+  {
+   "id": "hn_50041320",
+   "split": "test",
+   "selected_because": [
+    "quote_heavy"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Beyond the quoted announcement, the author adds only \"That actually sounds awesome!\" and one concrete use case (\"Refurbishing old laptops with Android would be a nice choice\"), which can be read as a meaningful reason or as a second unsupported approval."
+  },
+  {
+   "id": "hn_50041335",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"thanks for the kind words. if you are missing any keybindings/workflows, feel free to create an issue!\" is a maintainer courtesy that depends on the parent and states no judgment, so it fits a context-dependent fragment better than an approval reaction."
+  },
+  {
+   "id": "hn_50041445",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"Its a mindblowing for me\" and \"The crazy one is that i heard some gov still using that\" express amazement, and the weak-password examples and hearsay illustrate the surprise rather than support an argued position."
+  },
+  {
+   "id": "hn_50041602",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "The only authorial content besides the link is \"pretty interesting\", a bare evaluative judgment, so exclude's \"no judgment\" condition is not met even though nothing is argued."
+  },
+  {
+   "id": "hn_50041644",
+   "split": "test",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "The note that there are no official builds \"due to the Strict eBPF & Kernel Requirements\" gives a cause but no evaluative judgment, and the comment ends in an information-seeking question, so it sits between an informational reply and a reasoned position."
+  },
+  {
+   "id": "hn_50042531",
+   "split": "test",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "clear_error",
+   "rationale": "The comment is a single statistic (\"almost 50% of traffic... Amazon, Google, Microsoft, Cloudlare\") plus a link with no stated conclusion, and the rules say links alone are not analysis."
+  },
+  {
+   "id": "hn_50044336",
+   "split": "train",
+   "selected_because": [
+    "two_step"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"Just in time to derail Russian disinformation before the election\" is an unsupported speculative quip, and the EDIT's URL observation insinuates (\"How curious\") rather than tying evidence to a stated conclusion."
+  },
+  {
+   "id": "hn_50044500",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "reference_supported",
+   "best_label": "analysis",
+   "severity": "boundary",
+   "rationale": "The defense connects several reasons (the memo is \"far from the sensationalized headline\", conceded \"optical/PR reasons\", an anticipatory-research rationale, and a scoped carve-out for \"lobbying efforts\") to the conclusion \"We should be celebrating, not condemning, this work\"."
+  },
+  {
+   "id": "hn_50044696",
+   "split": "validation",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "\"check out Biscotti\" is a recommendation backed by listed features (\"Free, local, separates voices, voice identification\"), which is a judgment with reasons rather than a neutral inventory."
+  },
+  {
+   "id": "hn_50044790",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"acting like a real world developer - low-ball everything, everything non-union, ignore community activists at all costs\" is satire of developers, with the gameplay anecdote serving the joke rather than supporting a stated position."
+  },
+  {
+   "id": "hn_50045439",
+   "split": "train",
+   "selected_because": [
+    "two_step"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "clear_error",
+   "rationale": "The 2022 release date is the object of the author's \"really shocking\"/\"surprising\" and \"Kudos\", not evidence developed toward an argued conclusion, so there is no chain, tradeoff or evidence-linked claim for analysis."
+  },
+  {
+   "id": "hn_50045988",
+   "split": "train",
+   "selected_because": [
+    "quote_heavy"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Outside the quoted Exxon memo, the author gives a \"pretty bleak\" judgment with one reason drawn from the quote (\"incentive-driven science\" can \"influence decades of downstream research\"), then hopes and asks questions without developing a mechanism of their own."
+  },
+  {
+   "id": "hn_50046002",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The wish for clearer guidance is backed by one reason (\"most are ancient or specific models with a known hack to unlock the bootloader\") and a suggestion, not a developed chain or tradeoff."
+  },
+  {
+   "id": "hn_50046112",
+   "split": "test",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The advice \"don't\" rests on one privacy reason (\"Cars already spy on users\", and a carmaker could use the phone \"to exfiltrate data\"), stated briefly rather than developed into a chain or tradeoff."
+  },
+  {
+   "id": "hn_50046210",
+   "split": "test",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "\"I like that the game used real sites\" is approval whose only support is the spotted \"historic laundromat\" example, which the rules can count as a personal example or read as engagement rather than justification."
+  },
+  {
+   "id": "hn_50046481",
+   "split": "train",
+   "selected_because": [
+    "quote_heavy"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Outside the long quote, the author's \"Step 1... wash it into a \"clean\" description... Step 2: Nothing.\" is a sarcastic one-step reason for calling it \"theft and laundering\", ending in a rhetorical question rather than a developed argument."
+  },
+  {
+   "id": "hn_50046717",
+   "split": "validation",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The correction \"the original wasn't an isometric perspective\" is backed by a single technical point (\"directly top-down, no camera rotation. 3D over 2D terrain with a heightmap\") plus a jab at AI writing, not a developed chain."
+  },
+  {
+   "id": "hn_50046973",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"There's a big blue button on the homepage that says \"File a complaint\" - I presume that goes through the web\" is a factual pointer answering the parent with no judgment, so there is no position for a reason to support."
+  },
+  {
+   "id": "hn_50047284",
+   "split": "validation",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"I like this rule\" is not supported by the note that \"most of the apps I use are relatively easy to unsubscribe from\", which if anything cuts against the need, and \"it should be a requirement\" only restates the approval."
+  },
+  {
+   "id": "hn_50047774",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "\"only when I'm working from home\", \"I'll get tired of speaking to myself\" and \"I actually type way faster than I speak\" are brief, parallel personal reasons for not using the tool, not a developed chain."
+  },
+  {
+   "id": "hn_50048085",
+   "split": "train",
+   "selected_because": [
+    "quote_heavy"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "reference_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The author's one line, \"the $100B is mostly externalities that do not affect the bottom line\", is sarcastic but supplies a substantive economic reason (the costs fall on others) for the implied criticism of Exxon."
+  },
+  {
+   "id": "hn_50048773",
+   "split": "train",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"Lovely presentation\" and \"it's a shame they didn't elaborate\" are praise and regret about an unclear note, with no reason beyond the complaint itself."
+  },
+  {
+   "id": "hn_50049451",
+   "split": "test",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "reference_supported",
+   "best_label": "analysis",
+   "severity": "boundary",
+   "rationale": "\"A quarter of the world is under 15, what percentage is about 75?\" is a short numerical argument tied to the conclusion that it is \"weird... calculating percentage against the entire global population\", which the rules allow as analysis despite the rhetorical-question form."
+  },
+  {
+   "id": "hn_50049549",
+   "split": "test",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "Calling the linked travelog \"classic\" is a mild, unsupported evaluative recommendation, but the comment mainly shares a link with a descriptive aside (\"although it's nearly two decades old\"), so the rules do not cleanly separate reaction from exclude."
+  },
+  {
+   "id": "hn_50049573",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "\"If your device is unusual in detectable ways, then the fingerprint has high entropy\" is a concrete mechanism applied to the author's iPhone, but it is a single briefly stated step hedged with \"I suspect\", so it sits between one reason and analysis."
+  },
+  {
+   "id": "hn_50049843",
+   "split": "test",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Outside the quote, the rebuttal rests on one technical point (\"by design representable as clear-text strings. You can export them\") plus the author's own Bitwarden/Vaultwarden setup as a personal example."
+  },
+  {
+   "id": "hn_50050290",
+   "split": "test",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "Although \"It is enabled\" depends on the parent, the main clause \"that's the extent to which I'm going to debug someone else's problems\" is a self-contained dismissive refusal with no reason, which fits reaction."
+  },
+  {
+   "id": "hn_50050312",
+   "split": "validation",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "exclude",
+   "verdict": "neither",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The claim that anti-fingerprinting tools \"make you more interesting for not being fingerprintable\" is a critical judgment with a one-clause reason, so this is not pure information-seeking, yet the randomization idea is only posed as a question, so analysis over-credits."
+  },
+  {
+   "id": "hn_50050525",
+   "split": "validation",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"Widely used in commercial and military weapons sights.. EOTech... The legendary FN... just announced one\" lists where the technology is used; the examples could be read as support for \"widely used\", but no evaluative position is argued beyond asides like \"legendary\"."
+  },
+  {
+   "id": "hn_50050722",
+   "split": "validation",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "The causal chain (\"illegal without approval\", \"deliberately wrong\", \"therefore... no accurate extant maps\") is the author's \"Summary:\" of a video and Wikipedia sources, so it reads as relayed information, though in form it is an evidence-linked explanation; the author's own judgment is limited to \"chestnut\" and \"even South Korea!\"."
+  },
+  {
+   "id": "hn_50050825",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The critique names one drawback with a one-step cause (\"very difficult to remove the sound that occurs when hot plasma expands\") plus a second drawback seen in the video, which is a stated reason rather than a developed mechanism or tradeoff."
+  },
+  {
+   "id": "hn_50051372",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "clear_error",
+   "rationale": "\"Noticed that 펲시 triggers odd behavior.\" is a bare bug report with no approval, emotion, joke or judgment, which matches exclude, and A's own note concedes it lacks \"a broader judgment\"."
+  },
+  {
+   "id": "hn_50051609",
+   "split": "train",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The author's switch (\"moved to an Apple TV because of how bad the current Google devices\" are) gives personal context for being \"glad to see 3rd party options\", but the badness of Google devices is itself unsupported, so it can also be read as reaction."
+  },
+  {
+   "id": "hn_50051769",
+   "split": "train",
+   "selected_because": [
+    "sample_ro_to_reaction"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The qualified judgment \"This looks useful if the writing speed could be controlled\" is tied to the author's goal of learning Korean and a concrete limitation, which is thin but more than bare approval."
+  },
+  {
+   "id": "hn_50051808",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "reaction",
+   "verdict": "blind_supported",
+   "best_label": "reaction",
+   "severity": "boundary",
+   "rationale": "\"I love the idea!\" is followed by speculative extensions (\"I could imagine something similar created for other languages too\") that elaborate the idea rather than give a reason for liking it."
+  },
+  {
+   "id": "hn_50051846",
+   "split": "train",
+   "selected_because": [
+    "high_conf_disagreement"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "blind_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The endorsement rests on a decade of personal use and brief points (\"pick them up pretty cheaply from eBay\", \"solid devices\") plus a caveat, which is personal experience rather than a developed chain or tradeoff."
+  },
+  {
+   "id": "hn_50051854",
+   "split": "test",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reaction",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"Agreed. Working on a fix for this. Will publish in few days.\" is mainly a context-dependent status update; \"Agreed\" is bare approval, but the publishing plan is not a prediction in the reaction sense."
+  },
+  {
+   "id": "hn_50052022",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "both_defensible",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"not widely supported any more\" and \"never a part of the HTML standard\" are factual notes with a personal aside (\"I used these a lot like 25 years ago\"); the second fact can be read as a reason for the first, but no evaluative position is argued."
+  },
+  {
+   "id": "hn_50052101",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "exclude",
+   "verdict": "blind_supported",
+   "best_label": "exclude",
+   "severity": "boundary",
+   "rationale": "\"Even ones you might not expect like C++ and C# have added it\" and \"The only major exceptions... are C and Java\" form an inventory of which languages support a feature, with no evaluative judgment or developed argument, so analysis over-credits."
+  },
+  {
+   "id": "hn_50052403",
+   "split": "train",
+   "selected_because": [
+    "sample_analysis_to_ro"
+   ],
+   "reference_label": "analysis",
+   "blind_label": "reasoned_opinion",
+   "verdict": "both_defensible",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "The single inference \"Hence HTML... didn't need to define its own ad-hoc mechanism\" rests on specific, checkable SGML facts (ISO 8879, \"processing instruction\" vs \"entity reference\"), so it sits between one reason and an evidence-linked technical explanation."
+  },
+  {
+   "id": "hn_50052610",
+   "split": "train",
+   "selected_because": [
+    "exclude_flag"
+   ],
+   "reference_label": "reasoned_opinion",
+   "blind_label": "exclude",
+   "verdict": "reference_supported",
+   "best_label": "reasoned_opinion",
+   "severity": "boundary",
+   "rationale": "Before the closing question, the author offers a comparison (\"I think this is similar to... Helm templates... or Go Templates\") backed by a feature (\"html escaping, JavaScript escaping etc built in\") and past use, so this is not a pure information-seeking question."
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+  "dataset_sha256": "5cf96375533113a912976d9e992056bc3e62d4b580f83c4fa97c4a7e5f9784eb",
+  "dataset_matches_locked_split_manifest": true,
+  "reference_labels_changed": 0,
+  "deterministic_checks": {
+    "rows": 300,
+    "duplicate_ids": 0,
+    "exact_normalized_text_duplicates": 0,
+    "near_duplicate_pairs_5gram_jaccard_ge_0_5": [],
+    "cross_split_pairs_sharing_an_8_word_span": [],
+    "label_counts": {
+      "analysis": 100,
+      "reaction": 100,
+      "reasoned_opinion": 100
+    },
+    "label_counts_by_split": {
+      "train": {
+        "analysis": 70,
+        "reaction": 70,
+        "reasoned_opinion": 70
+      },
+      "validation": {
+        "reaction": 15,
+        "reasoned_opinion": 15,
+        "analysis": 15
+      },
+      "test": {
+        "reasoned_opinion": 15,
+        "analysis": 15,
+        "reaction": 15
+      }
+    },
+    "stories": 32,
+    "stories_in_both_train_and_test": 24,
+    "median_words_by_label": {
+      "analysis": 73.0,
+      "reasoned_opinion": 34.0,
+      "reaction": 16.0
+    },
+    "quoted_text_rows_by_label": {
+      "analysis": 7,
+      "reasoned_opinion": 9,
+      "reaction": 6
+    },
+    "difficulty_by_label": {
+      "analysis": {
+        "medium": 71,
+        "hard": 20,
+        "easy": 9
+      },
+      "reasoned_opinion": {
+        "medium": 55,
+        "hard": 12,
+        "easy": 33
+      },
+      "reaction": {
+        "hard": 18,
+        "medium": 11,
+        "easy": 71
+      }
+    }
+  },
+  "blind_crosscheck": {
+    "note": "AI cross-model consistency (reference AI labels vs a blind second AI pass); not human inter-annotator agreement.",
+    "rows": 300,
+    "agreements": 183,
+    "percent_agreement": 0.61,
+    "cohens_kappa": 0.4375,
+    "blind_label_counts": {
+      "analysis": 28,
+      "reaction": 116,
+      "reasoned_opinion": 132,
+      "exclude": 24
+    },
+    "confusion_reference_rows_blind_columns": {
+      "analysis": {
+        "analysis": 28,
+        "reasoned_opinion": 63,
+        "reaction": 5,
+        "exclude": 4
+      },
+      "reasoned_opinion": {
+        "analysis": 0,
+        "reasoned_opinion": 67,
+        "reaction": 23,
+        "exclude": 10
+      },
+      "reaction": {
+        "analysis": 0,
+        "reasoned_opinion": 2,
+        "reaction": 88,
+        "exclude": 10
+      }
+    },
+    "per_reference_label_agreement": {
+      "analysis": 28,
+      "reasoned_opinion": 67,
+      "reaction": 88
+    },
+    "analysis_reaction_two_step_disagreements": 5,
+    "blind_low_confidence_rows": 67
+  },
+  "adjudication": {
+    "rows": 67,
+    "verdicts": {
+      "blind_supported": 34,
+      "reference_supported": 14,
+      "both_defensible": 17,
+      "neither": 2
+    },
+    "severity": {
+      "boundary": 61,
+      "clear_error": 6
+    },
+    "reference_analysis_rows_adjudicated": 31,
+    "best_label_for_reference_analysis_rows": {
+      "reasoned_opinion": 20,
+      "analysis": 5,
+      "reaction": 3,
+      "exclude": 3
+    },
+    "clear_errors": [
+      {
+        "id": "hn_50038013",
+        "split": "train",
+        "reference_label": "analysis",
+        "best_label": "reaction",
+        "verdict": "blind_supported"
+      },
+      {
+        "id": "hn_50040310",
+        "split": "train",
+        "reference_label": "analysis",
+        "best_label": "analysis",
+        "verdict": "reference_supported"
+      },
+      {
+        "id": "hn_50040698",
+        "split": "train",
+        "reference_label": "reaction",
+        "best_label": "exclude",
+        "verdict": "blind_supported"
+      },
+      {
+        "id": "hn_50042531",
+        "split": "test",
+        "reference_label": "analysis",
+        "best_label": "exclude",
+        "verdict": "blind_supported"
+      },
+      {
+        "id": "hn_50045439",
+        "split": "train",
+        "reference_label": "analysis",
+        "best_label": "reaction",
+        "verdict": "blind_supported"
+      },
+      {
+        "id": "hn_50051372",
+        "split": "train",
+        "reference_label": "reaction",
+        "best_label": "exclude",
+        "verdict": "blind_supported"
+      }
+    ],
+    "clear_reference_errors_in_test": 1
+  },
+  "test_sensitivity": {
+    "note": "Sensitivity check only; reported metrics use the locked reference labels.",
+    "test_rows": 45,
+    "blind_agrees_with_reference_on_test": 26,
+    "finetuned_agrees_with_reference": 29,
+    "finetuned_agrees_with_blind": 24,
+    "baseline_agrees_with_reference": 30,
+    "baseline_agrees_with_blind": 29,
+    "baseline_missed_reference_analysis": 13,
+    "blind_labels_on_baseline_missed_analysis": {
+      "analysis": 3,
+      "reasoned_opinion": 9,
+      "exclude": 1
+    },
+    "finetuned_errors": 16,
+    "finetuned_errors_where_blind_matches_prediction": [
+      "hn_50006780",
+      "hn_50036863",
+      "hn_50041348",
+      "hn_50052028",
+      "hn_50052200"
+    ],
+    "finetuned_errors_where_blind_matches_reference": [
+      "hn_50042014",
+      "hn_50048156",
+      "hn_50050745",
+      "hn_50050869",
+      "hn_50051269",
+      "hn_50051357",
+      "hn_50052549"
+    ]
+  }
+}

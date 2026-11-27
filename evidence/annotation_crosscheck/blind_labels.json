@@ -1,0 +1,2407 @@
+{
+ "description": "Independent blind re-label of the 300 released comments by a second AI pass (Claude), produced from comment text and the written annotation rules only, without access to the reference labels. This is an AI cross-model consistency check, not human inter-annotator agreement.",
+ "annotator": "Claude (Anthropic), three parallel blind passes of 100 shuffled comments each",
+ "created": "2026-11-27",
+ "rows": [
+  {
+   "id": "hn_49982896",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": true,
+   "reason": "Replies to a quoted question with bare advice ('Use a trademark') and no reason."
+  },
+  {
+   "id": "hn_49985777",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Calls client-side JavaScript a terrible choice and backs it with one reason: shipping the code exposes it, unlike licensed software that withholds source."
+  },
+  {
+   "id": "hn_49985812",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Advises getting a lawyer and backs it with two possible reasons (DMCA filed incorrectly, law misunderstood)."
+  },
+  {
+   "id": "hn_49988246",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line quip with no reasoning."
+  },
+  {
+   "id": "hn_49989137",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "An emotional complaint, but it gives supporting examples (a history of IP theft, HN posts about stolen apps) before ending in unsupported cynicism."
+  },
+  {
+   "id": "hn_49989823",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A recommendation to contact a GitHub VP before lawyers, supported only by the thin reason that he is reachable on HN."
+  },
+  {
+   "id": "hn_49989929",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Opens with snark but gives reasons (ad-supported products are hard and must deliver more value; wider access means more copying)."
+  },
+  {
+   "id": "hn_49990055",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic jab about AI 'inspiration' with no argument."
+  },
+  {
+   "id": "hn_49990080",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Personal experience (reporting a malware repo that took 25 days to remove) is evidence for an implied criticism of how fast GitHub takes things down."
+  },
+  {
+   "id": "hn_49991040",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The ethical argument that Photopea ceded the right to complain rests on one main reason (its premise is cloning Photoshop) plus an LLM-scraping analogy, posed as rhetorical questions."
+  },
+  {
+   "id": "hn_49991792",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Expresses surprise but supports the contrast with a specific example of GitHub passing GDPR requests and ID documents to repo owners."
+  },
+  {
+   "id": "hn_50001773",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Sympathy plus advice to get a lawyer, with one reason (it's the route that will make GitHub act)."
+  },
+  {
+   "id": "hn_50006587",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Pure praise."
+  },
+  {
+   "id": "hn_50006621",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Praise and gratitude followed by an information-seeking question about hosting; no supported position."
+  },
+  {
+   "id": "hn_50006780",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mostly enthusiasm; the second sentence restates a personal preference (sponsor a person over anonymous giving) rather than giving a reason."
+  },
+  {
+   "id": "hn_50007040",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mainly praise and inspiration; the aside about tech over-focusing on scale isn't developed into support."
+  },
+  {
+   "id": "hn_50007621",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Advises highlighting 501(c)(3) status and gives reasons (corporate donations, grants, PayPal nonprofit pricing)."
+  },
+  {
+   "id": "hn_50007841",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mostly questions about oversight and the 501c3 process; the praise and the imagined misuse concern only frame the questions and do not argue a position."
+  },
+  {
+   "id": "hn_50007900",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Pure appreciation with no argument."
+  },
+  {
+   "id": "hn_50008049",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Approval and enthusiasm with an unsupported comparison to the EA vibe."
+  },
+  {
+   "id": "hn_50009182",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Endorses donating to a nonprofit the author works with, giving reasons (transparency, verified status, funding pressure, former students now teaching)."
+  },
+  {
+   "id": "hn_50009901",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Pure praise with no reasoning."
+  },
+  {
+   "id": "hn_50010078",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "'Very nice' plus admiration for diffing performance, with no reasoning."
+  },
+  {
+   "id": "hn_50013886",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line insinuation about what the rich could do, with no support."
+  },
+  {
+   "id": "hn_50015504",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "The suggestion to use a VM as a password-store remote is supported by pass's git integration and a decade of personal low-cost use."
+  },
+  {
+   "id": "hn_50017156",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "The critique of charity is developed through a causal chain (reliance on charity removes pressure to build institutions, producing dependency) plus kin-focus and NGO-profit points tied to the conclusion."
+  },
+  {
+   "id": "hn_50017205",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A context-dependent fragment naming a tool with a brief purpose clause; meaning depends on the parent question."
+  },
+  {
+   "id": "hn_50019568",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A context-dependent description of the author's own bastion-host setup, with no explicit judgment or argument."
+  },
+  {
+   "id": "hn_50022552",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A winking piracy joke about 'Linux ISOs' with no argument."
+  },
+  {
+   "id": "hn_50029565",
+   "label": "analysis",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "The author explains a concrete problem-fix mechanism (direct x,y prediction failed at corners; Mixture Density Network sampling fixed it), mostly as an explanatory narrative."
+  },
+  {
+   "id": "hn_50031382",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Mostly an emotional like/dislike, but it gives a reason (others want to learn from post mortems) and one example incident."
+  },
+  {
+   "id": "hn_50031385",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A joke referencing Spaceballs with no argument."
+  },
+  {
+   "id": "hn_50031436",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Rhetorical questions expressing disapproval of organizational incompetence, with no supporting reasoning."
+  },
+  {
+   "id": "hn_50031500",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The proposal to audit registry third parties is supported by one meaningful precedent, the PCI audits of VISA/MC participants."
+  },
+  {
+   "id": "hn_50031632",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The claim that systems, not low-level individuals, should be blamed is backed by the author's corporate experience of scapegoating."
+  },
+  {
+   "id": "hn_50031643",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic quip about password strength estimation."
+  },
+  {
+   "id": "hn_50031663",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A password joke with no argument."
+  },
+  {
+   "id": "hn_50031862",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic acronym joke about government security."
+  },
+  {
+   "id": "hn_50031865",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A movie-reference joke about the password with no reasoning."
+  },
+  {
+   "id": "hn_50032272",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Sarcastic circular advice with no substantive reasoning."
+  },
+  {
+   "id": "hn_50032340",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Gives a reason (the problem is trust, not threat understanding) for opposing a proprietary replacement, framed by a loosely developed account of Danish institutional trust."
+  },
+  {
+   "id": "hn_50032718",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A joke reply with no argument."
+  },
+  {
+   "id": "hn_50032749",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An annoyed demand with no reasoning."
+  },
+  {
+   "id": "hn_50032755",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An expression of surprise and disapproval with no reasoning."
+  },
+  {
+   "id": "hn_50032780",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Sarcasm and disappointment with no reasoning."
+  },
+  {
+   "id": "hn_50032791",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Outrage and an unsupported equation of lobbying with bribery."
+  },
+  {
+   "id": "hn_50032792",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The judgment that US political ads are obnoxious lies is supported by one concrete example ad (sex-change claim) with a link."
+  },
+  {
+   "id": "hn_50032849",
+   "label": "analysis",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "The defense of lobbying is developed with distinctions, checkable cases (Qatargate, Cash for Amendments), a 60% spending statistic, a list of problems, and concrete fixes tied to the conclusion."
+  },
+  {
+   "id": "hn_50032882",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line sarcastic joke."
+  },
+  {
+   "id": "hn_50033245",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported judgment that we missed a trick on 'passphrase'."
+  },
+  {
+   "id": "hn_50033270",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Uses concrete escalating examples of password rules being gamed to argue the problem is not technical but about accountability."
+  },
+  {
+   "id": "hn_50033531",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Sweeping unsupported judgments and a prediction about Citizens United and lobbying."
+  },
+  {
+   "id": "hn_50033612",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The 'mistake' judgment is supported by a historical before/after comparison of Oregon's legislative sessions, lobbying, and professional politicians."
+  },
+  {
+   "id": "hn_50033663",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "The decision to stay with Bitwarden is supported by personal and family experience and brief reasons for rejecting the alternatives."
+  },
+  {
+   "id": "hn_50033811",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Disapproval of unclear motivation with only the thin observation that none is listed."
+  },
+  {
+   "id": "hn_50033859",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "An unsupported judgment that the change is no big deal, with only a dismissive LastPass reference."
+  },
+  {
+   "id": "hn_50033907",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Develops 'lobbying is not corruption' through concrete examples of lobbying groups, a mechanism (legislators would be blind without it), and checkable disclosure rules in California and federally."
+  },
+  {
+   "id": "hn_50033919",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A wry one-line response with no argument."
+  },
+  {
+   "id": "hn_50033953",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A whataboutism rant made of rhetorical questions; it names specific European scandals but uses them as jabs rather than tying them to a developed conclusion."
+  },
+  {
+   "id": "hn_50034098",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Gives a definitional distinction and platitudes about extremes and blame, without a meaningful reason supporting the position."
+  },
+  {
+   "id": "hn_50034306",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Indifference to the license change backed by personal context: a 10+ year subscriber who only cares that it keeps working."
+  },
+  {
+   "id": "hn_50034998",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "States a design preference with one reason (native fill services always work better), then asks if it exists."
+  },
+  {
+   "id": "hn_50035035",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Several positions on Bitwarden, each backed by personal experience or a single reason (patron payment, reseller protection, a desktop unlock annoyance), none developed into analysis."
+  },
+  {
+   "id": "hn_50035309",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Distrust of SaaS password managers is supported by the author's move to self-hosting and the 2FA-separation reasoning."
+  },
+  {
+   "id": "hn_50036770",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An emotional gut response to license changes, and the author admits it is not grounded in reasoning."
+  },
+  {
+   "id": "hn_50036863",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Rhetorical questions carry one reason, that resource-heavy groups naturally influence representatives, and give teachers unions as an example."
+  },
+  {
+   "id": "hn_50037560",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic one-liner."
+  },
+  {
+   "id": "hn_50037612",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A bare recommendation with no reasoning beyond 'free'."
+  },
+  {
+   "id": "hn_50037869",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A playful game idea and a joke about prompting it, with no judgment or reasoning."
+  },
+  {
+   "id": "hn_50037878",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "An inventory of liked children's books with no argument."
+  },
+  {
+   "id": "hn_50038013",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A wry musing about Americans as uncooperative game citizens ending in an unsupported 'wouldn't make it more fun' judgment; the gaming experience frames a joke rather than supporting a claim."
+  },
+  {
+   "id": "hn_50038072",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Pure enthusiastic approval."
+  },
+  {
+   "id": "hn_50038198",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The author's revised view of European tech is supported by an extended personal travel experience."
+  },
+  {
+   "id": "hn_50038288",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mainly a list of book recommendations; only brief evaluative asides and one reason for the bookstore link go beyond the list."
+  },
+  {
+   "id": "hn_50039124",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "An inventory of childhood favorite books with no argument."
+  },
+  {
+   "id": "hn_50039465",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The claim about motives does have a causal reason (AI will close the window in 2-3 years), but that reason is itself an unsupported prediction."
+  },
+  {
+   "id": "hn_50039560",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Recommends ASUS with Merlin based on personal experience and reasons (good hardware quality, open-source firmware fixes stock pain points)."
+  },
+  {
+   "id": "hn_50039743",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A joking wish for a book, with no argument."
+  },
+  {
+   "id": "hn_50039807",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Context-dependent book recommendations, but with a selection criterion (something you can reread with feeling) and a personal example (Little Blue Truck)."
+  },
+  {
+   "id": "hn_50039895",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Says the tool would no longer help, backed by personal workflow experience and the reason that the team's code volume requires AI-assisted review."
+  },
+  {
+   "id": "hn_50039978",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic one-line comparison."
+  },
+  {
+   "id": "hn_50039988",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A feature request (a paginated /blog page) backed by one usability reason: needing to scroll to find posts."
+  },
+  {
+   "id": "hn_50040194",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A snarky insult with no argument."
+  },
+  {
+   "id": "hn_50040226",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "A single checkable fact (Safari iOS memory limit under 400 MB) is tied to a causal guess, but it is a one-step inference rather than developed support."
+  },
+  {
+   "id": "hn_50040260",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Sarcastic snark about new terminology with no argument."
+  },
+  {
+   "id": "hn_50040274",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A sardonic link to a parking game ('what the city actually wants') with no reasoning."
+  },
+  {
+   "id": "hn_50040310",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Thanks and agrees with a bug reporter and describes the observed failure, but takes no judgment or argued position."
+  },
+  {
+   "id": "hn_50040389",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "An implied contrast with old classifiers supported by two brief points (flexible outputs, multimodal input), stated tersely and context-dependent."
+  },
+  {
+   "id": "hn_50040541",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A string of rhetorical questions implying disapproval of lobbying; could be read as information-seeking but offers no reasoning."
+  },
+  {
+   "id": "hn_50040621",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic joke about HS2 environmental requirements ('fox power plant') with no argument."
+  },
+  {
+   "id": "hn_50040698",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A context-dependent fragment counting data centers with no judgment."
+  },
+  {
+   "id": "hn_50040887",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "The recommendation is developed through a mechanism and tradeoff: sampled hand review measures the harness's miss rate and cost, enabling a speedup-vs-detection decision."
+  },
+  {
+   "id": "hn_50041067",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mainly a personal lament; the dead battery and cost explain the situation rather than support a position."
+  },
+  {
+   "id": "hn_50041076",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A bare prescription for home mini datacenters with no supporting reason."
+  },
+  {
+   "id": "hn_50041211",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The claim of massive Yandex-outage impact is supported by several concrete examples (taxis, delivery, POS, payments), but they are listed rather than developed, and the Putin line is snark."
+  },
+  {
+   "id": "hn_50041263",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "An inventory of childhood favorite books answering a parent prompt; preferences without argument."
+  },
+  {
+   "id": "hn_50041320",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": true,
+   "reason": "The author's own words are mostly 'sounds awesome' plus a brief use-case idea; the substance is quoted announcement text."
+  },
+  {
+   "id": "hn_50041335",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A context-dependent maintainer thank-you and an invitation to file issues, with no judgment or argument."
+  },
+  {
+   "id": "hn_50041348",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The praise for the guide is backed by personal experience: the author built a working 500MB model with it and links it."
+  },
+  {
+   "id": "hn_50041445",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Amazement at weak passwords plus hearsay, with no reasoning."
+  },
+  {
+   "id": "hn_50041602",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Mainly shares a linked chart with a mild 'pretty interesting', and offers no judgment or argument."
+  },
+  {
+   "id": "hn_50041644",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A factual note about missing official builds followed by an information-seeking question to the parent."
+  },
+  {
+   "id": "hn_50041757",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Prefers GrapheneOS with asserted advantages and one concrete comparison (AOSP 17 in 3 days vs Lineage's delay), not a developed argument."
+  },
+  {
+   "id": "hn_50041774",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The implied security-risk point is supported by one specific reason: patches are open-sourced three months late while partners and motivated attackers already have them."
+  },
+  {
+   "id": "hn_50041780",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Mostly a question, but includes personal experience (poor camera quality led to switching back) and a hypothesis about drivers."
+  },
+  {
+   "id": "hn_50041794",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "'Cool' plus a personal intention to try something; no argument."
+  },
+  {
+   "id": "hn_50041843",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Mainly thanks the reporter and promises a fix; the note that the character is rare in training data explains a bug rather than supporting a position."
+  },
+  {
+   "id": "hn_50041875",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line emotional/snarky approval."
+  },
+  {
+   "id": "hn_50042014",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Satisfaction with LineageOS is supported by personal experience on two phones, though the comparison is loaded."
+  },
+  {
+   "id": "hn_50042094",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The claim that Nitter cannot run legally is supported only by a brief analogy to proxying news sites, which is not developed."
+  },
+  {
+   "id": "hn_50042103",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A tentative argument that open-source forks make Nitter harder to stop, reasoning from the 1.4K existing forks, phrased as a question."
+  },
+  {
+   "id": "hn_50042158",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported prediction that Middle East datacenters will be hit."
+  },
+  {
+   "id": "hn_50042280",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported prediction that remaining data centers will be hit."
+  },
+  {
+   "id": "hn_50042311",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A snarky rhetorical question with no reasoning."
+  },
+  {
+   "id": "hn_50042327",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Calls the AS benign based on one linked observation (mostly UDP traffic); one reason with a link, not a developed argument."
+  },
+  {
+   "id": "hn_50042343",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Argues the chart decline is unsurprising because it shows only Yandex's IP range, and backs this with checkable Cloudflare Radar links showing no pattern for all of Russia."
+  },
+  {
+   "id": "hn_50042398",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The 'would be ironic' judgment rests on one reason (Cloudflare serves cybercriminals), backed by links, but the evidence is not developed."
+  },
+  {
+   "id": "hn_50042487",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": true,
+   "reason": "A quoted fragment followed by a pop-culture joke."
+  },
+  {
+   "id": "hn_50042501",
+   "label": "analysis",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Ties the conclusion that Ukraine is retaliating to specific, checkable evidence (10+ Russian strikes on Ukrainian telecom/ISP data centers in September), though it is a single short evidence point."
+  },
+  {
+   "id": "hn_50042510",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "The tip to use Libredirect is supported by one reason: important people only post on X, and Nitter makes posts readable."
+  },
+  {
+   "id": "hn_50042514",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line vibe comparison with no argument."
+  },
+  {
+   "id": "hn_50042530",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Says the drop in bot traffic is unsurprising and gives the reason: all traffic from that network stopped."
+  },
+  {
+   "id": "hn_50042531",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A neutral statistic about US bot traffic with a source link and no stated judgment."
+  },
+  {
+   "id": "hn_50042540",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "An enthusiastic wish supported by one brief reason: the council could practice without destroying the city."
+  },
+  {
+   "id": "hn_50042577",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Mostly a recommendation list with unsupported evaluative adjectives (awesome, cute, favorite); the judgments make it more than a neutral inventory."
+  },
+  {
+   "id": "hn_50042735",
+   "label": "analysis",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A speculative but connected chain (Nitter as a scraping mirror, a loophole for AI firms, a paid official alternative, so the First Amendment defense fails) supporting the legal conclusion."
+  },
+  {
+   "id": "hn_50043522",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A repeated joke about the US economy with no argument."
+  },
+  {
+   "id": "hn_50043746",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A one-line wordplay relabeling with no support; snark that also depends on missing parent context."
+  },
+  {
+   "id": "hn_50043849",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "It names cases where people got away with it, but those cases are used to vent; the sweeping claim about 'our generation' is never argued."
+  },
+  {
+   "id": "hn_50043911",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The author rejects the quoted claim and offers an alternative explanation (capital doesn't want accountability, which makes it uncomfortable to discuss) as one reason."
+  },
+  {
+   "id": "hn_50044064",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The claim that a tool-calling setup suffices is supported by one mechanism: shrinking the action space from Turing-complete to multiple choice."
+  },
+  {
+   "id": "hn_50044073",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Liking the book is backed by specific features (writing rhythm, Greek-myth allusions), though briefly stated."
+  },
+  {
+   "id": "hn_50044217",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A humorous one-line anecdote with no argument."
+  },
+  {
+   "id": "hn_50044336",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A speculative quip about timing with the election plus curiosity; the link and the EDIT note do not argue a claim."
+  },
+  {
+   "id": "hn_50044463",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": true,
+   "reason": "After the quote, the author builds a connected argument that everyone shares the blame: the risks were public, regulators did not act, and consumers benefited from cheap energy and fertilizer."
+  },
+  {
+   "id": "hn_50044500",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Argues that oil-company researchers act in good faith mainly from personal acquaintance, concedes PR motives, and links the memo; the support is anecdotal rather than developed evidence."
+  },
+  {
+   "id": "hn_50044670",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A short causal argument: velocity is derivable from x,y so the model could learn it, while pressure is new information, which explains which feature should help."
+  },
+  {
+   "id": "hn_50044696",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A promotional pointer to a tool with a feature list and link; informational more than argued judgment."
+  },
+  {
+   "id": "hn_50044765",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Phrased as questions, but implies a criticism of the name with a reason (trademark risk could get it shut down)."
+  },
+  {
+   "id": "hn_50044781",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Praise plus a feature suggestion (auto-send on end of message) justified by the author's own integration need."
+  },
+  {
+   "id": "hn_50044790",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A satirical description of a play strategy mocking real-world developers."
+  },
+  {
+   "id": "hn_50044807",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "The author says dictation turned out less useful and gives a personal reason: they already type fast."
+  },
+  {
+   "id": "hn_50044827",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": true,
+   "reason": "After the quoted Exxon memo, the author adds only a snarky 'fork found in kitchen' remark."
+  },
+  {
+   "id": "hn_50045136",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The judgment that real value lies in diarization and note cleanup is supported by brief reasons (crowded space, essential for calls but neglected for in-room meetings)."
+  },
+  {
+   "id": "hn_50045163",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A personal anecdote about a OnePlus 7 kept usable by LineageOS, implying its value; brief and mostly experiential."
+  },
+  {
+   "id": "hn_50045180",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Explains why accounts promote X with one causal reason (engagement payouts), but gives no support for it."
+  },
+  {
+   "id": "hn_50045439",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mainly surprise and kudos that Whisper (2022) is still the default; the date is context, not developed support."
+  },
+  {
+   "id": "hn_50045532",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A personal wish for a voice-controlled remote terminal, with no judgment or argument beyond the preference."
+  },
+  {
+   "id": "hn_50045577",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Thanks plus an announced donation; it expresses approval with no reasoning."
+  },
+  {
+   "id": "hn_50045988",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": true,
+   "reason": "Beyond the long quote, the author's own text gives a 'bleak' judgment with one reason drawn from the quote (incentive-driven science shaping decades of research), then asks information-seeking questions."
+  },
+  {
+   "id": "hn_50046002",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "The wish for clearer device guidance is backed by a specific reason (most supported devices are old or need specific hacks) and a concrete suggestion."
+  },
+  {
+   "id": "hn_50046023",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Supports 'more complicated' by listing legal/moral, channel-dependence, and political-boycott layers, but the layers are enumerated rather than connected into a developed argument."
+  },
+  {
+   "id": "hn_50046112",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Advises against connecting phones to cars and gives one privacy reason: carmakers already spy and could exfiltrate phone data."
+  },
+  {
+   "id": "hn_50046170",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An extended satirical joke with no substantive reasoning."
+  },
+  {
+   "id": "hn_50046210",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Approval of the game's use of real sites, with a spotted example that shows engagement more than it justifies the judgment."
+  },
+  {
+   "id": "hn_50046255",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A political snark/joke with no argument."
+  },
+  {
+   "id": "hn_50046375",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Lays out concrete design tradeoffs (harness-agnostic, polling's token cost, multi-instance support, endpoints/sockets vs MCP) with reasons for each."
+  },
+  {
+   "id": "hn_50046383",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line taunt with no reasoning."
+  },
+  {
+   "id": "hn_50046446",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported prediction that decompiling games will become the norm."
+  },
+  {
+   "id": "hn_50046481",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": true,
+   "reason": "Beyond the long quote, the author's own contribution is a sarcastic step-by-step reduction (decompile, wash, rebuild) that serves as one reason for calling it laundering, ending in a rhetorical question."
+  },
+  {
+   "id": "hn_50046624",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported prediction comparing big oil to big tobacco."
+  },
+  {
+   "id": "hn_50046675",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Judgments about BAR and Chris Taylor are backed by personal play experience and a reason (better control design, less fluff)."
+  },
+  {
+   "id": "hn_50046713",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The view that IP will matter less is supported by the Pandemic 2/Plague Inc example and fan ports, but the argument is speculative and loosely connected."
+  },
+  {
+   "id": "hn_50046717",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Corrects the quoted claim with one specific reason (the original was top-down 3D over 2D heightmap, not isometric), alongside a jab about AI writing."
+  },
+  {
+   "id": "hn_50046738",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "The correction is supported by personal evidence: the author's LineageOS device cost about $170."
+  },
+  {
+   "id": "hn_50046778",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The suggestion to adopt pro-consumer practices everywhere is supported by one reason: it is easier than region-based segmentation."
+  },
+  {
+   "id": "hn_50046886",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An expression of hope and a wish with no argument."
+  },
+  {
+   "id": "hn_50046908",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A one-line joke/prediction with an emoticon and no reasoning."
+  },
+  {
+   "id": "hn_50046973",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A neutral pointer to a 'File a complaint' button with a presumption about how it works; informational and parent-dependent, no judgment argued."
+  },
+  {
+   "id": "hn_50047002",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A one-line unsupported recommendation/jab ('non slop version') that depends on parent context."
+  },
+  {
+   "id": "hn_50047155",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An emotional exclamation about cookie banners improving with a link only; no reasoning of the author's own."
+  },
+  {
+   "id": "hn_50047284",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Approval of the rule; the personal note that most apps are easy to cancel does not actually support it."
+  },
+  {
+   "id": "hn_50047373",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Explains a concrete mechanism (an annual term plus an early-cancellation fee) that gets around click-to-cancel, ties it to the claim of no impact, and extends it to other businesses."
+  },
+  {
+   "id": "hn_50047390",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "The judgment that the small Whisper model is great is supported by the author's own build and usage experience (low GPU usage, switched to voice)."
+  },
+  {
+   "id": "hn_50047685",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A plain approving remark about site design with no reasoning."
+  },
+  {
+   "id": "hn_50047772",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Disapproval of using X is supported by a reach argument (login wall means many won't read) plus a moral objection, delivered with heavy rhetoric."
+  },
+  {
+   "id": "hn_50047773",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Snarky approval with no reasoning."
+  },
+  {
+   "id": "hn_50047774",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Declines to use the tool and gives concrete personal reasons (only usable at home, tiring to talk, types faster than speaks)."
+  },
+  {
+   "id": "hn_50047779",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Praise followed by curiosity questions; no supported position."
+  },
+  {
+   "id": "hn_50047901",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Praise for the article and OSM, with personal curiosity but no substantive reason."
+  },
+  {
+   "id": "hn_50048083",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A surprised question about city jurisdiction; it expresses astonishment more than it seeks information, and offers no argument."
+  },
+  {
+   "id": "hn_50048085",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": true,
+   "reason": "The author's own contribution is one sarcastic line about externalities responding to quoted figures, functioning as snark more than argument."
+  },
+  {
+   "id": "hn_50048156",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Lays out an explicit multi-step causal chain from huge token needs to falling token costs to existing GPUs becoming worthless."
+  },
+  {
+   "id": "hn_50048200",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Proposes an explanatory mechanism (free models already saturate what most people can appreciate) but offers no support for it."
+  },
+  {
+   "id": "hn_50048443",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Personal mapping experience in named regions supports the observation that vandalism is rare and edit wars only occasional."
+  },
+  {
+   "id": "hn_50048534",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The legality claim is supported by one thin reason: the site owners won't allow scraping and rehosting."
+  },
+  {
+   "id": "hn_50048544",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Rebuts the TOTP-over-passkeys conclusion with connected reasons: password managers keep the user in control, the UX is easier, and TOTP already depends on the same apps."
+  },
+  {
+   "id": "hn_50048627",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A cynical paraphrase of the company's stance with no supporting reason, so it works as snark."
+  },
+  {
+   "id": "hn_50048689",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The rebuttal to the quoted claim is supported by the author's own spec-driven experiments and a list of recurring failure types, i.e., personal experience rather than external evidence."
+  },
+  {
+   "id": "hn_50048714",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "A defense of passkeys grounded in the author's own workflow and a stated preference for ease of use over security details."
+  },
+  {
+   "id": "hn_50048773",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Praise plus confusion about a note, with no reasoning."
+  },
+  {
+   "id": "hn_50048830",
+   "label": "analysis",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Builds a detailed chain (attestation only at registration, browser prompts, Apple doesn't support it, so the switch-flip scenario is implausible, and TOTP is phishable) to reject the post's recommendation."
+  },
+  {
+   "id": "hn_50048840",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A cryptic quip with no argument that depends on missing context."
+  },
+  {
+   "id": "hn_50048866",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "An observation that North Korea now lets tourists film freely, backed by example video links; could also be read as a neutral informational share."
+  },
+  {
+   "id": "hn_50048888",
+   "label": "analysis",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": true,
+   "reason": "Beyond the quote, the author builds a causal chain: account theft mostly comes from phishing, domain-bound passkeys stop phishing, so the FIDO motive is not bad faith and the post's case fails."
+  },
+  {
+   "id": "hn_50049084",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Beyond the quote, the author builds a causal chain: non-programmers see only AI's downsides, which leads to growing annoyance, possible public anger, and so a need for evangelists to change course."
+  },
+  {
+   "id": "hn_50049154",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Claims it's already illegal in the EU and backs it with one clarifying reason (consent rules target tracking, not cookies) plus a login-cookie example."
+  },
+  {
+   "id": "hn_50049207",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic joke about corporations blocking the sun with only a video link, no argument."
+  },
+  {
+   "id": "hn_50049236",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Argues against overgeneralizing from narrow capabilities, using chess and frontier math as examples and personal experience, but the reasons are asserted more than developed."
+  },
+  {
+   "id": "hn_50049322",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A rhetorical question whose embedded inference (sloppy prose is evidence of sloppy code) acts as one reason for distrust."
+  },
+  {
+   "id": "hn_50049451",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The objection to Karpathy's percentages is supported by demographic points (a quarter of the world under 15, many with no reason to care), but mostly via rhetorical questions rather than a developed chain."
+  },
+  {
+   "id": "hn_50049457",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The suggestion to weight Karpathy's views less is supported by one reason (no professional dev experience) elaborated with what on-the-job work teaches."
+  },
+  {
+   "id": "hn_50049549",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Shares a link to a travelog with only a descriptive aside; informational, no argued judgment."
+  },
+  {
+   "id": "hn_50049553",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Personal experience (buying a GL.iNet router that supports OpenWrt) supports the judgment that competing with existing offerings would be hard."
+  },
+  {
+   "id": "hn_50049554",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The claim that fingerprinting defenses are lacking is supported by a brief comparison (Tor works, no usable mainstream browser does) plus a link."
+  },
+  {
+   "id": "hn_50049573",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Applies a short entropy mechanism (unusual devices give high-entropy fingerprints) to explain the author's iPhone result, briefly rather than developed."
+  },
+  {
+   "id": "hn_50049598",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A complaint and a hope about NYT cancellation with no reasoning offered."
+  },
+  {
+   "id": "hn_50049631",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Recommends a book and calls the field fascinating, grounded in years of personal work in holography, though the book praise itself is unsupported."
+  },
+  {
+   "id": "hn_50049636",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A brief personal anecdote with 'was neat' and no argument."
+  },
+  {
+   "id": "hn_50049669",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A personal narrative that explains, with one causal reason (Russian supply chain disrupted by war), why hobbyist holography supplies vanished, rather than arguing a judgment."
+  },
+  {
+   "id": "hn_50049817",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Calls the law good and backs it with personal experience that unsubscribing from WSJ/NYT went from a nightmare to trivial."
+  },
+  {
+   "id": "hn_50049840",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "The claim that passkeys can live in a file is backed by the author's own agent setup and the concrete benefit of skipping credential entry."
+  },
+  {
+   "id": "hn_50049843",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The rebuttal of the quoted claim is supported by one technical point (passkeys are exportable strings) and the author's own Bitwarden/Vaultwarden setup."
+  },
+  {
+   "id": "hn_50049977",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The judgment that laser-lit glass holograms were far superior rests on the author's personal recollection."
+  },
+  {
+   "id": "hn_50050101",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The claim that the wording matters is supported by one brief reason: 'do no evil' is a functionally impossible standard."
+  },
+  {
+   "id": "hn_50050148",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The claim that attestation benefits Apple is supported by one motive (accelerated device replacement, blocking forks) and a Google example, but in speculative, loaded terms."
+  },
+  {
+   "id": "hn_50050175",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Unsupported skepticism with no reasoning about scaling."
+  },
+  {
+   "id": "hn_50050224",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": true,
+   "reason": "Rebuts the quote with one causal counter-claim (antitrust concerns over removing cookies led to the alternatives)."
+  },
+  {
+   "id": "hn_50050290",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A context-dependent reply ('It is enabled') with a dismissive refusal; nothing can be understood without the parent."
+  },
+  {
+   "id": "hn_50050303",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "States a preference and a purchasing choice with one concrete reason (GL.iNet ships with OpenWrt preinstalled)."
+  },
+  {
+   "id": "hn_50050312",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Primarily an information-seeking question about spoofing fingerprint data; the brief observation about anti-fingerprinting tools only sets up the question."
+  },
+  {
+   "id": "hn_50050369",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Agreement and amazement with no reasoning."
+  },
+  {
+   "id": "hn_50050430",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Personal experience (an existing darkroom) supports the claim that adding holography is a minor lift, and the author names the plate supply as the main constraint."
+  },
+  {
+   "id": "hn_50050473",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The view that holograms need a digital workflow is supported by one reason: they are analog and hard to deal with."
+  },
+  {
+   "id": "hn_50050485",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Argues the demo is not strictly holography and gives one definitional reason: holography depends on interference from a diffractive surface, not moving particles."
+  },
+  {
+   "id": "hn_50050525",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Neutral informational examples of where the technology is used (EOTech, FN), with no judgment or argument."
+  },
+  {
+   "id": "hn_50050559",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Supports the claim that passkey UX is inconsistent with concrete, checkable examples of the Epic and Walmart login flows, then generalizes to authentication as a whole."
+  },
+  {
+   "id": "hn_50050587",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic jab at datacenter critics with no reasoning."
+  },
+  {
+   "id": "hn_50050656",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Approval plus a link with an unsupported claim that the documentary is unique; the link alone supplies no argument."
+  },
+  {
+   "id": "hn_50050722",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Mostly a summary of a video and Wikipedia links about map restrictions in China; it relays information rather than arguing the author's own judgment."
+  },
+  {
+   "id": "hn_50050745",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": true,
+   "reason": "Sarcastic mockery of the quoted fine threat with no reasoning."
+  },
+  {
+   "id": "hn_50050825",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Names a drawback (plasma-expansion noise) with a brief physical reason and a video link, without developing it further."
+  },
+  {
+   "id": "hn_50050869",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "An argument that passkeys enable approved-software restrictions, supported by the existence of precedents, partly summarizing the article's claim."
+  },
+  {
+   "id": "hn_50050925",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Contrasts the limited fingerprinting surface of plain HTML (spoofable IP + user agent) with specific JS capabilities to support an opt-in-by-default conclusion."
+  },
+  {
+   "id": "hn_50050995",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "A detailed personal experience (AI finding valid bugs and building a niche tool in minutes) supports the judgment, but the big Industrialization prediction goes far beyond that single anecdote."
+  },
+  {
+   "id": "hn_50051144",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Simple approval of the documentation plus a link, with no reasoning."
+  },
+  {
+   "id": "hn_50051171",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Draws a tentative conclusion (different browsers may suffice) from personal testing in Chrome, Safari, and Firefox incognito."
+  },
+  {
+   "id": "hn_50051192",
+   "label": "analysis",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Explains why restoration needs 80-100% tree removal (monoculture, possibly non-endemic species) and ties it to checkable Street View and Sentinel-2 imagery of the logging."
+  },
+  {
+   "id": "hn_50051203",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The skepticism about the fingerprint demo is backed by one reason: there is no proof the hash is unique, so many people could share it."
+  },
+  {
+   "id": "hn_50051253",
+   "label": "analysis",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Develops the mechanism for why browser fingerprinting is commercially impractical: the attributes are unstable, most services rely on IP, and the configuration half-life is compared with cookie lifetimes and stable identifiers."
+  },
+  {
+   "id": "hn_50051269",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Rejects passkeys based on personal trial and one reason (design-by-committee options make correct implementation nearly impossible), without developing it further."
+  },
+  {
+   "id": "hn_50051306",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Says the parent misses anti-fraud fingerprinting and gives one reason: it is a constantly evolving cat-and-mouse game."
+  },
+  {
+   "id": "hn_50051351",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The dismissive 'low effort clone' judgment is backed by one observed fact: it crashes during testing."
+  },
+  {
+   "id": "hn_50051357",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "Agreement supported by one example (number-crunching apps vendor their own math library), but it depends heavily on the parent's unstated point."
+  },
+  {
+   "id": "hn_50051367",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Declines pre-installed DD-WRT routers and supports that with personal practice (building on Debian, or flashing OpenWrt on GL.Inet hardware)."
+  },
+  {
+   "id": "hn_50051372",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A bare bug observation with no judgment or argument."
+  },
+  {
+   "id": "hn_50051445",
+   "label": "analysis",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "The 'passkeys are simple' claim is developed through several connected technical points (asymmetric keys like GitHub keys, attestation's limited purpose, counters irrelevant since Apple skipped them)."
+  },
+  {
+   "id": "hn_50051458",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Supports the claim that commenters misunderstand holography by explaining the mechanism (recording phase and intensity, re-emitting the same wavefront) and why 3D is a consequence."
+  },
+  {
+   "id": "hn_50051494",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The emotional 'horrified' is tied to a checkable reason (entire project authored by Claude from a single commit, linked), though the main function is emotional."
+  },
+  {
+   "id": "hn_50051498",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The code tip is supported by one concrete reason (handles scientific notation unlike other CRTL functions) plus a verification suggestion."
+  },
+  {
+   "id": "hn_50051527",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Calls it a lost cause and gives one reason: AI is already in too many new and existing projects."
+  },
+  {
+   "id": "hn_50051578",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": true,
+   "reason": "The author contributes only one checkable fact (Claude is listed as commit author), offered as evidence for the quoted vibe-coded suspicion."
+  },
+  {
+   "id": "hn_50051609",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "The judgment that Google TV devices are bad is unsupported, and gladness is an emotional reaction; switching to Apple TV restates the judgment rather than supporting it."
+  },
+  {
+   "id": "hn_50051667",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Praises Rust macros with one reason (no separate file type or new syntax needed) and an illustrative code example."
+  },
+  {
+   "id": "hn_50051741",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The rebuttal is supported by a meaningful analogy (a CRT still displays a picture despite scanning one pixel at a time)."
+  },
+  {
+   "id": "hn_50051763",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "The feeling that TOTP is incomplete is supported by one reason: the shared key sits unencrypted in plain sight."
+  },
+  {
+   "id": "hn_50051769",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A brief conditional 'looks useful' tied to a personal goal, with little reasoning behind it."
+  },
+  {
+   "id": "hn_50051808",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Enthusiastic approval and speculative extension ideas with no supporting reasoning."
+  },
+  {
+   "id": "hn_50051846",
+   "label": "reasoned_opinion",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Endorsement backed by a decade of personal use of Lineage on cheap second-hand OnePlus phones, with a caveat."
+  },
+  {
+   "id": "hn_50051854",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A context-dependent status reply (agreed, a fix is coming) with no argument."
+  },
+  {
+   "id": "hn_50051856",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A preference for rsx backed by concrete benefits (LSP support, autoformatting) and the claim that it is more compact and readable."
+  },
+  {
+   "id": "hn_50051991",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A conditional judgment that breaking the duopoly matters little without device control and payments, supported by personal needs and a prior device trial."
+  },
+  {
+   "id": "hn_50051996",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sweeping unsupported judgment that anything not C.UTF-8 is broken."
+  },
+  {
+   "id": "hn_50052018",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported superlative preference about UK plugs."
+  },
+  {
+   "id": "hn_50052022",
+   "label": "exclude",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Factual notes about SSIs and personal past use, given as a context-dependent reply without an explicit argued position."
+  },
+  {
+   "id": "hn_50052028",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A short objection to calling a monoculture plantation a forest; the 'human made mono plantation' framing is a minimal implicit reason, not an explained one."
+  },
+  {
+   "id": "hn_50052099",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "exclude",
+   "quote_heavy": false,
+   "reason": "A short context-dependent counterpoint that supports calling the European plug 'ancient' with one checkable fact (it dates to 1929)."
+  },
+  {
+   "id": "hn_50052101",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A neutral informational inventory of which languages support a feature, with no judgment or argument."
+  },
+  {
+   "id": "hn_50052121",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A sarcastic one-line paraphrase of the policy with no supporting reasoning."
+  },
+  {
+   "id": "hn_50052200",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The puzzlement over people saying 110v/220v is backed by specific historical voltage facts that show the usage is outdated."
+  },
+  {
+   "id": "hn_50052223",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Pure nostalgic praise for the TA voiceover."
+  },
+  {
+   "id": "hn_50052229",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Rejects the video as representative with one reason (an allowed influencer filming parts of the capital) and a general pointer to escapee testimony."
+  },
+  {
+   "id": "hn_50052240",
+   "label": "analysis",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "Develops the claim that HarmonyOS broke the no-users/no-apps cycle with device counts, native app examples, Huawei staffing, AI-eased porting, and a specific Moonlight example."
+  },
+  {
+   "id": "hn_50052280",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Judges the plug overkill with one comparative reason (US uses 110-120V generally and 240V only where needed)."
+  },
+  {
+   "id": "hn_50052321",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Uses Mustache's rise and quick decline as an example plus one mechanism (you seldom switch host language but keep the templates) to argue cross-language templating isn't useful."
+  },
+  {
+   "id": "hn_50052326",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported judgment with no reasoning."
+  },
+  {
+   "id": "hn_50052403",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "Mostly technical information about SGML, with one 'hence' argument: HTML did not need its own inclusion mechanism because SGML already provided one."
+  },
+  {
+   "id": "hn_50052435",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": true,
+   "reason": "Disputes the quote with one counterexample (the method is the default for tracking across app installs)."
+  },
+  {
+   "id": "hn_50052451",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A pushback supported by one comparison (less bulky than CEE or British plugs) plus a challenge question; brief and parent-dependent."
+  },
+  {
+   "id": "hn_50052467",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A bare assertion that renting and building prices can't be compared; the renting/building distinction is stated but not explained."
+  },
+  {
+   "id": "hn_50052496",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": true,
+   "reason": "The reasoning lives in the quote; the author contributes only a straw-man jab and says they cannot parse the logic."
+  },
+  {
+   "id": "hn_50052518",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Recommends iframes with a thin justification (clunky but they do exactly what is asked), which is a minimal tradeoff rather than pure snark."
+  },
+  {
+   "id": "hn_50052521",
+   "label": "reaction",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A heated condemnation of AI 'grift', made mostly of sweeping unsupported assertions, with only a brief prescriptive idea at the end."
+  },
+  {
+   "id": "hn_50052541",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A wry hypothetical about Adobe marketing that implies a thinning moat but offers no support."
+  },
+  {
+   "id": "hn_50052549",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": true,
+   "reason": "After long quotes, the author criticizes the article's argument and gives one reason: it calls opponents predators while demanding gratitude."
+  },
+  {
+   "id": "hn_50052558",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "The author contrasts VAX's cheaper-but-worse design with IEEE 754 and explains the mechanism (user needs prioritized over vendor hardware cost) behind why the standard drove progress."
+  },
+  {
+   "id": "hn_50052571",
+   "label": "reaction",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A sarcastic quip that hints at subscription-cancellation pain without developing it."
+  },
+  {
+   "id": "hn_50052572",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "A mixed stance (concerned but accepting) backed by personal circumstance: the author's salary depends on the SaaS model."
+  },
+  {
+   "id": "hn_50052594",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The 'missing the point' claim is supported by a contrast between a full clone (Adobe does better) and a cheap feature-subset build via a ~$20 subscription."
+  },
+  {
+   "id": "hn_50052597",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "A wish about subscription software plus an ironic quip, with no argument."
+  },
+  {
+   "id": "hn_50052599",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The claim that Japanese electrical is better is supported by a list of specific features (pin sleeves, whole-home GFCI, switches) that are listed rather than developed."
+  },
+  {
+   "id": "hn_50052602",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Personal experience with TA and with watching Beyond All Reason videos supports the judgment that the alternative does not feel the same."
+  },
+  {
+   "id": "hn_50052607",
+   "label": "analysis",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "A prediction developed through connected reasons: current cloning limits tied to formats mapping C structs to disk, AI decompilation ability, and the human-to-AI capability step for obfuscation."
+  },
+  {
+   "id": "hn_50052609",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": true,
+   "reason": "After the quoted spending estimate, the author's claim that API pricing is misleading rests on one asserted reason, a 50x subsidy, and that reason is never developed."
+  },
+  {
+   "id": "hn_50052610",
+   "label": "exclude",
+   "confidence": "medium",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Recollection and comparison set up the main function, an information-seeking question about a Zig wrapper for Soy."
+  },
+  {
+   "id": "hn_50052624",
+   "label": "analysis",
+   "confidence": "low",
+   "runner_up": "reasoned_opinion",
+   "quote_heavy": false,
+   "reason": "Builds a segmented argument (casual users have OSS alternatives, professionals value company backing, UX cannot come from screenshots) to conclude the clones are pointless, though each step is only asserted."
+  },
+  {
+   "id": "hn_50052627",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Mostly snark and sweeping prediction, but offers reasons (creators draw on others' knowledge; remixing has always been part of culture)."
+  },
+  {
+   "id": "hn_50052637",
+   "label": "reasoned_opinion",
+   "confidence": "medium",
+   "runner_up": "analysis",
+   "quote_heavy": false,
+   "reason": "The pessimism about Linux phones is supported by the author's Mint experience, UX criticism, lack of app support, and a desktop-before-phone inference."
+  },
+  {
+   "id": "hn_50052642",
+   "label": "reasoned_opinion",
+   "confidence": "low",
+   "runner_up": "reaction",
+   "quote_heavy": false,
+   "reason": "Personal experience (vibe-coding replacements for trust and control) supports the stance, but most of the rest is incredulous rhetorical questions."
+  },
+  {
+   "id": "hn_50052665",
+   "label": "reaction",
+   "confidence": "high",
+   "runner_up": null,
+   "quote_heavy": false,
+   "reason": "An unsupported dismissive judgment propped up only by an analogy to cloning MS-DOS."
+  }
+ ]
+}
