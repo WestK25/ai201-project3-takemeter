@@ -81,6 +81,7 @@ def deterministic_checks(dataset, split_of):
 
 def crosscheck(dataset, blind):
     reference = {row['id']: row['label'] for row in dataset}
+    difficulty = {row['id']: row['difficulty'] for row in dataset}
     pairs = [(reference[i], blind[i]['label']) for i in reference]
     n = len(pairs)
     agree = sum(a == b for a, b in pairs)
@@ -102,6 +103,11 @@ def crosscheck(dataset, blind):
         'per_reference_label_agreement': {l: confusion[l][l] for l in LABELS},
         'analysis_reaction_two_step_disagreements': two_step,
         'blind_low_confidence_rows': sum(1 for i in reference if blind[i]['confidence'] == 'low'),
+        'agreement_by_reference_difficulty': {
+            level: {'agree': sum(1 for i in reference if difficulty[i] == level and reference[i] == blind[i]['label']),
+                    'rows': sum(1 for i in reference if difficulty[i] == level)}
+            for level in ('easy', 'medium', 'hard')
+        },
     }
 
 
@@ -116,6 +122,27 @@ def adjudication_summary(adjudicated):
         'best_label_for_reference_analysis_rows': dict(Counter(r['best_label'] for r in reference_analysis)),
         'clear_errors': [{k: r[k] for k in ('id', 'split', 'reference_label', 'best_label', 'verdict')} for r in clear],
         'clear_reference_errors_in_test': sum(1 for r in clear if r['split'] == 'test' and r['verdict'] != 'reference_supported'),
+        'blind_exclude_flags_adjudicated': sum(1 for r in adjudicated if r['blind_label'] == 'exclude'),
+        'blind_exclude_flags_upheld': sum(1 for r in adjudicated if r['blind_label'] == 'exclude' and r['best_label'] == 'exclude'),
+    }
+
+
+def provenance(dataset):
+    """How the released rows relate to the full annotation pass."""
+    initial = {r['id']: r for r in _rows(ROOT / 'data/initial_annotations.csv')}
+    audited = {r['id']: r for r in _rows(ROOT / 'data/audited_annotations.csv')}
+    released = {row['id'] for row in dataset}
+    unreleased = [i for i in audited if i not in released]
+    return {
+        'candidates_collected': len(_rows(ROOT / 'data/candidates.csv')),
+        'annotated': len(audited),
+        'labels_changed_by_first_audit': sum(initial[i]['label'] != audited[i]['label'] for i in audited),
+        'released': len(released),
+        'unreleased': len(unreleased),
+        'unreleased_label_counts': dict(Counter(audited[i]['label'] for i in unreleased)),
+        'released_rows_whose_label_differs_from_audited_source': sum(
+            row['label'] != audited[row['id']]['label'] for row in dataset
+        ),
     }
 
 
@@ -155,10 +182,12 @@ def build_report():
     if set(blind) != {row['id'] for row in dataset}:
         raise ValueError('blind labels must cover exactly the released dataset')
     manifest = json.loads((ROOT / 'artifacts/split_manifest.json').read_text())
+    source = provenance(dataset)
     return {
         'dataset_sha256': sha256(ROOT / 'data/labeled_posts.csv'),
         'dataset_matches_locked_split_manifest': sha256(ROOT / 'data/labeled_posts.csv') == manifest['dataset_sha256'],
-        'reference_labels_changed': 0,
+        'reference_labels_changed': source['released_rows_whose_label_differs_from_audited_source'],
+        'provenance': source,
         'deterministic_checks': deterministic_checks(dataset, split_of),
         'blind_crosscheck': crosscheck(dataset, blind),
         'adjudication': adjudication_summary(adjudicated),

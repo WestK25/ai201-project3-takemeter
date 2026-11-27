@@ -2,6 +2,20 @@
   "dataset_sha256": "5cf96375533113a912976d9e992056bc3e62d4b580f83c4fa97c4a7e5f9784eb",
   "dataset_matches_locked_split_manifest": true,
   "reference_labels_changed": 0,
+  "provenance": {
+    "candidates_collected": 953,
+    "annotated": 376,
+    "labels_changed_by_first_audit": 26,
+    "released": 300,
+    "unreleased": 76,
+    "unreleased_label_counts": {
+      "exclude": 43,
+      "reasoned_opinion": 17,
+      "analysis": 14,
+      "reaction": 2
+    },
+    "released_rows_whose_label_differs_from_audited_source": 0
+  },
   "deterministic_checks": {
     "rows": 300,
     "duplicate_ids": 0,
@@ -98,7 +112,21 @@
       "reaction": 88
     },
     "analysis_reaction_two_step_disagreements": 5,
-    "blind_low_confidence_rows": 67
+    "blind_low_confidence_rows": 67,
+    "agreement_by_reference_difficulty": {
+      "easy": {
+        "agree": 93,
+        "rows": 113
+      },
+      "medium": {
+        "agree": 68,
+        "rows": 137
+      },
+      "hard": {
+        "agree": 22,
+        "rows": 50
+      }
+    }
   },
   "adjudication": {
     "rows": 67,
@@ -163,7 +191,9 @@
         "verdict": "blind_supported"
       }
     ],
-    "clear_reference_errors_in_test": 1
+    "clear_reference_errors_in_test": 1,
+    "blind_exclude_flags_adjudicated": 24,
+    "blind_exclude_flags_upheld": 13
   },
   "test_sensitivity": {
     "note": "Sensitivity check only; reported metrics use the locked reference labels.",

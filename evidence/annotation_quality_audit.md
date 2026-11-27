@@ -4,7 +4,7 @@ This audit checks whether the 300 released labels in `data/labeled_posts.csv` ap
 
 - **Who did the work.** I had Claude (Anthropic) carry out the label passes. Every number below is recomputed from committed files by `python scripts/audit_annotation_quality.py`, which writes [annotation_quality_audit.json](annotation_quality_audit.json).
 - **What it measures.** Both the reference labels and the blind re-label are AI judgments. The agreement figures here measure **AI cross-model consistency with the written rules**, not human inter-annotator agreement. That stretch measure is computed separately from a real second person's labels by `scripts/compute_agreement.py`.
-- **What it changed.** Nothing. No label was changed, and the dataset hash still matches the locked split manifest (`dataset_matches_locked_split_manifest: true`).
+- **What it changed.** Nothing. Every released label still equals its audited source label (`reference_labels_changed: 0`, computed by comparing against `data/audited_annotations.csv`), and the dataset hash still matches the locked split manifest (`dataset_matches_locked_split_manifest: true`).
 
 ## What the 376 and 300 counts mean
 
@@ -95,7 +95,7 @@ These are sensitivity checks on the 45 locked test comments. They are for interp
 - **The test set itself.** The blind pass agrees with the reference on 26 / 45 test comments.
 - **The baseline's analysis misses.** The Groq baseline missed 13 of the 15 test comments labelled analysis. The blind pass labels 9 of those 13 reasoned_opinion, so the baseline's low analysis recall partly reflects the reference set's generous analysis threshold, not only model failure.
 - **The two systems against each label set.** DistilBERT agrees with the reference labels on 29 / 45 and with the blind labels on 24 / 45. The baseline agrees on 30 / 45 and 29 / 45. The fine-tuned model's macro-F1 gain partly comes from learning the reference set's analysis boundary.
-- **The fine-tuned errors.** Of its 16 errors, the blind pass sides with the model's prediction on 5 (`hn_50006780`, `hn_50036863`, `hn_50041348`, `hn_50052028`, `hn_50052200`) and with the reference on 7. That includes `hn_50052549` and `hn_50042014`, which are therefore errors under both readings.
+- **The fine-tuned errors.** Of its 16 errors, the blind pass chose the model's label on 5 (`hn_50006780`, `hn_50036863`, `hn_50041348`, `hn_50052028`, `hn_50052200`). Those may be reference-label disagreements rather than clear model mistakes, though one of them, `hn_50006780`, was adjudicated and the reference label held. The blind pass chose the reference label on 7 errors, including `hn_50052549` and `hn_50042014`, which are therefore errors under both readings.
 
 ## Decision on corrections and retraining
 
