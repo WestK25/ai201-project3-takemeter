@@ -40,7 +40,7 @@ def main():
               'predictions_sha256':sha256(ROOT/'artifacts/finetuned_predictions.csv'),
               'limitation':'Post-hoc descriptive patterns from 45 comments. Mechanism explanations are hypotheses; no statistical or causal claim.'}
     save_json(ROOT/'evidence/error_analysis.json', report)
-    text = ['# My error analysis', '', 'I used Codex to inspect the actual incorrect predictions and draft these interpretations. My own review remains recorded separately in HUMAN_REVIEW.md.', '',
+    text = ['# My error analysis', '', 'I used Codex to inspect the actual incorrect predictions and draft these interpretations. They are hypotheses about failure, not measurements, and HUMAN_REVIEW.md records how the work was divided.', '',
             f"The locked test set contains {len(errors)} errors among {len(frame)} comments.", '',
             '| Gold → prediction | Errors | Share of all errors | Share of gold class |', '|---|---:|---:|---:|']
     text += [f"| {p['gold_label']} → {p['predicted_label']} | {p['count']} | {p['fraction_of_all_errors']:.1%} | {p['fraction_of_gold_class']:.1%} |" for p in pairs]

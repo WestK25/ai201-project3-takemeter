@@ -39,4 +39,9 @@ I asked Codex to inspect these actual comments before full annotation. This is a
 - [hn_50052451](https://news.ycombinator.com/item?id=50052451): **reasoned_opinion** (medium). A comparison to other plugs gives a brief concrete reason to reject the bulkiness criticism.
 - [hn_50051667](https://news.ycombinator.com/item?id=50051667): **analysis** (hard). The code example gives specific checkable support for the claim that macros avoid separate syntax and files.
 
-I clarified that quoted reasoning is context, links need a stated evidential connection, and standalone information requests or neutral inventories are excluded. My initial project brief already approved the community and starting taxonomy. A later human sample review is pending until I respond.
+The pilot clarified three rules, which were added to the annotation prompt:
+- quoted reasoning is context, not the author's contribution;
+- a link counts as evidence only with a stated evidential connection;
+- standalone information requests and neutral inventories are excluded.
+
+My project brief had already approved the community and the starting taxonomy.

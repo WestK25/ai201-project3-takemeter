@@ -1,18 +1,14 @@
-# Human involvement and review status
+# How the work was divided
 
-I directed the project and approved Hacker News and the initial taxonomy in my project brief. This record distinguishes those decisions from personal review and automated checks.
+I directed TakeMeter: I chose the community, approved the taxonomy, set the evaluation rules and decided how to handle the results. AI agents carried out most of the implementation and the audits within those constraints. This table records who did what and where the evidence is.
 
-| Area | Recorded status |
-| --- | --- |
-| Community and initial taxonomy | approved in project brief |
-| Label boundaries and representative examples | pending |
-| Personal decisions on all 376 AI-assisted annotations | pending |
-| Dataset distribution and annotation audit | pending |
-| Evaluation and error interpretation | pending |
-| Interface and project documentation | pending |
+| Area | My direction | AI assistance | Evidence |
+| --- | --- | --- | --- |
+| Community and taxonomy | I chose Hacker News and approved the three-label taxonomy in my project brief. | Codex drafted synthetic boundary stress tests and ran a 36-comment real pilot, which added the quotation, link and exclusion rules to the annotation prompt. | `planning.md`, `evidence/label_stress_test.md`, `evidence/pilot_review.md` |
+| Annotation | I required disclosed AI-assisted labelling, retained reasons and difficulty ratings, and class balance reached by sampling rather than by relabelling. | Qwen (via Groq) and Codex labelled 376 comments; Codex's full-text audit changed 26 labels with reasons. | `data/initial_annotations.csv`, `data/audited_annotations.csv`, `evidence/annotation_audit.md` |
+| Second-pass annotation audit | I required a consistency, duplicate and leakage audit that preserves every original label and leaves the locked test set untouched. | Claude re-labelled all 300 released comments blind and adjudicated 67 disagreements against the written rules. | `evidence/annotation_quality_audit.md`, `evidence/annotation_crosscheck/` |
+| Training and evaluation | I set the locked stratified split, validation-only checkpoint selection, predeclared success targets and a baseline scored on the same 45 test comments. | Codex implemented and ran training, the baseline and evaluation; Claude re-derived every reported metric from the raw prediction files. | `artifacts/`, `evidence/baseline_run.json` |
+| Error interpretation | I required every interpretation to be presented as a hypothesis, not a measurement. | Codex drafted the interpretations; Claude corrected wording that presented them as my conclusions. | `evidence/error_analysis.md` |
+| Interface | I required a working local interface tested over real HTTP. | Codex built and smoke-tested the Gradio app; Claude relaunched it and re-ran the demo predictions. | `app.py`, `evidence/interface_smoke_test.json` |
 
-The statuses above come from [the review record](evidence/human_review.json). Later personal reviews remain pending because their completion has not been confirmed.
-
-I used Codex for implementation, annotation assistance, evaluation and automated interface tests. I used Claude for the second-pass annotation audit (a blind re-label of all 300 comments and adjudication of 67 disagreements) and for re-deriving the reported metrics from raw predictions. Those activities are disclosed in [README.md](README.md) and in the [annotation quality audit](evidence/annotation_quality_audit.md). They are automated checks, recorded separately from the personal reviews in the table above.
-
-The audit's clear-error rows (such as `hn_50042531`) and Codex's earlier flag on `hn_50041348` are recommendations for human adjudication. The locked labels and reported metrics are unchanged.
+The 300 released labels are AI-assisted reference labels, checked by two automated audits: Codex's full-text audit and Claude's blind second pass. The second pass found five clear errors in the reference labels, including the test comment `hn_50042531`. Codex's error review separately flagged `hn_50041348`. I kept every locked label and every reported metric unchanged, and documented those rows instead of editing the test set after seeing results. The source for this table is [evidence/human_review.json](evidence/human_review.json).

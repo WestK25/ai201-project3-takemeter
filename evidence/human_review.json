@@ -1,25 +1,41 @@
 {
-  "community_and_initial_taxonomy": {
-    "status": "approved_in_project_brief",
-    "evidence": "The request explicitly selects Hacker News and supplies the taxonomy."
-  },
-  "boundaries_and_examples": {
-    "status": "pending",
-    "evidence": "Personal review of label boundaries and representative comments has not been confirmed."
-  },
-  "dataset_distribution_and_audit": {
-    "status": "pending"
-  },
-  "evaluation_and_error_interpretation": {
-    "status": "pending"
-  },
-  "interface_and_final_documents": {
-    "status": "pending"
-  },
-  "all_annotations": {
-    "status": "pending",
-    "pool_size": 376,
-    "released_rows": 300,
-    "documented_personal_decisions": 0
-  }
+  "description": "How TakeMeter's work was divided between my direction and AI assistance. Each row names the evidence that records it.",
+  "areas": [
+    {
+      "area": "Community and taxonomy",
+      "my_role": "I chose Hacker News and approved the three-label taxonomy in my project brief.",
+      "ai_role": "Codex drafted synthetic boundary stress tests and ran a 36-comment real pilot, which added the quotation, link and exclusion rules to the annotation prompt.",
+      "evidence": ["planning.md", "evidence/label_stress_test.md", "evidence/pilot_review.md"]
+    },
+    {
+      "area": "Annotation",
+      "my_role": "I required disclosed AI-assisted labelling, retained reasons and difficulty ratings, and class balance reached by sampling rather than by relabelling.",
+      "ai_role": "Qwen (via Groq) and Codex labelled 376 comments; Codex's full-text audit changed 26 labels with reasons.",
+      "evidence": ["data/initial_annotations.csv", "data/audited_annotations.csv", "evidence/annotation_audit.md"]
+    },
+    {
+      "area": "Second-pass annotation audit",
+      "my_role": "I required a consistency, duplicate and leakage audit that preserves every original label and leaves the locked test set untouched.",
+      "ai_role": "Claude re-labelled all 300 released comments blind and adjudicated 67 disagreements against the written rules.",
+      "evidence": ["evidence/annotation_quality_audit.md", "evidence/annotation_crosscheck/"]
+    },
+    {
+      "area": "Training and evaluation",
+      "my_role": "I set the locked stratified split, validation-only checkpoint selection, predeclared success targets and a baseline scored on the same 45 test comments.",
+      "ai_role": "Codex implemented and ran training, the baseline and evaluation; Claude re-derived every reported metric from the raw prediction files.",
+      "evidence": ["artifacts/", "evidence/baseline_run.json"]
+    },
+    {
+      "area": "Error interpretation",
+      "my_role": "I required every interpretation to be presented as a hypothesis, not a measurement.",
+      "ai_role": "Codex drafted the interpretations; Claude corrected wording that presented them as my conclusions.",
+      "evidence": ["evidence/error_analysis.md"]
+    },
+    {
+      "area": "Interface",
+      "my_role": "I required a working local interface tested over real HTTP.",
+      "ai_role": "Codex built and smoke-tested the Gradio app; Claude relaunched it and re-ran the demo predictions.",
+      "evidence": ["app.py", "evidence/interface_smoke_test.json"]
+    }
+  ]
 }

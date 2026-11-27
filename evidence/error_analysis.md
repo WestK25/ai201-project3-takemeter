@@ -1,6 +1,6 @@
 # My error analysis
 
-I used Codex to inspect the actual incorrect predictions and draft these interpretations. My own review remains recorded separately in HUMAN_REVIEW.md.
+I used Codex to inspect the actual incorrect predictions and draft these interpretations. They are hypotheses about failure, not measurements, and HUMAN_REVIEW.md records how the work was divided.
 
 The locked test set contains 16 errors among 45 comments.
 

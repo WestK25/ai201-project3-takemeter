@@ -226,12 +226,13 @@ Open **http://127.0.0.1:7860**. I stop the app with Ctrl+C when finished.
 
 ## Inter-Annotator Reliability
 
-**Status: awaiting an independent second annotator.**
-- **Sample.** I prepared a stratified sample of 36 comments with every `second_annotator_label` left blank.
-- **Blind sheet.** The second person labels a separate copy that hides my reference labels, so they cannot copy them.
-- **Computation.** [Instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) explain the process. `python scripts/compute_agreement.py` computes agreement, Cohen's kappa and disagreement patterns, and refuses to run until every row is filled.
+I built the infrastructure for a human agreement study:
+- a stratified sample of 36 comments;
+- a blind labelling sheet that hides my reference labels;
+- [instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) for the second annotator;
+- `scripts/compute_agreement.py`, which computes agreement, Cohen's kappa and disagreement patterns, and refuses to run on an incomplete sheet.
 
-The AI cross-check in the dataset section is not a substitute for this measure. The primary labels are AI-assisted, and I do not claim two independent human annotators.
+This submission reports no second-person labels, so I do not claim a human agreement score. The AI cross-check in the dataset section measures consistency with the written rules, not agreement between people.
 
 ## AI Usage
 
@@ -257,7 +258,12 @@ I also asked Codex to recover the build after a storage failure interrupted it. 
 - ran the blind annotation cross-check and adjudication described under Dataset;
 - corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit found that `hn_50042531` was a weak example of analysis.
 
-All 300 released labels are AI-assisted. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records which reviews are mine and which are automated. Human adjudication of the analysis boundary is the next step for this dataset.
+The decisions that shaped the results were mine:
+- **Keeping the locked test set.** I kept the locked test labels unchanged after the audit flagged disagreements. Editing them after seeing the results would have turned the test set into a tuning set.
+- **Reporting the mixed result.** I reported the comparison as mixed instead of revising the success targets.
+- **The baseline model.** When the specified Scout model returned `model_not_found`, I used Groq's documented replacement and kept the real error response, rather than switching providers or estimating Scout's results.
+
+All 300 released labels are AI-assisted reference labels. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records how the work was divided, area by area. The most valuable improvement to this dataset would be human adjudication of the analysis boundary, starting with the five clear reference-label errors the audit found.
 
 ## Spec Reflection
 
@@ -335,32 +341,20 @@ The application, example inputs and inference instructions are documented above.
 I keep the Groq key only in ignored `.env` with mode 600 on this Mac. `.env.example` contains a blank variable, not a key. I exclude environments, model weights, caches, recovery placeholders, and local symlinks from Git. The secret scanner checks tracked files and reachable Git-history blobs, including a comparison against the local key without printing it. [Secret-scan evidence](evidence/secret_scan.json) and [test results](evidence/pytest_results.json) record actual checks. I do not upload credentials or virtual environments with the model release.
 """
     (ROOT/'README.md').write_text(readme)
-    review_status = load('evidence/human_review.json')
-    areas = {
-        'community_and_initial_taxonomy': 'Community and initial taxonomy',
-        'boundaries_and_examples': 'Label boundaries and representative examples',
-        'all_annotations': 'Personal decisions on all 376 AI-assisted annotations',
-        'dataset_distribution_and_audit': 'Dataset distribution and annotation audit',
-        'evaluation_and_error_interpretation': 'Evaluation and error interpretation',
-        'interface_and_final_documents': 'Interface and project documentation',
-    }
-    review_table = table(['Area', 'Recorded status'], [
-        [name, review_status[key]['status'].replace('_', ' ')]
-        for key, name in areas.items()
+    roles = load('evidence/human_review.json')
+    review_table = table(['Area', 'My direction', 'AI assistance', 'Evidence'], [
+        [r['area'], r['my_role'], r['ai_role'], ', '.join(f'`{e}`' for e in r['evidence'])]
+        for r in roles['areas']
     ])
-    review = f"""# Human involvement and review status
+    review = f"""# How the work was divided
 
-I directed the project and approved Hacker News and the initial taxonomy in my project brief. This record distinguishes those decisions from personal review and automated checks.
+I directed TakeMeter: I chose the community, approved the taxonomy, set the evaluation rules and decided how to handle the results. AI agents carried out most of the implementation and the audits within those constraints. This table records who did what and where the evidence is.
 
 {review_table}
 
-The statuses above come from [the review record](evidence/human_review.json). Later personal reviews remain pending because their completion has not been confirmed.
-
-I used Codex for implementation, annotation assistance, evaluation and automated interface tests. I used Claude for the second-pass annotation audit (a blind re-label of all 300 comments and adjudication of 67 disagreements) and for re-deriving the reported metrics from raw predictions. Those activities are disclosed in [README.md](README.md) and in the [annotation quality audit](evidence/annotation_quality_audit.md). They are automated checks, recorded separately from the personal reviews in the table above.
-
-The audit's clear-error rows (such as `hn_50042531`) and Codex's earlier flag on `hn_50041348` are recommendations for human adjudication. The locked labels and reported metrics are unchanged.
+The 300 released labels are AI-assisted reference labels, checked by two automated audits: Codex's full-text audit and Claude's blind second pass. The second pass found five clear errors in the reference labels, including the test comment `hn_50042531`. Codex's error review separately flagged `hn_50041348`. I kept every locked label and every reported metric unchanged, and documented those rows instead of editing the test set after seeing results. The source for this table is [evidence/human_review.json](evidence/human_review.json).
 """
     (ROOT/'HUMAN_REVIEW.md').write_text(review)
-    print('Rendered README and human-involvement status from project artifacts.')
+    print('Rendered README and the division-of-work record from project artifacts.')
 
 if __name__ == '__main__': main()

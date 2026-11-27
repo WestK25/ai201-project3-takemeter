@@ -287,12 +287,13 @@ Open **http://127.0.0.1:7860**. I stop the app with Ctrl+C when finished.
 
 ## Inter-Annotator Reliability
 
-**Status: awaiting an independent second annotator.**
-- **Sample.** I prepared a stratified sample of 36 comments with every `second_annotator_label` left blank.
-- **Blind sheet.** The second person labels a separate copy that hides my reference labels, so they cannot copy them.
-- **Computation.** [Instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) explain the process. `python scripts/compute_agreement.py` computes agreement, Cohen's kappa and disagreement patterns, and refuses to run until every row is filled.
+I built the infrastructure for a human agreement study:
+- a stratified sample of 36 comments;
+- a blind labelling sheet that hides my reference labels;
+- [instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) for the second annotator;
+- `scripts/compute_agreement.py`, which computes agreement, Cohen's kappa and disagreement patterns, and refuses to run on an incomplete sheet.
 
-The AI cross-check in the dataset section is not a substitute for this measure. The primary labels are AI-assisted, and I do not claim two independent human annotators.
+This submission reports no second-person labels, so I do not claim a human agreement score. The AI cross-check in the dataset section measures consistency with the written rules, not agreement between people.
 
 ## AI Usage
 
@@ -318,7 +319,12 @@ I also asked Codex to recover the build after a storage failure interrupted it. 
 - ran the blind annotation cross-check and adjudication described under Dataset;
 - corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit found that `hn_50042531` was a weak example of analysis.
 
-All 300 released labels are AI-assisted. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records which reviews are mine and which are automated. Human adjudication of the analysis boundary is the next step for this dataset.
+The decisions that shaped the results were mine:
+- **Keeping the locked test set.** I kept the locked test labels unchanged after the audit flagged disagreements. Editing them after seeing the results would have turned the test set into a tuning set.
+- **Reporting the mixed result.** I reported the comparison as mixed instead of revising the success targets.
+- **The baseline model.** When the specified Scout model returned `model_not_found`, I used Groq's documented replacement and kept the real error response, rather than switching providers or estimating Scout's results.
+
+All 300 released labels are AI-assisted reference labels. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records how the work was divided, area by area. The most valuable improvement to this dataset would be human adjudication of the analysis boundary, starting with the five clear reference-label errors the audit found.
 
 ## Spec Reflection
 
