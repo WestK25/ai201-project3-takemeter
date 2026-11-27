@@ -13,4 +13,6 @@ I directed the project and approved Hacker News and the initial taxonomy in my p
 
 The statuses above come from [the review record](evidence/human_review.json). Later personal reviews remain pending because their completion has not been confirmed.
 
-I used Codex for implementation, annotation audits, evaluation, and automated interface tests. Those activities are disclosed in [README.md](README.md) and the annotation and error-analysis evidence. They do not establish that I personally reviewed every row or independently verified every annotation. The reference-label concern about `hn_50041348` remains documented in README.md; the locked labels and reported metrics are unchanged.
+I used Codex for implementation, annotation assistance, evaluation and automated interface tests. I used Claude for the second-pass annotation audit (a blind re-label of all 300 comments and adjudication of 67 disagreements) and for re-deriving the reported metrics from raw predictions. Those activities are disclosed in [README.md](README.md) and in the [annotation quality audit](evidence/annotation_quality_audit.md). They are automated checks, recorded separately from the personal reviews in the table above.
+
+The audit's flagged rows, including `hn_50041348` and `hn_50042531`, are recommendations for human adjudication. The locked labels and reported metrics are unchanged.

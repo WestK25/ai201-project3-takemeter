@@ -2,9 +2,17 @@
 
 ## Project Overview
 
-I built TakeMeter to classify the depth of support in Hacker News comments as `analysis`, `reasoned_opinion`, or `reaction`. I directed an AI-assisted workflow for collection, annotation, local DistilBERT fine-tuning, a zero-shot Groq comparison, and a working Gradio interface. My final test accuracy is **64.44%** and macro-F1 is **0.6375**. The comparison is mixed; I do not claim that fine-tuning improved every metric.
+TakeMeter classifies how well a Hacker News comment supports its point. There are three labels: `analysis` (developed reasoning or evidence), `reasoned_opinion` (a position with at least one real reason) and `reaction` (judgment, emotion or snark with little support). The project covers:
+- a 300-comment dataset collected from the official Hacker News API;
+- DistilBERT fine-tuned locally on Apple Silicon;
+- a zero-shot Groq baseline scored on the same locked test set;
+- a working Gradio interface.
 
-I approved the community and starting taxonomy in my project brief. Codex performed the implementation, annotation audits, calculations, and automated interface tests. My later personal reviews are still recorded as pending in [HUMAN_REVIEW.md](HUMAN_REVIEW.md); I have not claimed that I reviewed every row or personally ran every command.
+**Results.** Fine-tuned DistilBERT reached **64.44%** accuracy and **0.6375** macro-F1. The baseline reached 66.67% accuracy but only 0.5894 macro-F1, because it rarely predicted analysis. The result is mixed, and I report it that way.
+
+**Annotation audit.** A second-pass audit then showed why the middle of the scale is hard. A blind re-label agreed with the reference labels on only 28 of 100 analysis comments. Part of the analysis class therefore reflects a more generous threshold than my written definition.
+
+**How the work was split.** I directed the project from problem definition to evaluation. I chose the community and approved the taxonomy and its decision rules. I required real source data, a test set locked before training and used once, a baseline scored on the same comments, and evidence for every reported number. AI coding agents did the implementation and audits under that direction, and [AI Usage](#ai-usage) separates their work from mine.
 
 ## Community Choice
 
@@ -36,29 +44,52 @@ I collected 953 usable candidate comments from 32 stories through top, best, Ask
 
 I used Qwen through Groq for 170 initial annotations and Codex for another 206 after an API limit interrupted annotation. Codex inspected 36 real pilot comments before the full pass and reviewed 86 comments in total, recording 26 label corrections. Of the 300 selected rows, 144 began with Qwen labels and 156 with Codex labels; all 300 are disclosed as AI-assisted. Codex retained 79 reviewed examples and filled each class to 100 with seed-42 sampling. I did not relabel comments merely to fill a quota. [Annotation audit](evidence/annotation_audit.md), [provenance](evidence/annotation_provenance.json), and [full labeled CSV](data/labeled_posts.csv) preserve this process.
 
-My labels are AI-assisted reference labels, not independently established human ground truth. The balanced sample is artificial, and deliberately retaining reviewed cases affects its composition. Personal review is pending. I preserve uncertainty and do not treat the automated audit as human involvement.
+These are AI-assisted reference labels, not independently established human ground truth. The balanced 100/100/100 sample is a design choice, not the community's natural mix, and deliberately retaining reviewed cases affects its composition.
 
 The locked stratified seed-42 split is **210 train / 45 validation / 45 test**, with 70/15/15 examples per class. IDs and SHA-256 hashes are in [the manifest](artifacts/split_manifest.json). There is no row overlap, but 24 stories appear in both train and test, so this evaluates held-out comments rather than unseen-story generalization.
 
+### Second-pass annotation audit
+
+I wanted to know whether the labels apply my written rules consistently, so I had Claude carry out a blind second pass:
+1. **Blind re-label.** Claude re-labelled all 300 comments using only the comment text and the annotation rules. It never saw the reference labels.
+2. **Adjudication.** It then adjudicated 67 of the disagreements against the written definitions.
+
+Both passes are AI, so this measures consistency with the rules, not human agreement. The [audit report](evidence/annotation_quality_audit.md) has the full method and every adjudicated row.
+
+- **Overall agreement.** 183/300 (61.00%), Cohen's κ 0.4375.
+- **Reaction is stable; analysis is not.** The blind pass agreed on 88/100 reaction comments but only 28/100 analysis comments. It moved 63 analysis comments to reasoned_opinion. Only 5 disagreements jump directly between analysis and reaction.
+- **Adjudication.** Of 31 adjudicated comments labelled analysis, 5 kept analysis and 20 fit reasoned_opinion better. The reference pass tends to treat several short, unconnected reasons, one statistic or a link as analysis, which the written rules do not allow. 6 of the 67 rows are clear errors (5 in the reference labels, one of them the test comment `hn_50042531`). The rest are boundary judgments.
+- **No duplicates or leakage.** There are no duplicate IDs, no exact or near-duplicate texts, and no 8-word span shared across splits. The dataset hash still matches the locked split manifest.
+- **Length tracks the labels.** Median length is 73 words for analysis, 34 for reasoned_opinion and 16 for reaction, so a model can partly learn length instead of support.
+
+**Why I did not change labels or retrain.** I changed no label and did not retrain, for three reasons:
+- The disagreements are AI-versus-AI judgments. They show where human adjudication is needed, not which label is right.
+- Applying the stricter reading would shrink the analysis class enough to require new collection, not just relabelling.
+- Editing test labels after seeing results would invalidate the evaluation.
+
+Any corrected dataset will be a separate experiment with a fresh, untouched test set.
+
 ## Difficult Annotation Cases
 
-I used AI assistance to identify and explain these real boundary cases. My own review remains pending.
+These real boundary cases were identified with AI assistance. Each shows how the author-contribution rule decides the label.
 
 ### hn_50052496: `reaction`
 
 OP isn't just making a straw man argument, they're making the entire straw family. > Those defending the poor performance of vibe coded apps have parroted the famous lines AI guys used in the past - “It is only days old” and “this is the worst it gets”. They make the mistake of equating human app development time with generative AI development time (hundreds of times faster). A vibe coded app is, in human hours, not only a few days old but closer to two or three years old. If a brush engine or transform tool works badly after the human equivalent of three years of development that is a demonstration of bad planning or an AI model not doing a good job. I legitimately cannot parse the logic behind this argument.
 
-My AI-assisted annotation decision: The long reasoning belongs to the quoted opponent; the author adds ridicule and says the logic is unparseable. [Source](https://news.ycombinator.com/item?id=50052496).
+AI-assisted annotation decision: The long reasoning belongs to the quoted opponent; the author adds ridicule and says the logic is unparseable. [Source](https://news.ycombinator.com/item?id=50052496).
 ### hn_50052518: `reasoned_opinion`
 
 Can I introduce you to iframes? Clunky but they do exactly what you are asking for.
 
-My AI-assisted annotation decision: The recommendation includes a brief functional reason and a clunkiness caveat, without a mechanism. [Source](https://news.ycombinator.com/item?id=50052518).
+AI-assisted annotation decision: The recommendation includes a brief functional reason and a clunkiness caveat, without a mechanism. [Source](https://news.ycombinator.com/item?id=50052518).
 ### hn_50049573: `analysis`
 
 It’s a question of entropy. If your device is unusual in detectable ways, then the fingerprint has high entropy. But on my iPhone I suspect most of the things being fingerprinted are the same. How many other people get “smug koala”?
 
-My AI-assisted annotation decision: A mechanism links detectability, entropy and shared iPhone properties to fingerprint uniqueness. [Source](https://news.ycombinator.com/item?id=50049573).
+AI-assisted annotation decision: A mechanism links detectability, entropy and shared iPhone properties to fingerprint uniqueness. [Source](https://news.ycombinator.com/item?id=50049573).
+
+The second-pass audit agrees with the first two decisions. `hn_50049573` is genuinely two-sided: both the blind pass and the adjudication read its single entropy mechanism as one meaningful reason (reasoned_opinion) rather than developed analysis. That is exactly the boundary this section illustrates.
 
 ## Fine-Tuning Pipeline
 
@@ -82,6 +113,12 @@ My [exact prompt](prompts/baseline_prompt.txt) contains only the taxonomy and st
 | Fine-tuned DistilBERT | 64.44% | 0.6330 | 0.6444 | 0.6375 |
 
 Fine-tuning changed accuracy by **-2.22 percentage points** and macro-F1 by **+0.0480**. DistilBERT got **29/45** correct; the baseline got **30/45**. I improved balance across class F1 scores while losing one correct prediction overall. The baseline rarely selected analysis: its analysis recall was 2/15, versus 12/15 for DistilBERT. These small-sample differences do not establish statistical superiority.
+
+**The annotation audit changes how I read that gap.**
+- The baseline missed 13 of the test comments labelled analysis, and the blind re-label also called 9 of those 13 reasoned_opinion. Part of the baseline's low analysis recall therefore reflects the reference set's generous analysis threshold, not only model failure.
+- Measured against the blind labels instead of the reference labels, the baseline agrees on 29/45 test comments and DistilBERT on 24/45. The fine-tuned model's macro-F1 gain partly comes from learning the reference set's boundary.
+
+This is a sensitivity check only. The reported metrics use the locked reference labels.
 
 My predeclared accuracy >=0.70, macro-F1 >=0.68, and every-class F1 >=0.55 targets were **not met**. Dataset balance and the confidence-ordering target were met. I report the misses rather than revising the targets or test labels after seeing results. [Full comparison](artifacts/evaluation_results.json).
 
@@ -110,7 +147,9 @@ Rows are reference labels and columns are predictions. Counts sum to 45.
 
 ## Error Analysis
 
-I used Codex to inspect all **16 real wrong predictions** and draft the following interpretations. These explanations are hypotheses about failure, not measurements of the model's internal causes. [All errors](artifacts/errors.csv) and [detailed report](evidence/error_analysis.md) preserve the complete evidence.
+I used Codex to inspect all **16 real wrong predictions** and draft the interpretations below. They are hypotheses about failure, not measurements of the model's internal causes. [All errors](artifacts/errors.csv) and the [detailed report](evidence/error_analysis.md) preserve the complete evidence.
+
+The blind re-label sided with the model's prediction on 5 of the 16 errors, including `hn_50052200` below. Some of these "errors" are therefore disagreements with the reference label rather than clear model mistakes. `hn_50052549` and `hn_50042014` are errors under both annotation passes.
 
 ### hn_50052200
 
@@ -181,7 +220,7 @@ The clearest pattern in the counts was the middle class: **9/15 reasoned_opinion
 
 The [error report](evidence/error_analysis.json) also quantifies length, quotation, and difficulty groups. These exploratory patterns come from 45 examples and are not causal claims. The next step would be to collect independently reviewed middle-class and quote-heavy examples, then use a new untouched test set for any revised model.
 
-Codex's error review also flagged a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule. The locked labels and reported metrics were left unchanged, and the comment is flagged for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
+Codex's error review also flagged a plausible reference-label issue: `hn_50041348` praises a guide and reports a concrete working 500 MB model, yet its locked label is reaction. Reasoned_opinion is defensible under the personal-example rule, and the blind re-label also chose reasoned_opinion. The locked labels and reported metrics were left unchanged, and the comment is flagged for human adjudication. This is a limitation of the AI-assisted reference set, not proof that every disagreement is a model error.
 
 ## Confidence Calibration
 
@@ -210,17 +249,33 @@ I reran these exact real comments using the current selected checkpoint. Full te
 | hn_50009901 | reaction | reaction | 0.8149 | True |
 | hn_50052200 | analysis | reasoned_opinion | 0.5951 | False |
 
-**Why one correct prediction worked.** `hn_50009901` ("You are a decent person. Bravo.") is pure approval with no reason, example, or evidence, which is exactly the reaction definition. The model put 0.8149 on reaction, 0.1470 on reasoned_opinion and 0.0382 on analysis, its most confident call among these samples. Nothing in the text resembles the support the other two labels require, so the middle-class ambiguity behind most errors does not arise. The correct analysis example, `hn_50042531`, is a useful contrast: a traffic statistic, named companies and a source link meet the evidence rule, yet the model was only 0.5270 confident, with 0.3429 on reasoned_opinion. That narrow margin matches the systematic error pattern above. These readings compare outputs with the taxonomy; they do not measure which tokens drove each prediction.
+**Why one correct prediction worked.** `hn_50009901` ("You are a decent person. Bravo.") is pure approval with no reason, example, or evidence, which is exactly the reaction definition. The model put 0.8149 on reaction, 0.1470 on reasoned_opinion and 0.0382 on analysis, its most confident call among these samples. Nothing in the text resembles the support the other two labels require, so the middle-class ambiguity behind most errors does not arise. Both annotation passes agree on reaction.
+
+`hn_50042531` matches its reference label, but it is a weak example of analysis. The model was only 0.5270 confident, with 0.3429 on reasoned_opinion. The annotation audit judged its reference label a clear error: one traffic statistic and a link, with no stated conclusion, fit exclude better than analysis.
+
+A stronger correct analysis prediction is the test comment `hn_50051458` (analysis 0.8815, reasoned_opinion 0.0872, reaction 0.0313). It explains that a hologram records phase as well as intensity, then derives the "3D picture" property as a consequence of re-emitting the same light. That is a mechanism tied to a conclusion, and the reference label, the blind re-label and the model all agree.
+
+These readings compare outputs with the taxonomy; they do not measure which tokens drove each prediction.
 
 ## What the Model Learned vs What I Intended
 
-My goal was reasoning depth, not sentiment, topic, length, or truth. The confusion matrix suggests the model learned a useful separation between substantial analysis and unsupported reaction, but not a stable middle boundary. The concise historical-evidence error and the quote-heavy overconfident error show why surface form can still interfere. That interpretation remains a hypothesis; I did not run causal attribution experiments. A bigger, independently reviewed dataset and story-disjoint evaluation would provide stronger evidence than optimizing this small test set.
+My goal was reasoning depth, not sentiment, topic, length, or truth. The confusion matrix suggests the model learned a useful separation between substantial analysis and unsupported reaction, but not a stable middle boundary. The concise historical-evidence error and the quote-heavy overconfident error show why surface form can still interfere.
+
+The annotation audit points to two specific gaps between what I intended and what the training data taught:
+- The reference analysis class is broader than my written definition.
+- Comment length tracks the labels closely (median 73, 34 and 16 words).
+
+Part of what the model learned may therefore be "long, multi-claim comment" rather than "developed support". That interpretation remains a hypothesis; I did not run causal attribution experiments.
+
+Two things would give stronger evidence than optimizing this small test set:
+- length-matched contrast examples and a human-adjudicated analysis boundary;
+- a story-disjoint evaluation.
 
 ## Deployed Interface
 
 I implemented and locally deployed `app.py` with Gradio. It accepts a new comment and shows the predicted label, softmax confidence, all three probabilities, and a truncation notice. Empty input produces a clear error. The interface classifies wording and does not fact-check it.
 
-Codex launched the real HTTP server, exercised its prediction endpoint on the four current-model demo examples, checked empty-input handling, and stopped it cleanly. [Smoke-test evidence](evidence/interface_smoke_test.json) records the results. **This is a tested local deployment; no persistent public hosted endpoint is claimed.** If the instructor interprets this stretch as requiring public hosting, that additional interpretation is not fulfilled by a local URL.
+Codex launched the real HTTP server, exercised its prediction endpoint on the four current-model demo examples, checked empty-input handling, and stopped it cleanly. [Smoke-test evidence](evidence/interface_smoke_test.json) records the results. This is a tested local deployment, not a hosted public endpoint.
 
 ```bash
 # Run from the root of the TakeMeter checkout.
@@ -232,21 +287,52 @@ Open **http://127.0.0.1:7860**. I stop the app with Ctrl+C when finished.
 
 ## Inter-Annotator Reliability
 
-**PENDING — real second-person labels required.** I prepared 36 examples and left every `second_annotator_label` blank. I will give the independent person the blind sheet so they cannot copy my reference labels. [Instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) explain the process and `python scripts/compute_agreement.py` computes agreement, Cohen's kappa, and disagreement patterns only when the sample is complete. The primary labels are AI-assisted; I do not claim two independent human annotators.
+**Status: awaiting an independent second annotator.**
+- **Sample.** I prepared a stratified sample of 36 comments with every `second_annotator_label` left blank.
+- **Blind sheet.** The second person labels a separate copy that hides my reference labels, so they cannot copy them.
+- **Computation.** [Instructions](INTER_ANNOTATOR_INSTRUCTIONS.md) explain the process. `python scripts/compute_agreement.py` computes agreement, Cohen's kappa and disagreement patterns, and refuses to run until every row is filled.
+
+The AI cross-check in the dataset section is not a substitute for this measure. The primary labels are AI-assisted, and I do not claim two independent human annotators.
 
 ## AI Usage
 
-I directed the project, approved Hacker News and the taxonomy in my brief, required real source data and test evidence, and asked Codex to recover the storage-interrupted build. Codex wrote substantial code and documentation, ran commands, and performed the automated analysis. I did not personally write all code or manually label all 300 comments.
+I directed the project and set the constraints the AI agents worked under:
+- Hacker News as the community, and the three-label taxonomy;
+- real source data with traceable IDs;
+- predeclared success targets;
+- a test set locked before training and used once;
+- the same 45 test comments for both systems;
+- evidence for every reported number.
 
-I used AI in three concrete ways. First, I requested synthetic boundary stress tests and a 36-comment real pilot; the resulting rule distinguishes the author's own reasoning from quotations and excludes pure information requests. Second, I requested annotation assistance: Qwen and Codex supplied initial labels, and Codex's full-text audit changed 26 labels with retained reasons. Third, I requested actual error-pattern analysis; the retained finding is supported by the 9/15 reasoned_opinion failure count, while mechanism explanations stay explicitly tentative. The scripts and provenance distinguish these AI actions from my own later review.
+I also asked Codex to recover the build after a storage failure interrupted it. AI agents did most of the implementation within those constraints.
 
-My personal review is pending. I have 376 AI-assisted annotation decisions to inspect, including the 300 comments in the released dataset. I will record confirmations or corrections by comment ID and keep any revised evaluation separate from the original experiment. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records confirmed responsibilities and current review status separately from automated checks.
+**Codex (OpenAI)** wrote the collection, annotation, training, evaluation and interface code, ran the experiments, and drafted much of the documentation. Three specific uses:
+1. **Boundary stress tests and a pilot.** Codex produced synthetic boundary stress tests and ran a 36-comment real pilot. The resulting rule judges the author's own reasoning rather than quoted text, and excludes pure information requests.
+2. **Annotation assistance.** Qwen (via Groq) and Codex supplied the initial labels. Codex's full-text audit then changed 26 labels, keeping the reasons.
+3. **Error-pattern analysis.** The retained finding is backed by the 9/15 reasoned_opinion failure count. Mechanism explanations stay explicitly tentative.
+
+**Claude (Anthropic)** audited the finished project:
+- re-derived every reported metric, both confusion matrices and the ECE from the raw prediction files;
+- confirmed that both systems scored the same 45 test IDs in the same order;
+- reran the saved checkpoint on the demo comments (for example, `hn_50009901` → reaction, 0.8149);
+- ran the blind annotation cross-check and adjudication described under Dataset;
+- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit showed that `hn_50042531` was a weak example of analysis.
+
+All 300 released labels are AI-assisted. [HUMAN_REVIEW.md](HUMAN_REVIEW.md) records which reviews are mine and which are automated. Human adjudication of the analysis boundary is the next step for this dataset.
 
 ## Spec Reflection
 
 The spec helped me separate planning, data, training, and evidence: I committed planning in `b9d7330` before committing the final dataset in `1c1103d`, then locked splits and checkpoint selection before final testing. The numerical confusion matrix and real error requirement kept the report grounded in actual outputs.
 
-My clearest divergence is the unavailable Scout model; I retained the account's real error and used Groq's documented replacement. I also adjusted microbatching and padding after memory failures, while keeping validation-only selection. My results missed the initial quality targets, and independent human review is not complete. I would rather document those limitations than imply the assignment guaranteed a strong classifier.
+My clearest divergence is the unavailable Scout model; I retained the account's real error and used Groq's documented replacement. I also adjusted microbatching and padding after memory failures, while keeping validation-only selection.
+
+My results missed the initial quality targets, and the annotation audit showed that my analysis definition was applied more generously than written. I would rather document those limitations than present a stronger classifier than the evidence supports.
+
+If I repeated the project, I would change two things before the full annotation pass:
+- put two or three contrastive examples per boundary directly into the annotation prompt;
+- have a person label a calibration batch first.
+
+The audit shows that the written definition alone did not pin down what "developed" support means.
 
 ## Reproduction
 
@@ -267,7 +353,10 @@ python -m pytest -q
 python app.py
 ```
 
-To repeat the artifact-producing checks in a disposable checkout, I run `python scripts/validate_dataset.py` and `python scripts/smoke_test_interface.py`. The smoke test starts and stops the web server and records four real predictions.
+To repeat the artifact-producing checks in a disposable checkout, I run three scripts:
+- `python scripts/validate_dataset.py`;
+- `python scripts/smoke_test_interface.py`, which starts and stops the web server and records four real predictions;
+- `python scripts/audit_annotation_quality.py`, which recomputes the annotation audit from the committed blind labels and adjudications.
 
 For a fresh Groq baseline, I put `GROQ_API_KEY` in my ignored `.env`, preserve the committed response cache as evidence, and run `python scripts/probe_groq.py` followed by `python scripts/run_baseline.py`. Existing responses are reused only when model, prompt hash, and test hash match. To make new API calls for the same experiment, I first move `evidence/baseline_responses` to a separate backup outside the working tree. A different available model is a new experiment, not the recorded Scout-fallback result.
 
@@ -285,7 +374,7 @@ That is a replication with fixed hyperparameters, not permission to tune on alre
 
 Demo Video: [ADD LINK AFTER RECORDING]
 
-I have not recorded the required video. The application, example inputs, and inference instructions are documented above.
+The application, example inputs and inference instructions are documented above.
 
 ## Repository Structure
 
@@ -297,7 +386,7 @@ I have not recorded the required video. The application, example inputs, and inf
 | `prompts/` | Annotation and exact zero-shot prompts |
 | `scripts/`, `takemeter/` | Reproducible collection, validation, training, evaluation, inference, and audits |
 | `artifacts/` | Actual predictions, metrics, calibration, selection, and release checksums |
-| `evidence/` | API responses, annotation reviews, recovery notes, and test results |
+| `evidence/` | API responses, annotation reviews, the blind annotation cross-check, recovery notes, and test results |
 | `app.py`, `data/demo_examples.json` | Tested local interface and actual-model examples |
 | `tests/` | Data, parsing, leakage, metrics, inference, calibration, agreement, and security checks |
 | `models/` (ignored) | Saved checkpoints supplied separately as a release asset |
