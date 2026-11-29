@@ -98,6 +98,8 @@ def test_readme_has_current_metrics_and_no_false_demo_claim():
         score = load(f'artifacts/{name}_metrics.json')
         assert f"{score['accuracy']:.2%}" in readme
         assert f"{score['macro_f1']:.4f}" in readme
-    # Either the honest pending placeholder or a real recording link, never an invented claim.
-    assert re.search(r'Demo Video: (\[ADD LINK AFTER RECORDING\]|https://\S+)', readme)
+    # The recording exists, so the Demo Video section must link to it and the placeholder must be gone.
+    demo = readme.split('## Demo Video', 1)[1].split('\n## ', 1)[0]
+    assert 'https://drive.google.com/file/d/15D5aXjUnldICBgQcFbAYllkazDtHRWU0/view' in demo
+    assert 'ADD LINK AFTER RECORDING' not in readme
     assert '| Gold / predicted | analysis | reasoned_opinion | reaction |' in readme

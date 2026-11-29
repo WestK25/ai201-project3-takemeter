@@ -36,6 +36,12 @@
       "my_role": "I required a working local interface tested over real HTTP.",
       "ai_role": "Codex built and smoke-tested the Gradio app; Claude relaunched it and re-ran the demo predictions.",
       "evidence": ["app.py", "evidence/interface_smoke_test.json"]
+    },
+    {
+      "area": "Demonstration video",
+      "my_role": "I recorded the 4-minute walkthrough myself: I ran the Gradio app, classified four real comments and explained a correct prediction, an incorrect prediction, the baseline comparison and the confusion matrix.",
+      "ai_role": "ChatGPT checked the uploaded recording's frames and audio and added its link; Claude transcribed the local copy on-device and checked it against the demo requirements and the saved checkpoint's scores.",
+      "evidence": ["README.md"]
     }
   ]
 }

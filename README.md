@@ -44,7 +44,7 @@ I collected 953 usable candidate comments from 32 stories through top, best, Ask
 
 I used Qwen through Groq for 170 initial annotations and Codex for another 206 after an API limit interrupted annotation. Codex inspected 36 real pilot comments before the full pass and reviewed 86 comments in total, recording 26 label corrections. Of the 300 selected rows, 144 began with Qwen labels and 156 with Codex labels; all 300 are disclosed as AI-assisted. Codex retained 79 reviewed examples and filled each class to 100 with seed-42 sampling. I did not relabel comments merely to fill a quota. [Annotation audit](evidence/annotation_audit.md), [provenance](evidence/annotation_provenance.json), and [full labeled CSV](data/labeled_posts.csv) preserve this process.
 
-These are AI-assisted reference labels, not independently established human ground truth. The balanced 100/100/100 sample is a design choice, not the community's natural mix, and deliberately retaining reviewed cases affects its composition.
+I have not completed a personal row-by-row review of the 376 AI-assisted annotations. The 300 released labels remain the references for the original experiment. The balanced 100/100/100 sample is a design choice, not the community's natural mix, and deliberately retaining reviewed cases affects its composition.
 
 The locked stratified seed-42 split is **210 train / 45 validation / 45 test**, with 70/15/15 examples per class. IDs and SHA-256 hashes are in [the manifest](artifacts/split_manifest.json). There is no row overlap, but 24 stories appear in both train and test, so this evaluates held-out comments rather than unseen-story generalization.
 
@@ -307,6 +307,8 @@ I directed the project and set the constraints the AI agents worked under:
 
 I also asked Codex to recover the build after a storage failure interrupted it. AI agents did most of the implementation within those constraints.
 
+I recorded the [demo](#demo-video) myself. I ran the Gradio app locally, classified four real comments and explained what the model got right and wrong, including its incorrect `reaction` call on the Poco F3 comment. I also presented the mixed comparison with the baseline.
+
 **Codex (OpenAI)** wrote the collection, annotation, training, evaluation and interface code, ran the experiments, and drafted much of the documentation. Three specific uses:
 1. **Boundary stress tests and a pilot.** Codex produced synthetic boundary stress tests and ran a 36-comment real pilot. The resulting rule judges the author's own reasoning rather than quoted text, and excludes pure information requests.
 2. **Annotation assistance.** Qwen (via Groq) and Codex supplied the initial labels. Codex's full-text audit then changed 26 labels, keeping the reasons.
@@ -317,7 +319,10 @@ I also asked Codex to recover the build after a storage failure interrupted it. 
 - confirmed that both systems scored the same 45 test IDs in the same order;
 - reran the saved checkpoint on the demo comments (for example, `hn_50009901` → reaction, 0.8149);
 - ran the blind annotation cross-check and adjudication described under Dataset;
-- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit found that `hn_50042531` was a weak example of analysis.
+- corrected the documentation. Some AI-drafted error interpretations had been written as my own conclusions, and the audit found that `hn_50042531` was a weak example of analysis;
+- checked the recording using on-device transcription and frame review. Three displayed scores matched predictions on the stored comments to four decimal places.
+
+**ChatGPT (OpenAI)** checked the uploaded recording's frames and audio track and added its link to this README.
 
 The decisions that shaped the results were mine:
 - **Keeping the locked test set.** I kept the locked test labels unchanged after the audit flagged disagreements. Editing them after seeing the results would have turned the test set into a tuning set.
@@ -342,7 +347,7 @@ The audit suggests that the written definition alone did not pin down what "deve
 
 ## Reproduction
 
-From an existing checkout with the saved model, I activate `.venv` and run `python app.py`. A fresh checkout needs GitHub access to the private repository and model release.
+From an existing checkout with the saved model, I activate `.venv` and run `python app.py`. The repository and the [v1.0.0 model release](https://github.com/WestK25/ai201-project3-takemeter/releases/tag/v1.0.0) are public, so a fresh checkout needs no GitHub login. `scripts/download_model.py` fetches the release asset over HTTPS and verifies the archive and every model file against `artifacts/model_release.json` before installing it.
 
 For a fresh Python 3.12 checkout:
 
@@ -352,8 +357,7 @@ cd ai201-project3-takemeter
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
-# Authenticate gh with an account that can access this private repository.
-python scripts/download_model.py
+python scripts/download_model.py  # public release asset, checksum-verified
 python scripts/create_splits.py  # verifies the locked splits when they already exist
 python -m pytest -q
 python app.py
@@ -380,7 +384,18 @@ That is a replication with fixed hyperparameters, not permission to tune on alre
 
 [Watch the TakeMeter demonstration (4:12)](https://drive.google.com/file/d/15D5aXjUnldICBgQcFbAYllkazDtHRWU0/view?usp=drivesdk)
 
-The application, example inputs and inference instructions are documented above.
+I recorded this walkthrough myself. I introduce the three labels, the fine-tuned DistilBERT model and the 300-comment Hacker News dataset. Then I run four real comments through the local Gradio app:
+
+| Comment | Prediction on screen | Confidence on screen | Reference label |
+| --- | --- | --- | --- |
+| "You are a decent person. Bravo." (`hn_50009901`) | reaction | 0.8149 | reaction |
+| Historic-laundromat comment (`hn_50046210`) | reasoned_opinion | 0.4904 | reasoned_opinion |
+| Holography explanation (`hn_50051458`) | analysis | 0.8775 | analysis |
+| Poco F3 / LineageOS comment (`hn_50042014`) | reaction | 0.5865 | reasoned_opinion |
+
+I explain why the holography prediction is correct: the comment states a mechanism and derives its conclusion from it. I also explain why the Poco F3 prediction is wrong. Personal experience supports the opinion, but the emotive wording appears to pull the model toward reaction. I then walk through the baseline comparison and the confusion matrix, and close with the limitations and how I used AI tools.
+
+For the holography example, the recording shows 0.8775 and the saved CSV text produces 0.8815. Both predict analysis. The reason for the small difference is unverified.
 
 ## Repository Structure
 
