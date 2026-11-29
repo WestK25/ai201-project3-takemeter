@@ -378,7 +378,7 @@ That is a replication with fixed hyperparameters, not permission to tune on alre
 
 ## Demo Video
 
-Demo Video: [ADD LINK AFTER RECORDING]
+[Watch the TakeMeter demonstration (4:12)](https://drive.google.com/file/d/15D5aXjUnldICBgQcFbAYllkazDtHRWU0/view?usp=drivesdk)
 
 The application, example inputs and inference instructions are documented above.
 
