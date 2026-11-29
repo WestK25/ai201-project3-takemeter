@@ -12,5 +12,5 @@
     "tokenizer_config.json": "a3c9410f27554c6e26af779fd147e536c6c5f9e5cb0e6b8f38ddaa25e1b0f6af",
     "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
   },
-  "visibility": "private; GitHub authentication with repository access is required"
+  "visibility": "public; the release asset downloads over HTTPS without a GitHub login"
 }

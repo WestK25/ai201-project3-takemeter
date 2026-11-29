@@ -1,9 +1,31 @@
-"""Fetch and verify the saved checkpoint from the authenticated GitHub release."""
+"""Fetch and verify the saved checkpoint from the public GitHub release."""
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import json, shutil, subprocess, zipfile
+import json
+import shutil
+import subprocess
+import zipfile
+
+import requests
 from takemeter.common import ROOT, sha256
+
+
+def fetch(info, archive):
+    """Download the release asset over HTTPS; fall back to the GitHub CLI if that fails."""
+    url = f"https://github.com/{info['repository']}/releases/download/{info['tag']}/{info['asset']}"
+    try:
+        with requests.get(url, stream=True, timeout=(10, 60)) as response:
+            response.raise_for_status()
+            with archive.open('wb') as output:
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    output.write(chunk)
+    except requests.RequestException as error:
+        print(f'Direct download failed ({type(error).__name__}). Trying the GitHub CLI.')
+        subprocess.run([
+            'gh', 'release', 'download', info['tag'], '--repo', info['repository'],
+            '--pattern', info['asset'], '--dir', str(archive.parent), '--clobber',
+        ], check=True)
 
 
 def main():
@@ -15,7 +37,7 @@ def main():
         raise RuntimeError('Existing model differs from the release; preserve it and choose a clean checkout.')
     cache = ROOT/'.cache'; cache.mkdir(exist_ok=True)
     archive = cache/info['asset']
-    subprocess.run(['gh', 'release', 'download', info['tag'], '--repo', info['repository'], '--pattern', info['asset'], '--dir', str(cache), '--clobber'], check=True)
+    fetch(info, archive)
     if sha256(archive) != info['archive_sha256']: raise ValueError('Archive checksum mismatch')
     staging = cache/'model-extract'
     staging.mkdir(exist_ok=False)

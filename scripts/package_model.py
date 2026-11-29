@@ -17,5 +17,5 @@ if __name__ == '__main__':
     save_json(ROOT/'artifacts/model_release.json', {'repository':'WestK25/ai201-project3-takemeter',
               'tag':'v1.0.0', 'asset':archive.name, 'archive_sha256':sha256(archive),
               'weights_sha256':selection['weights_sha256'], 'files':manifest,
-              'visibility':'private; GitHub authentication with repository access is required'})
+              'visibility':'public; the release asset downloads over HTTPS without a GitHub login'})
     print(f'Model archive: {archive.stat().st_size:,} bytes; per-file checksums saved.')
