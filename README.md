@@ -1,5 +1,51 @@
 # TakeMeter
 
+## Portfolio overview
+
+TakeMeter is a supervised NLP experiment and local Gradio application that classifies the reasoning quality of Hacker News comments. It compares a fine-tuned DistilBERT classifier with a zero-shot GPT-OSS baseline using the same locked test examples.
+
+**[Demo (4:12)](https://drive.google.com/file/d/15D5aXjUnldICBgQcFbAYllkazDtHRWU0/view?usp=drivesdk)** · [Reproduce the experiment](#reproduction) · [Evaluation artifacts](artifacts/evaluation_results.json) · [Model release](https://github.com/WestK25/ai201-project3-takemeter/releases/tag/v1.0.0) · [Test evidence](evidence/pytest_results.json)
+
+| Technical focus | Implementation |
+| --- | --- |
+| Dataset | 300 real comments, balanced across three labels; 210/45/45 stratified split with hashed manifests |
+| Model selection | DistilBERT checkpoint selected by validation macro-F1 before test evaluation |
+| Evaluation | Same 45 held-out comments for both models; per-class metrics, calibration, confusion matrices and error analysis |
+| Reproducibility | Pinned dependencies, checksum-verified downloadable weights, recorded experiment artifacts |
+| Verification | 56 passing tests in the saved report, plus a recorded interface smoke test |
+
+### Results on the locked test set
+
+| Model | Accuracy | Macro-F1 |
+| --- | ---: | ---: |
+| Zero-shot GPT-OSS-120B | 66.67% | 0.5894 |
+| Fine-tuned DistilBERT | 64.44% | 0.6375 |
+
+Macro-F1 improves by 0.0480 while accuracy falls by 2.22 percentage points. The fine-tuned model improves analysis recall from 13.33% to 80%; neither model is uniformly better.
+
+```mermaid
+flowchart LR
+    A[HN API comments] --> B[Clean and annotate]
+    B --> C[Locked split]
+    C --> D[Train DistilBERT]
+    D --> E[Select on validation]
+    C --> F[Zero-shot baseline]
+    E --> G[Same held-out test]
+    F --> G
+    G --> H[Metrics and error audit]
+    E --> I[Gradio inference]
+```
+
+**Engineering trade-offs:** A blind AI re-labeling audit achieved only 61% agreement (kappa 0.4375); this is not human inter-annotator reliability. Train/test comments also share some stories, so the experiment does not establish unseen-story generalization. The sample is small and deliberately balanced. The application estimates discourse categories, not factual correctness.
+
+**Stack:** Python · PyTorch · Hugging Face Transformers · scikit-learn · Groq · Gradio · pytest
+
+**Development context:** AI-assisted coursework; [contribution and authorship record](HUMAN_REVIEW.md) distinguishes my project direction, evaluation requirements and recorded demo from agent implementation and audits. The numbers above come from saved evidence, not a new test run.
+
+---
+
+*The complete original project report follows, unchanged.*
+
 ## Project Overview
 
 TakeMeter classifies how well a Hacker News comment supports its point. There are three labels: `analysis` (developed reasoning or evidence), `reasoned_opinion` (a position with at least one real reason) and `reaction` (judgment, emotion or snark with little support). The project covers:
